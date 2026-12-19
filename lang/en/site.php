@@ -1,0 +1,141 @@
+<?php
+
+return [
+
+    // ── Top Bar ──────────────────────────────────────────
+    'site_tagline'          => 'Quality Care, Healthy Community',
+    'call'                  => 'Call',
+    'emergency'             => 'Emergency: 24/7',
+
+    // ── Nav ──────────────────────────────────────────────
+    'nav_home'              => 'Home',
+    'nav_about'             => 'About Us',
+    'nav_services'          => 'Services',
+    'nav_departments'       => 'Departments',
+    'nav_all_departments'   => 'All Departments',
+    'nav_emergency'         => 'Emergency Care',
+    'nav_surgery'           => 'Surgery & Theatre',
+    'nav_maternity'         => 'Maternity & Neonatal',
+    'nav_laboratory'        => 'Laboratory',
+    'nav_radiology'         => 'Radiology & Imaging',
+    'nav_pharmacy'          => 'Pharmacy',
+    'nav_doctors'           => 'Our Doctors',
+    'nav_patient_services'  => 'Patient Services',
+    'nav_book_appointment'  => 'Book Appointment',
+    'nav_medical_services'  => 'Medical Services',
+    'nav_facilities'        => 'Facilities & Wards',
+    'nav_enquiries'         => 'Enquiries & Support',
+    'nav_insurance'         => 'Insurance & Billing',
+    'nav_health_resources'  => 'Health Resources',
+    'nav_preventive'        => 'Preventive Care',
+    'nav_maternal'          => 'Maternal & Child Health',
+    'nav_nutrition'         => 'Nutrition & Wellness',
+    'nav_vaccination'       => 'Vaccination Program',
+    'nav_contact'           => 'Contact Us',
+
+    // ── Hero ─────────────────────────────────────────────
+    'hero_our_services'     => 'Our Services',
+    'hero_trusted_by'       => 'Trusted by',
+    'hero_patients'         => 'Patients',
+    'hero_reviews'          => 'Reviews',
+
+    // ── Sections ─────────────────────────────────────────
+    'about_badge'           => 'About Us',
+    'learn_more'            => 'Learn More',
+    'services_title'        => 'Comprehensive Medical Services',
+    'services_sub'          => 'World-class healthcare across a broad range of specialties, all under one roof.',
+    'view_all_services'     => 'View All Services',
+    'doctors_title'         => 'Meet Our Expert Team',
+    'doctors_sub'           => 'Highly qualified and experienced physicians dedicated to your well-being.',
+    'view_all_doctors'      => 'View All Doctors',
+    'book_now'              => 'Book Now',
+    'available'             => 'Available',
+    'busy'                  => 'Busy',
+    'why_choose_us'         => 'Why Choose Us',
+    'our_commitment'        => 'Our Commitment to Excellence',
+    'facilities_title'      => 'World-Class Facilities',
+    'facilities_sub'        => 'State-of-the-art infrastructure designed for the best patient experience.',
+    'view_all_facilities'   => 'View All Facilities',
+    'testimonials_title'    => 'What Our Patients Say',
+    'appointment_badge'     => 'Book Appointment',
+    'call_us'               => 'Call Us',
+    'email_us'              => 'Email Us',
+    'working_hours'         => 'Working Hours',
+    'quick_appointment'     => 'Quick Appointment',
+
+    // ── Why Choose Us cards ──────────────────────────────
+    'accredited'            => 'Accredited Hospital',
+    'accredited_desc'       => 'Fully certified and accredited by national health authorities.',
+    'technology'            => 'Advanced Technology',
+    'technology_desc'       => 'Cutting-edge equipment for precise diagnosis and treatment.',
+    'compassionate'         => 'Compassionate Care',
+    'compassionate_desc'    => 'Patient well-being is at the heart of everything we do.',
+    'safe'                  => 'Safe & Secure',
+    'safe_desc'             => 'Highest standards of safety and hygiene maintained always.',
+
+    // ── About page ───────────────────────────────────────
+    'core_values'           => 'Our Core Values',
+    'our_team'              => 'Our Team',
+    'meet_team'             => 'Meet Our Medical Team',
+    'compassion'            => 'Compassion',
+    'compassion_desc'       => 'We treat every patient with empathy, dignity and respect.',
+    'excellence'            => 'Excellence',
+    'excellence_desc'       => 'We strive for the highest standards in medical care and service.',
+    'integrity'             => 'Integrity',
+    'integrity_desc'        => 'Transparency and ethical practice guide every decision we make.',
+    'innovation'            => 'Innovation',
+    'innovation_desc'       => 'We embrace the latest research and technology for better outcomes.',
+
+    // ── Contact page ─────────────────────────────────────
+    'our_location'          => 'Our Location',
+    'phone'                 => 'Phone',
+    'email'                 => 'Email',
+    'send_message'          => 'Send a Message',
+    'full_name'             => 'Full Name',
+    'email_address'         => 'Email Address',
+    'phone_number'          => 'Phone Number',
+    'subject'               => 'Subject',
+    'message'               => 'Message',
+    'send_btn'              => 'Send Message',
+
+    // ── Appointment page ─────────────────────────────────
+    'patient_name'          => 'Patient Name',
+    'department'            => 'Department',
+    'select_department'     => 'Select Department',
+    'preferred_doctor'      => 'Preferred Doctor (Optional)',
+    'any_doctor'            => 'Any Available Doctor',
+    'preferred_date'        => 'Preferred Date',
+    'preferred_time'        => 'Preferred Time',
+    'select_time'           => 'Select Time Slot',
+    'additional_notes'      => 'Additional Notes',
+    'confirm_appointment'   => 'Confirm Appointment',
+    'appointment_booked'    => 'Appointment Booked!',
+
+    // ── Footer ───────────────────────────────────────────
+    'quick_links'           => 'Quick Links',
+    'our_services'          => 'Our Services',
+    'contact_us'            => 'Contact Us',
+    'all_rights'            => 'All rights reserved.',
+    'built_for'             => 'for better healthcare',
+
+    // ── Page banners ─────────────────────────────────────
+    'page_about'            => 'About Us',
+    'page_doctors'          => 'Our Doctors',
+    'page_doctors_sub'      => 'Meet our team of experienced and compassionate medical professionals',
+    'page_services'         => 'Our Services',
+    'page_services_sub'     => 'Comprehensive healthcare services tailored to your needs',
+    'page_facilities'       => 'Our Facilities',
+    'page_facilities_sub'   => 'World-class infrastructure designed for the best patient experience',
+    'page_contact'          => 'Contact Us',
+    'page_contact_sub'      => "We'd love to hear from you",
+    'need_help'             => 'Need Medical Help?',
+    'need_help_sub'         => 'Our team of expert doctors is ready to assist you. Book an appointment today.',
+    'book_appointment_btn'  => 'Book an Appointment',
+
+    // ── Facilities stats ─────────────────────────────────
+    'bed_capacity'          => 'Bed Capacity',
+    'specialist_doctors'    => 'Specialist Doctors',
+    'labs'                  => 'Labs & Diagnostics',
+    'emergency_care'        => 'Emergency Care',
+
+];

@@ -1,0 +1,141 @@
+<?php
+
+return [
+
+    // ── Top Bar ──────────────────────────────────────────
+    'site_tagline'          => 'ጽሩይ ሕክምና፣ ጥዑይ ሕብረተሰብ',
+    'call'                  => 'ደውል',
+    'emergency'             => 'ህጹጽ: 24/7',
+
+    // ── Nav ──────────────────────────────────────────────
+    'nav_home'              => 'መእተዊ',
+    'nav_about'             => 'ብዛዕባና',
+    'nav_services'          => 'አገልግሎታት',
+    'nav_departments'       => 'ክፍልታት',
+    'nav_all_departments'   => 'ኩሎም ክፍልታት',
+    'nav_emergency'         => 'ህጹጽ ሕክምና',
+    'nav_surgery'           => 'ቀዶ ሕክምና',
+    'nav_maternity'         => 'ሕርሲ ክፍሊ',
+    'nav_laboratory'        => 'ላቦራቶሪ',
+    'nav_radiology'         => 'ራዲዮሎጂ',
+    'nav_pharmacy'          => 'ፋርማሲ',
+    'nav_doctors'           => 'ዶክተራትና',
+    'nav_patient_services'  => 'አገልግሎት ሕሙማን',
+    'nav_book_appointment'  => 'ቆጸራ ሓዝ',
+    'nav_medical_services'  => 'ሕክምናዊ አገልግሎታት',
+    'nav_facilities'        => 'ትካላትን ዋርዳትን',
+    'nav_enquiries'         => 'ሕቶታትን ደገፍን',
+    'nav_insurance'         => 'ኢንሹራንስን ክፍሊትን',
+    'nav_health_resources'  => 'ሓበሬታ ጥዕና',
+    'nav_preventive'        => 'መከላኸሊ ሕክምና',
+    'nav_maternal'          => 'ጥዕና ኣዴታትን ቆልዑትን',
+    'nav_nutrition'         => 'ምግብን ጥዕናን',
+    'nav_vaccination'       => 'ፕሮግራም ክታበት',
+    'nav_contact'           => 'ርኸቡና',
+
+    // ── Hero ─────────────────────────────────────────────
+    'hero_our_services'     => 'አገልግሎታትና',
+    'hero_trusted_by'       => 'ብ',
+    'hero_patients'         => 'ሕሙማን ዝኣምኑ',
+    'hero_reviews'          => 'ርእይቶታት',
+
+    // ── Sections ─────────────────────────────────────────
+    'about_badge'           => 'ብዛዕባና',
+    'learn_more'            => 'ተወሳኺ ፈልጥ',
+    'services_title'        => 'ሓፈሻዊ ሕክምናዊ አገልግሎታት',
+    'services_sub'          => 'ዓለም ደረጃ ሕክምና ኣብ ሓደ ቦታ።',
+    'view_all_services'     => 'ኩሎም አገልግሎታት ርአ',
+    'doctors_title'         => 'ሓኪምና ባዕለኛ ቡድን',
+    'doctors_sub'           => 'ልምዳውያን ሓኪምና ንጥዕናኹም ቁርጽ ዝበሉ።',
+    'view_all_doctors'      => 'ኩሎም ዶክተራት ርአ',
+    'book_now'              => 'ሕጂ ሓዝ',
+    'available'             => 'ኣሎ',
+    'busy'                  => 'ሓጸርቲ',
+    'why_choose_us'         => 'ንምንታይ ትመርጹና',
+    'our_commitment'        => 'ቁርጽነትና ንብቕዓት',
+    'facilities_title'      => 'ዓለም ደረጃ ትካላት',
+    'facilities_sub'        => 'ንሕሙማን ዝሓሸ ተሞክሮ ዝሰርሐ ዘመናዊ መሠረተ-ልማት።',
+    'view_all_facilities'   => 'ኩሎም ትካላት ርአ',
+    'testimonials_title'    => 'ሕሙማትና እንታይ ይብሉ',
+    'appointment_badge'     => 'ቆጸራ ሓዝ',
+    'call_us'               => 'ደውሉልና',
+    'email_us'              => 'ኢሜይል ስደዱልና',
+    'working_hours'         => 'ሰዓታት ስርሒት',
+    'quick_appointment'     => 'ቅልጡፍ ቆጸራ',
+
+    // ── Why Choose Us cards ──────────────────────────────
+    'accredited'            => 'ብቑዕ ሆስፒታል',
+    'accredited_desc'       => 'ብሃገራዊ ምምሕዳር ጥዕና ዝተፈቐደ።',
+    'technology'            => 'ዘመናዊ ቴክኖሎጂ',
+    'technology_desc'       => 'ንቅኑዕ ምርመራን ሕክምናን ዝሓሸ ቴክኒካዊ መሳርሒ።',
+    'compassionate'         => 'ርህሩህ ሕክምና',
+    'compassionate_desc'    => 'ሕሙምና ማእከል ናይ ኩሉ ዝሰርሓሉ ዘሎ።',
+    'safe'                  => 'ድሕነት ዝተሓሎ',
+    'safe_desc'             => 'ልዑል ደረጃ ድሕነትን ጽሬትን ኩሉ ጊዜ ይሕሎ።',
+
+    // ── About page ───────────────────────────────────────
+    'core_values'           => 'መሠረታዊ ክብርታትና',
+    'our_team'              => 'ቡድናና',
+    'meet_team'             => 'ሕክምናዊ ቡድናና ርኸቡ',
+    'compassion'            => 'ርህርህ',
+    'compassion_desc'       => 'ነፍሲ ወከፍ ሕሙም ብርህርህ፣ ክብርን ሞሳን ንቅበሎ።',
+    'excellence'            => 'ብቕዓት',
+    'excellence_desc'       => 'ልዑል ደረጃ ሕክምናዊ አገልግሎት ንሰርሕ።',
+    'integrity'             => 'ሓቀኝነት',
+    'integrity_desc'        => 'ብሩህነትን ሞሳዊ ስርሒትን ኩሉ ውሳኔ ይምርሑና።',
+    'innovation'            => 'ፈጠራ',
+    'innovation_desc'       => 'ንሓሸ ውጺት ናይ ቀረባ ምርምርን ቴክኖሎጂን ንጥቀም።',
+
+    // ── Contact page ─────────────────────────────────────
+    'our_location'          => 'ኣድራሻና',
+    'phone'                 => 'ስልኪ',
+    'email'                 => 'ኢሜይል',
+    'send_message'          => 'መልእኽቲ ስደድ',
+    'full_name'             => 'ምሉእ ስም',
+    'email_address'         => 'ኣድራሻ ኢሜይል',
+    'phone_number'          => 'ቁጽሪ ስልኪ',
+    'subject'               => 'ዛዕባ',
+    'message'               => 'መልእኽቲ',
+    'send_btn'              => 'ስደድ',
+
+    // ── Appointment page ─────────────────────────────────
+    'patient_name'          => 'ስም ሕሙም',
+    'department'            => 'ክፍሊ',
+    'select_department'     => 'ክፍሊ ምረጽ',
+    'preferred_doctor'      => 'ዝደልዮ ዶክተር (ኣማራጺ)',
+    'any_doctor'            => 'ዝኾነ ዶክተር',
+    'preferred_date'        => 'ዝደልዮ ዕለት',
+    'preferred_time'        => 'ዝደልዮ ሰዓት',
+    'select_time'           => 'ሰዓት ምረጽ',
+    'additional_notes'      => 'ተወሳኺ ማስታወሻ',
+    'confirm_appointment'   => 'ቆጸራ ኣረጋግጽ',
+    'appointment_booked'    => 'ቆጸራ ተሒዙ!',
+
+    // ── Footer ───────────────────────────────────────────
+    'quick_links'           => 'ቅልጡፍ ኣላሽ',
+    'our_services'          => 'አገልግሎታትና',
+    'contact_us'            => 'ርኸቡና',
+    'all_rights'            => 'ኩሎም መሰላት ዝተሓዙ ኢዮም።',
+    'built_for'             => 'ንሓሸ ሕክምናዊ አገልግሎት',
+
+    // ── Page banners ─────────────────────────────────────
+    'page_about'            => 'ብዛዕባና',
+    'page_doctors'          => 'ዶክተራትና',
+    'page_doctors_sub'      => 'ልምዳውያን ሕክምናዊ ሰብ-ሞያ ርኸቡ',
+    'page_services'         => 'አገልግሎታትና',
+    'page_services_sub'     => 'ሓፈሻዊ ሕክምናዊ አገልግሎታት ንፍላይ ፍላጎትኩም',
+    'page_facilities'       => 'ትካላትና',
+    'page_facilities_sub'   => 'ንሕሙማን ዝሓሸ ተሞክሮ ዓለም ደረጃ መሠረተ-ልማት',
+    'page_contact'          => 'ርኸቡና',
+    'page_contact_sub'      => 'ብደስታ ንቅበለኩም',
+    'need_help'             => 'ሕክምናዊ ሓገዝ ትደሊ?',
+    'need_help_sub'         => 'ሕክምናዊ ቡድናና ሓገዝ ክህበካ ቅሩብ ኢዩ። ሎሚ ቆጸራ ሓዝ።',
+    'book_appointment_btn'  => 'ቆጸራ ሓዝ',
+
+    // ── Facilities stats ─────────────────────────────────
+    'bed_capacity'          => 'ብዝሒ ዓራት',
+    'specialist_doctors'    => 'ስፔሻሊስት ዶክተራት',
+    'labs'                  => 'ላቦራቶሪታት',
+    'emergency_care'        => 'ህጹጽ ሕክምና',
+
+];

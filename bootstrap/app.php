@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+
+// ── Load global helper functions ─────────────────────────
+require_once __DIR__ . '/../app/Helpers/helpers.php';
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\TrackVisitor::class,
+        ]);
+
+        // Redirect unauthenticated admin users to admin.login instead of default 'login'
+        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        //
+    })->create();

@@ -1,0 +1,141 @@
+<?php
+
+return [
+
+    // ── Top Bar ──────────────────────────────────────────
+    'site_tagline'          => 'ጥራት ያለው ክትትል፣ ጤናማ ማህበረሰብ',
+    'call'                  => 'ደውል',
+    'emergency'             => 'አስቸኳይ: 24/7',
+
+    // ── Nav ──────────────────────────────────────────────
+    'nav_home'              => 'መነሻ',
+    'nav_about'             => 'ስለ እኛ',
+    'nav_services'          => 'አገልግሎቶች',
+    'nav_departments'       => 'ክፍሎች',
+    'nav_all_departments'   => 'ሁሉም ክፍሎች',
+    'nav_emergency'         => 'አስቸኳይ ክትትል',
+    'nav_surgery'           => 'ቀዶ ሕክምና',
+    'nav_maternity'         => 'የወሊድ ክትትል',
+    'nav_laboratory'        => 'ላቦራቶሪ',
+    'nav_radiology'         => 'ራዲዮሎጂ',
+    'nav_pharmacy'          => 'ፋርማሲ',
+    'nav_doctors'           => 'የእኛ ዶክተሮች',
+    'nav_patient_services'  => 'የታካሚ አገልግሎቶች',
+    'nav_book_appointment'  => 'ቀጠሮ ያስይዙ',
+    'nav_medical_services'  => 'የሕክምና አገልግሎቶች',
+    'nav_facilities'        => 'ተቋማት እና ዋርዶች',
+    'nav_enquiries'         => 'ጥያቄዎች እና ድጋፍ',
+    'nav_insurance'         => 'ኢንሹራንስ እና ክፍያ',
+    'nav_health_resources'  => 'የጤና መረጃዎች',
+    'nav_preventive'        => 'መከላከያ ክትትል',
+    'nav_maternal'          => 'የእናቶች እና ሕጻናት ጤና',
+    'nav_nutrition'         => 'አመጋገብ እና ጤንነት',
+    'nav_vaccination'       => 'የክትባት ፕሮግራም',
+    'nav_contact'           => 'ያግኙን',
+
+    // ── Hero ─────────────────────────────────────────────
+    'hero_our_services'     => 'አገልግሎቶቻችን',
+    'hero_trusted_by'       => 'በ',
+    'hero_patients'         => 'ታካሚዎች የሚታመን',
+    'hero_reviews'          => 'ግምገማዎች',
+
+    // ── Sections ─────────────────────────────────────────
+    'about_badge'           => 'ስለ እኛ',
+    'learn_more'            => 'ተጨማሪ ይወቁ',
+    'services_title'        => 'ሁሉን አቀፍ የሕክምና አገልግሎቶች',
+    'services_sub'          => 'ሁሉም ስፔሻሊቲዎች ያሉበት ዓለም ደረጃ የጤና አገልግሎት።',
+    'view_all_services'     => 'ሁሉም አገልግሎቶች ይመልከቱ',
+    'doctors_title'         => 'የኛ ባለሙያ ቡድን',
+    'doctors_sub'           => 'ለጤናዎ ቁርጠኛ የሆኑ ልምድ ያላቸው ሐኪሞች።',
+    'view_all_doctors'      => 'ሁሉም ዶክተሮች ይመልከቱ',
+    'book_now'              => 'አሁን ያስይዙ',
+    'available'             => 'ይገኛል',
+    'busy'                  => 'ሥራ ላይ',
+    'why_choose_us'         => 'ለምን እኛን ይምረጡ',
+    'our_commitment'        => 'ለምርጥ አገልግሎት ቁርጠኝነታችን',
+    'facilities_title'      => 'ዓለም ደረጃ ተቋማት',
+    'facilities_sub'        => 'ለምርጥ ታካሚ ልምድ የተዘጋጀ ዘመናዊ መሠረተ ልማት።',
+    'view_all_facilities'   => 'ሁሉም ተቋማት ይመልከቱ',
+    'testimonials_title'    => 'ታካሚዎቻችን ምን ይላሉ',
+    'appointment_badge'     => 'ቀጠሮ ያስይዙ',
+    'call_us'               => 'ደውሉልን',
+    'email_us'              => 'ኢሜይል ያድርጉልን',
+    'working_hours'         => 'የሥራ ሰዓታት',
+    'quick_appointment'     => 'ፈጣን ቀጠሮ',
+
+    // ── Why Choose Us cards ──────────────────────────────
+    'accredited'            => 'ብቁ ሆስፒታል',
+    'accredited_desc'       => 'በብሔራዊ የጤና ባለሥልጣናት ሙሉ በሙሉ የተረጋገጠ።',
+    'technology'            => 'ዘመናዊ ቴክኖሎጂ',
+    'technology_desc'       => 'ለትክክለኛ ምርመራ እና ሕክምና የላቀ መሳሪያ።',
+    'compassionate'         => 'ርህራሄ ያለው ክትትል',
+    'compassionate_desc'    => 'የታካሚ ደህንነት በሁሉ ነገር ማዕከል ነው።',
+    'safe'                  => 'ደህንነቱ የተጠበቀ',
+    'safe_desc'             => 'ከፍተኛ የደህንነት እና የንፅህና ደረጃ ሁሌም ይጠበቃል።',
+
+    // ── About page ───────────────────────────────────────
+    'core_values'           => 'መሠረታዊ እሴቶቻችን',
+    'our_team'              => 'ቡድናችን',
+    'meet_team'             => 'የሕክምና ቡድናችንን ያግኙ',
+    'compassion'            => 'ርህራሄ',
+    'compassion_desc'       => 'እያንዳንዱን ታካሚ በርህራሄ፣ ክብርና አክብሮት እንይዛለን።',
+    'excellence'            => 'ምርጥነት',
+    'excellence_desc'       => 'ከፍተኛ ደረጃ ያለው የሕክምና አገልግሎት እናስቀምጣለን።',
+    'integrity'             => 'ሐቀኝነት',
+    'integrity_desc'        => 'ግልጽነት እና ሥነ ምግባር ያለው ተግባር ሁሉ ውሳኔ ይመራናል።',
+    'innovation'            => 'ፈጠራ',
+    'innovation_desc'       => 'ለምርጥ ውጤት የቅርብ ጊዜ ምርምርና ቴክኖሎጂ እንቀበላለን።',
+
+    // ── Contact page ─────────────────────────────────────
+    'our_location'          => 'አድራሻችን',
+    'phone'                 => 'ስልክ',
+    'email'                 => 'ኢሜይል',
+    'send_message'          => 'መልዕክት ይላኩ',
+    'full_name'             => 'ሙሉ ስም',
+    'email_address'         => 'የኢሜይል አድራሻ',
+    'phone_number'          => 'የስልክ ቁጥር',
+    'subject'               => 'ርዕሰ ጉዳይ',
+    'message'               => 'መልዕክት',
+    'send_btn'              => 'ላክ',
+
+    // ── Appointment page ─────────────────────────────────
+    'patient_name'          => 'የታካሚ ስም',
+    'department'            => 'ክፍል',
+    'select_department'     => 'ክፍል ይምረጡ',
+    'preferred_doctor'      => 'የሚፈልጉት ዶክተር (አማራጭ)',
+    'any_doctor'            => 'ማንኛውም ዶክተር',
+    'preferred_date'        => 'የሚፈልጉት ቀን',
+    'preferred_time'        => 'የሚፈልጉት ሰዓት',
+    'select_time'           => 'ሰዓት ይምረጡ',
+    'additional_notes'      => 'ተጨማሪ ማስታወሻዎች',
+    'confirm_appointment'   => 'ቀጠሮ ያረጋግጡ',
+    'appointment_booked'    => 'ቀጠሮ ተይዟል!',
+
+    // ── Footer ───────────────────────────────────────────
+    'quick_links'           => 'ፈጣን አገናኞች',
+    'our_services'          => 'አገልግሎቶቻችን',
+    'contact_us'            => 'ያግኙን',
+    'all_rights'            => 'መብቶች ሁሉ የተጠበቁ ናቸው።',
+    'built_for'             => 'ለምርጥ ጤና አገልግሎት',
+
+    // ── Page banners ─────────────────────────────────────
+    'page_about'            => 'ስለ እኛ',
+    'page_doctors'          => 'የእኛ ዶክተሮች',
+    'page_doctors_sub'      => 'ልምድ ያላቸውን እና ርህሩህ የሕክምና ባለሙያዎቻችን ያግኙ',
+    'page_services'         => 'አገልግሎቶቻችን',
+    'page_services_sub'     => 'ለፍላጎትዎ የተዘጋጁ ሁሉን አቀፍ የጤና አገልግሎቶች',
+    'page_facilities'       => 'ተቋማቶቻችን',
+    'page_facilities_sub'   => 'ለምርጥ ታካሚ ልምድ ዓለም ደረጃ መሠረተ ልማት',
+    'page_contact'          => 'ያግኙን',
+    'page_contact_sub'      => 'ለማናገር ደስተኞች ነን',
+    'need_help'             => 'የሕክምና እርዳታ ያስፈልጋቸዋል?',
+    'need_help_sub'         => 'የሕክምና ቡድናችን ሊረዳዎ ዝግጁ ነው። ዛሬ ቀጠሮ ያስይዙ።',
+    'book_appointment_btn'  => 'ቀጠሮ ያስይዙ',
+
+    // ── Facilities stats ─────────────────────────────────
+    'bed_capacity'          => 'የ침대 አቅም',
+    'specialist_doctors'    => 'ስፔሻሊስት ዶክተሮች',
+    'labs'                  => 'ላቦራቶሪዎች',
+    'emergency_care'        => 'አስቸኳይ ክትትል',
+
+];
