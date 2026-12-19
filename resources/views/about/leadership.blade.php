@@ -88,14 +88,45 @@
                 <i class="fas fa-sitemap text-blue-500"></i> Hospital Departments
             </h3>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                @foreach(\App\Models\Department::active()->get() as $dept)
+                @foreach(\App\Models\Department::active()->get() as $i => $dept)
+                @php
+                    $colors = [
+                        ['bg'=>'#eff6ff','color'=>'#2563eb'],
+                        ['bg'=>'#f0fdf4','color'=>'#16a34a'],
+                        ['bg'=>'#faf5ff','color'=>'#7c3aed'],
+                        ['bg'=>'#fff7ed','color'=>'#ea580c'],
+                        ['bg'=>'#fdf2f8','color'=>'#db2777'],
+                        ['bg'=>'#ecfeff','color'=>'#0891b2'],
+                        ['bg'=>'#fefce8','color'=>'#d97706'],
+                        ['bg'=>'#f0fdfa','color'=>'#0d9488'],
+                        ['bg'=>'#fff1f2','color'=>'#e11d48'],
+                        ['bg'=>'#f8fafc','color'=>'#475569'],
+                    ];
+                    $c = $colors[$i % count($colors)];
+                @endphp
                 <a href="{{ route('departments') }}#{{ Str::slug($dept->title) }}"
-                   class="flex items-start gap-3 p-4 bg-white rounded-xl hover:shadow-md transition border border-gray-100">
-                    <div class="text-2xl flex-shrink-0">{{ $dept->icon }}</div>
-                    <div>
-                        <div class="font-semibold text-gray-800 text-sm">{{ $dept->getLocalTitle() }}</div>
-                        <div class="text-gray-500 text-xs mt-0.5">{{ Str::limit($dept->getLocalDescription(), 55) }}</div>
+                   class="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-100
+                          hover:shadow-md hover:-translate-y-0.5 transition-all group">
+                    {{-- Icon --}}
+                    <div style="width:44px;height:44px;border-radius:12px;flex-shrink:0;
+                                background:{{ $c['bg'] }};
+                                display:flex;align-items:center;justify-content:center;">
+                        @if(str_starts_with($dept->icon ?? '', 'fa'))
+                            <i class="{{ $dept->icon }}" style="font-size:18px;color:{{ $c['color'] }};"></i>
+                        @else
+                            <span style="font-size:20px;line-height:1;">{{ $dept->icon ?? '🏥' }}</span>
+                        @endif
                     </div>
+                    {{-- Text --}}
+                    <div class="min-w-0">
+                        <div class="font-bold text-gray-800 text-sm truncate group-hover:text-blue-600 transition-colors">
+                            {{ $dept->getLocalTitle() }}
+                        </div>
+                        <div class="text-gray-400 text-xs mt-0.5 line-clamp-1">
+                            {{ Str::limit($dept->getLocalDescription(), 50) }}
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300 text-xs ml-auto flex-shrink-0 group-hover:text-blue-400 transition-colors"></i>
                 </a>
                 @endforeach
             </div>
