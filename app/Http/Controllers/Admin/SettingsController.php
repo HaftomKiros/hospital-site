@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\StorageHelper;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class SettingsController extends Controller
 {
@@ -20,16 +20,14 @@ class SettingsController extends Controller
     {
         $data = $request->except(['_token', '_method', 'site_logo_file', 'site_favicon_file']);
 
-        // Handle logo upload — file takes priority over URL field
+        // Handle logo upload
         if ($request->hasFile('site_logo_file') && $request->file('site_logo_file')->isValid()) {
-            $path = $request->file('site_logo_file')->store('branding', 'public');
-            $data['site_logo'] = '/storage/' . $path;
+            $data['site_logo'] = StorageHelper::storePublic($request->file('site_logo_file'), 'branding');
         }
 
-        // Handle favicon upload — file takes priority over URL field
+        // Handle favicon upload
         if ($request->hasFile('site_favicon_file') && $request->file('site_favicon_file')->isValid()) {
-            $path = $request->file('site_favicon_file')->store('branding', 'public');
-            $data['site_favicon'] = '/storage/' . $path;
+            $data['site_favicon'] = StorageHelper::storePublic($request->file('site_favicon_file'), 'branding');
         }
 
         foreach ($data as $key => $value) {
