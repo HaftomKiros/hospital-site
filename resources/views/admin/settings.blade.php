@@ -4,7 +4,7 @@
 @section('page-subtitle', 'Control every piece of content shown on the public website')
 
 @section('content')
-<form action="{{ route('admin.settings.update') }}" method="POST" class="mt-5" id="settingsForm" novalidate>
+<form action="{{ route('admin.settings.update') }}" method="POST" class="mt-5" id="settingsForm" novalidate enctype="multipart/form-data">
     @csrf
 
     {{-- ── Tab Buttons ── --}}
@@ -80,31 +80,43 @@
                 <i class="fas fa-image text-blue-500"></i> Logo &amp; Favicon
             </h3>
             <div class="grid sm:grid-cols-2 gap-6">
+                {{-- Logo --}}
                 <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">Hospital Logo URL</label>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Hospital Logo</label>
                     @if(!empty($settings['site_logo']))
-                    <div class="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 inline-block">
+                    <div class="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 inline-flex items-center gap-3">
                         <img src="{{ $settings['site_logo'] }}" alt="Logo" class="h-12 object-contain">
+                        <span class="text-xs text-slate-400">Current logo</span>
                     </div>
                     @endif
-                    <input type="text" name="site_logo"
-                           value="{{ $settings['site_logo'] ?? '/images/semere_logo.png' }}"
-                           placeholder="/images/semere_logo.png"
-                           class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
-                    <p class="text-xs text-slate-400 mt-1">Paste image URL or path. Shown in nav and footer.</p>
+                    <div class="space-y-2">
+                        <input type="file" name="site_logo_file" accept="image/png,image/jpeg,image/svg+xml,image/webp"
+                               class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500">
+                        <p class="text-xs text-slate-400">Upload PNG, SVG or JPG — OR paste a URL below</p>
+                        <input type="text" name="site_logo"
+                               value="{{ $settings['site_logo'] ?? '/images/semere_logo.png' }}"
+                               placeholder="/images/semere_logo.png"
+                               class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
                 </div>
+                {{-- Favicon --}}
                 <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">Favicon URL</label>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Favicon <span class="text-slate-400 font-normal">(browser tab icon)</span></label>
                     @if(!empty($settings['site_favicon']))
-                    <div class="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 inline-block">
+                    <div class="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 inline-flex items-center gap-3">
                         <img src="{{ $settings['site_favicon'] }}" alt="Favicon" class="h-8 w-8 object-contain">
+                        <span class="text-xs text-slate-400">Current favicon</span>
                     </div>
                     @endif
-                    <input type="text" name="site_favicon"
-                           value="{{ $settings['site_favicon'] ?? '/images/semere_logo.png' }}"
-                           placeholder="/images/semere_logo.png"
-                           class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
-                    <p class="text-xs text-slate-400 mt-1">Paste image URL or path. Shown in browser tab.</p>
+                    <div class="space-y-2">
+                        <input type="file" name="site_favicon_file" accept="image/png,image/jpeg,image/x-icon,image/svg+xml"
+                               class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500">
+                        <p class="text-xs text-slate-400">Upload PNG, ICO or SVG — OR paste a URL below</p>
+                        <input type="text" name="site_favicon"
+                               value="{{ $settings['site_favicon'] ?? '/images/semere_logo.png' }}"
+                               placeholder="/images/semere_logo.png"
+                               class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
                 </div>
             </div>
         </div>
