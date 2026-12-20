@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 @section('title', $doctor ? 'Edit Doctor' : 'Add Doctor')
 @section('page-title', $doctor ? 'Edit Doctor' : 'Add New Doctor')
 @section('page-subtitle', 'Each text field supports English, Amharic and Tigrinya')
@@ -10,7 +10,7 @@
     </a>
 </div>
 
-<div class="max-w-3xl">
+<div>
     <div class="admin-card p-7">
 
         <div class="flex items-start gap-3 p-4 bg-blue-50 border border-blue-100 rounded-xl mb-6">
