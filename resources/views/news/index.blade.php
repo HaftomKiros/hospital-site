@@ -1,4 +1,4 @@
-@php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
+﻿@php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
 @extends('layouts.app')
 @section('title', 'News & Events' . $sep . ($settings['site_name'] ?? 'Semere Primary Hospital'))
 
@@ -7,7 +7,7 @@
 {{-- Banner --}}
 <x-page-banner
     label="Stay Informed"
-    title="News &amp; Events"
+    title="News & Events"
     subtitle="Latest news, upcoming events and health tips from {{ $settings['site_name'] ?? 'Semere Primary Hospital' }}"
 >
 </x-page-banner>

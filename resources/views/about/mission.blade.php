@@ -7,10 +7,9 @@
 
 <x-page-banner
     label="About Us"
-    title="Mission &amp; Vision"
+    title="Mission & Vision"
     subtitle="Our guiding purpose and the future we are building together"
->
-</x-page-banner>
+/>
 
 <section class="py-10 sm:py-8 bg-white">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">

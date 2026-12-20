@@ -7,7 +7,7 @@
 
 <x-page-banner
     label="Patient Guide"
-    title="Patient Rights &amp; Responsibilities"
+    title="Patient Rights & Responsibilities"
     subtitle="We are committed to treating every patient with dignity, respect and transparency"
 >
 </x-page-banner>
