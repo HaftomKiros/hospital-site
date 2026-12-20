@@ -69,8 +69,9 @@
                 {{ ls($settings,'about_team_heading','Meet Our Medical Team') }}
             </h2>
         </div>
+        <div class="text-center mb-6"><a href="/doctors" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-2 rounded-xl transition"><i class="fas fa-users text-xs"></i> View All Doctors</a></div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            @foreach($doctors as $doctor)
+            @foreach($doctors->take(4) as $doctor)
             <div class="bg-white rounded-2xl overflow-hidden card-hover border border-gray-100 group">
                 <div class="relative overflow-hidden h-40 sm:h-56">
                     <img src="{{ $doctor->image ?? 'https://ui-avatars.com/api/?name='.urlencode($doctor->name).'&background=1a56db&color=fff&size=400' }}"
@@ -106,6 +107,7 @@
                 {{ ls($settings,'about_values_heading','Our Core Values') }}
             </h2>
         </div>
+        <div class="text-center mb-6"><a href="/doctors" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-2 rounded-xl transition"><i class="fas fa-users text-xs"></i> View All Doctors</a></div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             @foreach([1,2,3,4] as $i)
             @php

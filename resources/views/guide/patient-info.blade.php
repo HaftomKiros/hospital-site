@@ -108,7 +108,7 @@
                 <p class="text-gray-500 mt-2">Choose your preferred doctor or let us assign the most suitable one.</p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
-                @foreach($doctors as $doctor)
+                @foreach($doctors->take(4) as $doctor)
                 <div class="bg-white rounded-2xl overflow-hidden card-hover border border-gray-100 text-center">
                     <div class="h-32 sm:h-44 overflow-hidden">
                         <img src="{{ $doctor->image ?? 'https://ui-avatars.com/api/?name='.urlencode($doctor->name).'&background=1a56db&color=fff&size=400' }}"
