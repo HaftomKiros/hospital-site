@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\StorageHelper;
 use App\Models\News;
 use Illuminate\Http\Request;
 
@@ -22,12 +23,11 @@ class NewsController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validated($request);
+        $data = $this->handleImage($request, $this->validated($request));
         $data['slug']         = News::generateSlug($data['title']);
         $data['published_at'] = $data['published_at'] ?? now();
         News::create($data);
-        return redirect()->route('admin.news.index')
-                         ->with('success', 'Article published successfully!');
+        return redirect()->route('admin.news.index')->with('success', 'Article published successfully!');
     }
 
     public function edit(News $news)
@@ -37,11 +37,10 @@ class NewsController extends Controller
 
     public function update(Request $request, News $news)
     {
-        $data = $this->validated($request);
+        $data = $this->handleImage($request, $this->validated($request), $news->image);
         $data['published_at'] = $data['published_at'] ?? $news->published_at ?? now();
         $news->update($data);
-        return redirect()->route('admin.news.index')
-                         ->with('success', 'Article updated successfully!');
+        return redirect()->route('admin.news.index')->with('success', 'Article updated successfully!');
     }
 
     public function destroy(News $news)
@@ -63,7 +62,7 @@ class NewsController extends Controller
             'body'           => 'nullable|string',
             'body_am'        => 'nullable|string',
             'body_ti'        => 'nullable|string',
-            'image'          => 'nullable|url|max:500',
+            'image'          => 'nullable|max:500',
             'author'         => 'nullable|string|max:255',
             'event_date'     => 'nullable|date',
             'event_location' => 'nullable|string|max:255',
@@ -71,5 +70,17 @@ class NewsController extends Controller
             'published_at'   => 'nullable|date',
             'sort_order'     => 'integer',
         ]);
+    }
+
+    private function handleImage(Request $request, array $data, ?string $existing = null): array
+    {
+        if ($request->hasFile('image_file')) {
+            $data['image'] = StorageHelper::storePublic($request->file('image_file'), 'news');
+        } elseif (!empty($data['image'])) {
+            // keep URL as-is
+        } else {
+            $data['image'] = $existing;
+        }
+        return $data;
     }
 }

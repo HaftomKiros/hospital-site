@@ -22,7 +22,7 @@
 </div>
 
 <form action="{{ $department ? route('admin.departments.update',$department) : route('admin.departments.store') }}"
-      method="POST" novalidate>
+      method="POST" novalidate enctype="multipart/form-data">
     @csrf
     @if($department) @method('PUT') @endif
 
@@ -172,14 +172,19 @@
                         <span class="text-slate-400 font-normal">(optional — overrides the icon banner)</span>
                     </label>
                     <div class="relative">
-                        <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
-                            <i class="fas fa-image text-sm"></i>
+                        <input type="file" name="image_file" accept="image/*"
+                               class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500 mb-2">
+                        <p class="text-xs text-slate-400 mb-2">Upload image — OR paste a URL below</p>
+                        <div class="relative">
+                            <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                                <i class="fas fa-image text-sm"></i>
+                            </div>
+                            <input type="text" name="image"
+                                   value="{{ old('image', $department?->image) }}"
+                                   placeholder="https://... or leave empty if uploading"
+                                   class="w-full border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                   oninput="previewDeptImg(this.value)">
                         </div>
-                        <input type="url" name="image"
-                               value="{{ old('image', $department?->image) }}"
-                               placeholder="https://..."
-                               class="w-full border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                               oninput="previewDeptImg(this.value)">
                     </div>
                     <div id="deptImgPreview" class="{{ $department?->image ? '' : 'hidden' }} mt-3">
                         <img id="deptImg" src="{{ $department?->image ?? '' }}"

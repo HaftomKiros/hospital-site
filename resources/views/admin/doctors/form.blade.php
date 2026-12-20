@@ -22,7 +22,7 @@
         </div>
 
         <form action="{{ $doctor ? route('admin.doctors.update', $doctor) : route('admin.doctors.store') }}"
-              method="POST" class="space-y-5">
+              method="POST" class="space-y-5" enctype="multipart/form-data">
             @csrf
             @if($doctor) @method('PUT') @endif
 
@@ -102,10 +102,14 @@
 
             {{-- Photo URL --}}
             <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-2">Photo URL</label>
-                <input type="url" name="image_url"
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Doctor Photo</label>
+                {{-- File upload --}}
+                <input type="file" name="image_file" accept="image/*"
+                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500 mb-2">
+                <p class="text-xs text-slate-400 mb-2">Upload photo — OR paste a URL below</p>
+                <input type="text" name="image_url"
                        value="{{ old('image_url', $doctor?->image) }}"
-                       placeholder="https://..."
+                       placeholder="https://... or leave empty if uploading"
                        class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
                        oninput="previewPhoto(this.value)">
                 <div id="photoPreview" class="{{ $doctor?->image ? '' : 'hidden' }} mt-3">

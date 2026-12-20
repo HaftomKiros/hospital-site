@@ -22,7 +22,7 @@
         </div>
 
         <form action="{{ $facility ? route('admin.facilities.update', $facility) : route('admin.facilities.store') }}"
-              method="POST" class="space-y-5">
+              method="POST" class="space-y-5" enctype="multipart/form-data">
             @csrf
             @if($facility) @method('PUT') @endif
 
@@ -66,10 +66,13 @@
 
             {{-- Image URL --}}
             <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-2">Image URL <span class="text-slate-400 font-normal">(optional)</span></label>
-                <input type="url" name="image_url"
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Facility Image <span class="text-slate-400 font-normal">(optional)</span></label>
+                <input type="file" name="image_file" accept="image/*"
+                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500 mb-2">
+                <p class="text-xs text-slate-400 mb-2">Upload image — OR paste a URL below</p>
+                <input type="text" name="image_url"
                        value="{{ old('image_url', $facility?->image) }}"
-                       placeholder="https://..."
+                       placeholder="https://... or leave empty if uploading"
                        class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
                        oninput="previewFacImg(this.value)">
                 <div id="facImgPreview" class="{{ $facility?->image ? '' : 'hidden' }} mt-2">

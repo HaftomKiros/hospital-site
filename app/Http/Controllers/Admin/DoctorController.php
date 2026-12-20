@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\StorageHelper;
 use App\Models\Department;
 use App\Models\Doctor;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class DoctorController extends Controller
 {
@@ -70,15 +70,14 @@ class DoctorController extends Controller
             'is_available'  => 'boolean',
             'is_active'     => 'boolean',
             'sort_order'    => 'integer',
-            'image_url'     => 'nullable|url|max:500',
+            'image_url'     => 'nullable|max:500',
         ]);
     }
 
     private function handleImage(Request $request, array $data, ?string $existing = null): array
     {
         if ($request->hasFile('image_file')) {
-            $path = $request->file('image_file')->store('doctors', 'public');
-            $data['image'] = Storage::url($path);
+            $data['image'] = StorageHelper::storePublic($request->file('image_file'), 'doctors');
         } elseif (!empty($data['image_url'])) {
             $data['image'] = $data['image_url'];
         } else {

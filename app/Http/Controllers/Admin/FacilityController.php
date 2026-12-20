@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\StorageHelper;
 use App\Models\Facility;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class FacilityController extends Controller
 {
@@ -23,7 +23,7 @@ class FacilityController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request));
         Facility::create($data);
-        return redirect()->route('admin.facilities.index')->with('success', 'Department added successfully!');
+        return redirect()->route('admin.facilities.index')->with('success', 'Facility added successfully!');
     }
 
     public function edit(Facility $facility)
@@ -35,13 +35,13 @@ class FacilityController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request), $facility->image);
         $facility->update($data);
-        return redirect()->route('admin.facilities.index')->with('success', 'Department updated successfully!');
+        return redirect()->route('admin.facilities.index')->with('success', 'Facility updated successfully!');
     }
 
     public function destroy(Facility $facility)
     {
         $facility->delete();
-        return back()->with('success', 'Department deleted!');
+        return back()->with('success', 'Facility deleted!');
     }
 
     private function validated(Request $request): array
@@ -54,7 +54,7 @@ class FacilityController extends Controller
             'description'    => 'required|string',
             'description_am' => 'nullable|string',
             'description_ti' => 'nullable|string',
-            'image_url'      => 'nullable|url|max:500',
+            'image_url'      => 'nullable|max:500',
             'sort_order'     => 'integer',
             'is_active'      => 'boolean',
         ]);
@@ -63,8 +63,7 @@ class FacilityController extends Controller
     private function handleImage(Request $request, array $data, ?string $existing = null): array
     {
         if ($request->hasFile('image_file')) {
-            $path = $request->file('image_file')->store('facilities', 'public');
-            $data['image'] = Storage::url($path);
+            $data['image'] = StorageHelper::storePublic($request->file('image_file'), 'facilities');
         } elseif (!empty($data['image_url'])) {
             $data['image'] = $data['image_url'];
         } else {
