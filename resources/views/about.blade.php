@@ -69,7 +69,6 @@
                 {{ ls($settings,'about_team_heading','Meet Our Medical Team') }}
             </h2>
         </div>
-        <div class="text-center mb-6"><a href="/doctors" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-2 rounded-xl transition"><i class="fas fa-users text-xs"></i> View All Doctors</a></div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             @foreach($doctors->take(4) as $doctor)
             <div class="bg-white rounded-2xl overflow-hidden card-hover border border-gray-100 group">
@@ -107,7 +106,6 @@
                 {{ ls($settings,'about_values_heading','Our Core Values') }}
             </h2>
         </div>
-        <div class="text-center mb-6"><a href="/doctors" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-2 rounded-xl transition"><i class="fas fa-users text-xs"></i> View All Doctors</a></div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             @foreach([1,2,3,4] as $i)
             @php
@@ -128,6 +126,113 @@
                 </div>
                 <h3 class="font-bold text-gray-900 mb-1 sm:mb-2 text-sm sm:text-base">{{ $title }}</h3>
                 <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">{{ $desc }}</p>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+
+{{-- Why Join Us (teaser linking to Careers) --}}
+<section class="py-10 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <span class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">
+                    <i class="fas fa-users text-xs"></i> Why Work With Us
+                </span>
+                <h2 class="text-2xl font-extrabold text-gray-900 mt-3">Why Join Semere Primary Hospital?</h2>
+                <p class="text-gray-500 text-sm mt-1">Be part of a team that makes a real difference in patient lives.</p>
+            </div>
+            <a href="{{ route('about.careers') }}"
+               class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-4 py-2 rounded-xl transition flex-shrink-0">
+                View Open Positions <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach([
+                ['fas fa-heart',          'bg-red-50',    'text-red-500',    'Meaningful Work',     'Make a real difference in patient lives every day.'],
+                ['fas fa-graduation-cap', 'bg-blue-50',   'text-blue-500',   'Growth & Learning',   'Continuous training and professional development opportunities.'],
+                ['fas fa-users',          'bg-green-50',  'text-green-500',  'Supportive Team',     'Compassionate colleagues in a truly collaborative environment.'],
+                ['fas fa-shield-alt',     'bg-purple-50', 'text-purple-500', 'Job Security',        'A stable, growing institution with long-term career paths.'],
+                ['fas fa-clock',          'bg-amber-50',  'text-amber-500',  'Work-Life Balance',   'Fair scheduling and supportive workplace policies.'],
+                ['fas fa-medal',          'bg-cyan-50',   'text-cyan-500',   'Recognition',         'Your contributions are valued and celebrated.'],
+            ] as [$icon,$bg,$col,$title,$desc])
+            <div class="{{ $bg }} rounded-2xl p-5 border border-gray-100 hover:shadow-md transition group">
+                <div class="w-11 h-11 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4">
+                    <i class="{{ $icon }} {{ $col }} text-lg"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm sm:text-base">{{ $title }}</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">{{ $desc }}</p>
+            </div>
+            @endforeach
+        </div>
+        <div class="text-center mt-7 sm:hidden">
+            <a href="{{ route('about.careers') }}"
+               class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-6 py-3 rounded-xl transition">
+                View Open Positions <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+{{-- Why Join Us (teaser linking to Careers) --}}
+<section class="py-10 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <span class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"><i class="fas fa-users text-xs"></i> Why Work With Us</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 mt-3">Why Join {{ $settings['site_name'] ?? 'Semere Primary Hospital' }}?</h2>
+                <p class="text-gray-500 text-sm mt-1">Be part of a team that makes a real difference in patient lives.</p>
+            </div>
+            <a href="{{ route('about.careers') }}" class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-4 py-2 rounded-xl transition flex-shrink-0">View Open Positions <i class="fas fa-arrow-right text-xs"></i></a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach([['fas fa-heart','bg-red-50','text-red-500','Meaningful Work','Make a real difference in patient lives every day.'],['fas fa-graduation-cap','bg-blue-50','text-blue-500','Growth & Learning','Continuous training and professional development.'],['fas fa-users','bg-green-50','text-green-500','Supportive Team','Compassionate colleagues in a collaborative environment.'],['fas fa-shield-alt','bg-purple-50','text-purple-500','Job Security','A stable, growing institution with long-term careers.'],['fas fa-clock','bg-amber-50','text-amber-500','Work-Life Balance','Fair scheduling and supportive workplace policies.'],['fas fa-medal','bg-cyan-50','text-cyan-500','Recognition','Your contributions are valued and celebrated.']] as [$icon,$bg,$col,$title,$desc])
+            <div class="{{ $bg }} rounded-2xl p-5 border border-gray-100 hover:shadow-md transition">
+                <div class="w-11 h-11 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4"><i class="{{ $icon }} {{ $col }} text-lg"></i></div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm sm:text-base">{{ $title }}</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">{{ $desc }}</p>
+            </div>
+            @endforeach
+        </div>
+        <div class="text-center mt-7 sm:hidden"><a href="{{ route('about.careers') }}" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-6 py-3 rounded-xl transition">View Open Positions <i class="fas fa-arrow-right text-xs"></i></a></div>
+    </div>
+</section>
+
+
+{{-- ── Why Work With Us (links to Careers page) ── --}}
+<section class="py-10 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+                <span class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-3">
+                    <i class="fas fa-users text-xs"></i> Why Work With Us
+                </span>
+                <h2 class="text-2xl font-extrabold text-gray-900">Why Join Semere Primary Hospital?</h2>
+                <p class="text-gray-500 text-sm mt-1">Be part of a team that makes a real difference every day.</p>
+            </div>
+            <a href="{{ route('about.careers') }}"
+               class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white
+                      text-sm font-bold px-5 py-2.5 rounded-xl transition flex-shrink-0 self-start">
+                View Open Positions <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach([
+                ['fas fa-heart',          'bg-red-50',    'text-red-500',    'Meaningful Work',   'Make a real difference in patient lives every day.'],
+                ['fas fa-graduation-cap', 'bg-blue-50',   'text-blue-500',   'Growth & Learning', 'Continuous training and professional development.'],
+                ['fas fa-users',          'bg-green-50',  'text-green-500',  'Supportive Team',   'Compassionate colleagues in a collaborative environment.'],
+                ['fas fa-shield-alt',     'bg-purple-50', 'text-purple-500', 'Job Security',      'A stable, growing institution with long-term careers.'],
+                ['fas fa-clock',          'bg-amber-50',  'text-amber-500',  'Work-Life Balance', 'Fair scheduling and supportive workplace policies.'],
+                ['fas fa-medal',          'bg-cyan-50',   'text-cyan-500',   'Recognition',       'Your contributions are valued and celebrated.'],
+            ] as [$icon,$bg,$col,$title,$desc])
+            <div class="{{ $bg }} rounded-2xl p-5 border border-gray-100 hover:shadow-md transition">
+                <div class="w-11 h-11 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4">
+                    <i class="{{ $icon }} {{ $col }} text-lg"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm sm:text-base">{{ $title }}</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">{{ $desc }}</p>
             </div>
             @endforeach
         </div>

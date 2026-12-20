@@ -13,34 +13,6 @@
 >
 </x-page-banner>
 
-{{-- Why Join Us --}}
-<section class="py-8 sm:py-16 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-10">
-            <span class="section-badge"><i class="fas fa-users text-xs"></i> Why Work With Us</span>
-            <h2 class="text-2xl font-extrabold text-gray-900 mt-4">Why Join {{ $settings['site_name'] ?? 'Semere Primary Hospital' }}?</h2>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            @foreach([
-                ['fas fa-heart',          'bg-red-50',    'text-red-500',    'Meaningful Work',     'Make a real difference in patient lives every day.'],
-                ['fas fa-graduation-cap', 'bg-blue-50',   'text-blue-500',   'Growth & Learning',   'Continuous training and professional development.'],
-                ['fas fa-users',          'bg-green-50',  'text-green-500',  'Supportive Team',     'Compassionate colleagues in a collaborative environment.'],
-                ['fas fa-shield-alt',     'bg-purple-50', 'text-purple-500', 'Job Security',        'A stable, growing institution with long-term careers.'],
-                ['fas fa-clock',          'bg-amber-50',  'text-amber-500',  'Work-Life Balance',   'Fair scheduling and supportive workplace policies.'],
-                ['fas fa-medal',          'bg-cyan-50',   'text-cyan-500',   'Recognition',         'Your contributions are valued and celebrated.'],
-            ] as [$icon,$bg,$col,$title,$desc])
-            <div class="{{ $bg }} rounded-2xl p-5 card-hover border border-gray-100">
-                <div class="w-11 h-11 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4">
-                    <i class="{{ $icon }} {{ $col }} text-lg"></i>
-                </div>
-                <h3 class="font-bold text-gray-900 mb-1 text-sm sm:text-base">{{ $title }}</h3>
-                <p class="text-gray-500 text-sm leading-relaxed">{{ $desc }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
 {{-- Current Vacancies --}}
 <section class="py-8 sm:py-16 bg-gray-50" id="vacancies">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
