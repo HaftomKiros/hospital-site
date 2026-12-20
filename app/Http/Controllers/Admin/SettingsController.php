@@ -23,13 +23,13 @@ class SettingsController extends Controller
         // Handle logo upload — file takes priority over URL field
         if ($request->hasFile('site_logo_file') && $request->file('site_logo_file')->isValid()) {
             $path = $request->file('site_logo_file')->store('branding', 'public');
-            $data['site_logo'] = Storage::url($path);
+            $data['site_logo'] = asset('storage/' . $path);
         }
 
         // Handle favicon upload — file takes priority over URL field
         if ($request->hasFile('site_favicon_file') && $request->file('site_favicon_file')->isValid()) {
             $path = $request->file('site_favicon_file')->store('branding', 'public');
-            $data['site_favicon'] = Storage::url($path);
+            $data['site_favicon'] = asset('storage/' . $path);
         }
 
         foreach ($data as $key => $value) {
