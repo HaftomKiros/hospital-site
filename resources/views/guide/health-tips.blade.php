@@ -22,7 +22,7 @@
             </div>
             <div>
                 <h2 class="text-2xl font-extrabold mb-2">Your Health Is Your Greatest Wealth</h2>
-                <p class="text-blue-100 leading-relaxed">Small daily habits make the biggest difference. Exercise regularly, eat balanced meals, drink enough water, and visit your doctor for routine check-ups â€” even when you feel well. Prevention is always better than cure.</p>
+                <p class="text-blue-100 leading-relaxed">Small daily habits make the biggest difference. Exercise regularly, eat balanced meals, drink enough water, and visit your doctor for routine check-ups "” even when you feel well. Prevention is always better than cure.</p>
             </div>
         </div>
 
@@ -42,11 +42,11 @@
                     'Walking is one of the best and most accessible exercises.',
                     'Stretching and flexibility exercises prevent injuries.',
                     'Children need at least 60 minutes of physical activity daily.',
-                    'Avoid sitting for long periods â€” take breaks to move around.',
+                    'Avoid sitting for long periods "” take breaks to move around.',
                 ]],
                 ['fas fa-brain','text-purple-500','bg-purple-50','Mental Health',[
                     'Talk to someone you trust when you feel stressed or overwhelmed.',
-                    'Get 7â€“8 hours of quality sleep every night.',
+                    'Get 7"“8 hours of quality sleep every night.',
                     'Practice deep breathing or meditation to reduce stress.',
                     'Maintain social connections with family and friends.',
                     'Seek professional help if you feel persistently sad or anxious.',
@@ -100,7 +100,7 @@
                     <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
                 </div>
                 <div>
-                    <h3 class="text-xl font-extrabold text-red-800">Warning Signs â€” Seek Emergency Care Immediately</h3>
+                    <h3 class="text-xl font-extrabold text-red-800">Warning Signs "” Seek Emergency Care Immediately</h3>
                     <p class="text-red-600 text-sm mt-1">Go to the emergency department or call us if you or someone you know experiences any of these:</p>
                 </div>
             </div>

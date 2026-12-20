@@ -52,7 +52,7 @@
         <h1 style="font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;
                    color:#fff;line-height:1.2;
                    margin:0 auto .75rem;max-width:700px;">
-            {{ $title }}
+            {!! $title !!}
         </h1>
 
         @if($subtitle)

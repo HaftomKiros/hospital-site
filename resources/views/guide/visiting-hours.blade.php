@@ -23,9 +23,9 @@
 
         <div class="grid sm:grid-cols-3 gap-5 mb-8">
             @foreach([
-                ['fas fa-hospital','bg-blue-600 text-white',   'Outpatient (OPD)',  'Mon â€“ Sat','8:00 AM â€“ 8:00 PM','Closed on public holidays (emergency always open)'],
-                ['fas fa-ambulance','bg-red-500 text-white',   'Emergency Unit',    'Every Day','24 Hours / 7 Days','Never closed â€” always staffed and ready'],
-                ['fas fa-flask','bg-green-600 text-white',     'Laboratory',        'Mon â€“ Sat','7:30 AM â€“ 6:00 PM','Urgent tests available outside normal hours'],
+                ['fas fa-hospital','bg-blue-600 text-white',   'Outpatient (OPD)',  'Mon "“ Sat','8:00 AM "“ 8:00 PM','Closed on public holidays (emergency always open)'],
+                ['fas fa-ambulance','bg-red-500 text-white',   'Emergency Unit',    'Every Day','24 Hours / 7 Days','Never closed "” always staffed and ready'],
+                ['fas fa-flask','bg-green-600 text-white',     'Laboratory',        'Mon "“ Sat','7:30 AM "“ 6:00 PM','Urgent tests available outside normal hours'],
             ] as [$icon,$bg,$name,$days,$hours,$note])
             <div class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover">
                 <div class="{{ $bg }} p-5 text-center">
@@ -59,10 +59,10 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         @foreach([
-                            ['General Ward',          '10:00 AM â€“ 12:00 PM','4:00 PM â€“ 6:00 PM','2 visitors'],
-                            ['Maternity Ward',        '10:00 AM â€“ 12:00 PM','4:00 PM â€“ 6:00 PM','Spouse only outside hours'],
+                            ['General Ward',          '10:00 AM "“ 12:00 PM','4:00 PM "“ 6:00 PM','2 visitors'],
+                            ['Maternity Ward',        '10:00 AM "“ 12:00 PM','4:00 PM "“ 6:00 PM','Spouse only outside hours'],
                             ['Pediatrics Ward',       'Parent stays 24/7',  'Parent stays 24/7','1 parent at all times'],
-                            ['Surgical Ward',         '10:00 AM â€“ 11:30 AM','5:00 PM â€“ 6:30 PM','1 visitor only'],
+                            ['Surgical Ward',         '10:00 AM "“ 11:30 AM','5:00 PM "“ 6:30 PM','1 visitor only'],
                             ['Private Rooms',         'Flexible',           'Flexible',          '2 visitors at a time'],
                             ['ICU / HDU',             'By arrangement only','By arrangement only','1 immediate family member'],
                         ] as [$ward,$morning,$afternoon,$max])

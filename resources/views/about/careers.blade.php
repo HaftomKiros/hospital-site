@@ -20,7 +20,7 @@
             <span class="section-badge"><i class="fas fa-briefcase text-xs"></i> Open Positions</span>
             <h2 class="text-2xl font-extrabold text-gray-900 mt-4">Current Vacancies</h2>
             <p class="text-gray-500 mt-2 max-w-xl mx-auto">
-                {{ $vacancies->count() > 0 ? $vacancies->count() . ' position(s) currently open â€” apply below.' : 'No vacancies at the moment. Check back soon.' }}
+                {{ $vacancies->count() > 0 ? $vacancies->count() . ' position(s) currently open "” apply below.' : 'No vacancies at the moment. Check back soon.' }}
             </p>
         </div>
 
@@ -79,7 +79,7 @@
                                 @foreach(array_filter(explode("\n", $vacancy->responsibilities)) as $r)
                                 <li class="flex items-start gap-2 text-sm text-gray-600">
                                     <i class="fas fa-check-circle text-blue-400 mt-0.5 flex-shrink-0 text-xs"></i>
-                                    {{ ltrim($r, 'â€¢- ') }}
+                                    {{ ltrim($r, '-- ') }}
                                 </li>
                                 @endforeach
                             </ul>
@@ -94,7 +94,7 @@
                                 @foreach(array_filter(explode("\n", $vacancy->qualifications)) as $q)
                                 <li class="flex items-start gap-2 text-sm text-gray-600">
                                     <i class="fas fa-star text-amber-400 mt-0.5 flex-shrink-0 text-xs"></i>
-                                    {{ ltrim($q, 'â€¢- ') }}
+                                    {{ ltrim($q, '-- ') }}
                                 </li>
                                 @endforeach
                             </ul>
@@ -233,7 +233,7 @@
                     <select name="experience" required
                             class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 text-gray-600 @error('experience') border-red-400 @enderror">
                         <option value="">Select experience</option>
-                        @foreach(['No experience (Fresh graduate)','Less than 1 year','1â€“2 years','3â€“5 years','6â€“10 years','10+ years'] as $e)
+                        @foreach(['No experience (Fresh graduate)','Less than 1 year','1"“2 years','3"“5 years','6"“10 years','10+ years'] as $e)
                         <option value="{{ $e }}" @selected(old('experience') === $e)>{{ $e }}</option>
                         @endforeach
                     </select>
@@ -287,7 +287,7 @@
                 @foreach([
                     ['1','fas fa-search','Find a Role','Browse open positions above and choose one that matches your skills.'],
                     ['2','fas fa-file-alt','Apply Online','Click Apply Now and complete the form with your details and CV link.'],
-                    ['3','fas fa-envelope','HR Review','Our HR team reviews all applications within 7â€“14 working days.'],
+                    ['3','fas fa-envelope','HR Review','Our HR team reviews all applications within 7"“14 working days.'],
                     ['4','fas fa-phone','Interview','Shortlisted candidates are contacted for an interview.'],
                 ] as [$step,$icon,$title,$desc])
                 <div class="flex flex-col items-center text-center gap-2">

@@ -8,7 +8,7 @@
 @php $heroStyle = $settings['hero_style'] ?? 'circles'; @endphp
 
 {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     HERO â€” Style 1: Circular Image Composition
+     HERO "” Style 1: Circular Image Composition
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @if($heroStyle === 'circles')
 <section class="hero-gradient min-h-[88vh] flex items-center relative overflow-hidden">
@@ -120,7 +120,7 @@
 </section>
 
 {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     HERO â€” Style 2: Full-screen Image Slider
+     HERO "” Style 2: Full-screen Image Slider
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @elseif($heroStyle === 'slider')
 <section class="relative min-h-[88vh] flex items-center overflow-hidden" id="heroSlider">
@@ -237,7 +237,7 @@
 @endif
 
 {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     HERO â€” Style 3: Split-Panel Slider (Light bg + Photo)
+     HERO "” Style 3: Split-Panel Slider (Light bg + Photo)
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @if($heroStyle === 'split')
 @php
@@ -281,7 +281,7 @@ $splitSlides = [
         'accent'    => '#1a56db',
         'badge'     => $settings['hero_slide3_badge'] ?? 'Chosen for Our Care.',
         'title'     => 'Advanced Facilities & Modern Care',
-        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit â€” all under one roof for your complete care.',
+        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "” all under one roof for your complete care.',
         'cta1_txt'  => 'View Departments',
         'cta1_url'  => route('facilities'),
         'cta1_icon' => 'fas fa-building',

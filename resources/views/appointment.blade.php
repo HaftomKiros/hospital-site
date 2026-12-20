@@ -58,7 +58,7 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.preferred_doctor') }}</label>
                     <select name="doctor_id" class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 text-gray-600">
                         <option value="">{{ __('site.any_doctor') }}</option>
-                        @foreach($doctors as $d)<option value="{{ $d->id }}" @selected(old('doctor_id')==$d->id)>{{ $d->name }} â€” {{ $d->specialty }}{{ $d->is_available ? '' : ' ('.__('site.busy').')' }}</option>@endforeach
+                        @foreach($doctors as $d)<option value="{{ $d->id }}" @selected(old('doctor_id')==$d->id)>{{ $d->name }} "” {{ $d->specialty }}{{ $d->is_available ? '' : ' ('.__('site.busy').')' }}</option>@endforeach
                     </select>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">

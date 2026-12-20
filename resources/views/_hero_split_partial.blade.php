@@ -1,6 +1,6 @@
 ﻿
 {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     HERO â€” Style 3: Split-Panel Slider (Light bg + Photo)
+     HERO "” Style 3: Split-Panel Slider (Light bg + Photo)
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @if($heroStyle === 'split')
 @php
@@ -44,7 +44,7 @@ $splitSlides = [
         'accent'    => '#1a56db',
         'badge'     => $settings['hero_slide3_badge'] ?? 'Chosen for Our Care.',
         'title'     => 'Advanced Facilities & Modern Care',
-        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit â€” all under one roof for your complete care.',
+        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "” all under one roof for your complete care.',
         'cta1_txt'  => 'View Departments',
         'cta1_url'  => route('facilities'),
         'cta1_icon' => 'fas fa-building',
