@@ -74,6 +74,41 @@
             </div>
         </div>
 
+        {{-- Logo & Favicon --}}
+        <div class="admin-card p-6">
+            <h3 class="font-bold text-slate-800 mb-5 flex items-center gap-2">
+                <i class="fas fa-image text-blue-500"></i> Logo &amp; Favicon
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Hospital Logo URL</label>
+                    @if(!empty($settings['site_logo']))
+                    <div class="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 inline-block">
+                        <img src="{{ $settings['site_logo'] }}" alt="Logo" class="h-12 object-contain">
+                    </div>
+                    @endif
+                    <input type="text" name="site_logo"
+                           value="{{ $settings['site_logo'] ?? '/images/semere_logo.png' }}"
+                           placeholder="/images/semere_logo.png"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
+                    <p class="text-xs text-slate-400 mt-1">Paste image URL or path. Shown in nav and footer.</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Favicon URL</label>
+                    @if(!empty($settings['site_favicon']))
+                    <div class="mb-3 p-3 bg-slate-50 rounded-xl border border-slate-200 inline-block">
+                        <img src="{{ $settings['site_favicon'] }}" alt="Favicon" class="h-8 w-8 object-contain">
+                    </div>
+                    @endif
+                    <input type="text" name="site_favicon"
+                           value="{{ $settings['site_favicon'] ?? '/images/semere_logo.png' }}"
+                           placeholder="/images/semere_logo.png"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
+                    <p class="text-xs text-slate-400 mt-1">Paste image URL or path. Shown in browser tab.</p>
+                </div>
+            </div>
+        </div>
+
         {{-- Map Location --}}
         <div class="admin-card p-6">
             <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">

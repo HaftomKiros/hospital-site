@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SettingsController extends Controller
 {
@@ -17,7 +18,19 @@ class SettingsController extends Controller
 
     public function update(Request $request)
     {
-        $data = $request->except(['_token', '_method']);
+        $data = $request->except(['_token', '_method', 'site_logo_file', 'site_favicon_file']);
+
+        // Handle logo file upload
+        if ($request->hasFile('site_logo_file') && $request->file('site_logo_file')->isValid()) {
+            $path = $request->file('site_logo_file')->store('branding', 'public');
+            $data['site_logo'] = Storage::url($path);
+        }
+
+        // Handle favicon file upload
+        if ($request->hasFile('site_favicon_file') && $request->file('site_favicon_file')->isValid()) {
+            $path = $request->file('site_favicon_file')->store('branding', 'public');
+            $data['site_favicon'] = Storage::url($path);
+        }
 
         foreach ($data as $key => $value) {
             SiteSetting::set($key, $value ?? '');

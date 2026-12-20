@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', ($settings['site_name'] ?? 'Semere Primary Hospital') . ($settings['site_title_separator'] ?? ' - ') . ($settings['site_tagline'] ?? 'Quality Care, Healthy Community'))</title>
     <meta name="description" content="@yield('meta_desc', $settings['site_tagline'] ?? '')">
-    <link rel="icon" type="image/png" href="/images/semere_logo.png">
-    <link rel="apple-touch-icon" href="/images/semere_logo.png">
+    <link rel="icon" type="image/png" href="{{ $settings['site_favicon'] ?? asset(\['site_logo'] ?? 'images/semere_logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ $settings['site_favicon'] ?? asset(\['site_logo'] ?? 'images/semere_logo.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <script>
@@ -185,7 +185,7 @@
             {{-- ── Logo ── --}}
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 flex-shrink-0 group" aria-label="Semere Primary Hospital">
                 <div class="relative">
-                    <img src="{{ asset('images/semere_logo.png') }}"
+                    <img src="{{ asset(\['site_logo'] ?? 'images/semere_logo.png') }}"
                          alt="Semere Primary Hospital"
                          class="w-10 h-10 object-contain rounded-xl shadow-sm group-hover:shadow-md transition-shadow">
                 </div>
@@ -465,7 +465,7 @@
             {{-- Brand --}}
             <div class="col-span-2 lg:col-span-1">
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="{{ asset('images/semere_logo.png') }}"
+                    <img src="{{ asset(\['site_logo'] ?? 'images/semere_logo.png') }}"
                          alt="Semere Primary Hospital Logo"
                          class="w-10 h-10 object-contain rounded-xl">
                     <div>
