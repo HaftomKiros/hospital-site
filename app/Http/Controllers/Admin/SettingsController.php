@@ -32,7 +32,7 @@ class SettingsController extends Controller
         }
 
         // Handle slider image uploads
-        foreach ([1, 2, 3] as $n) {
+        foreach ([1, 2, 3, 4, 5] as $n) {
             $field = "hero_slide{$n}_image_file";
             if ($request->hasFile($field) && $request->file($field)->isValid()) {
                 $data["hero_slide{$n}_image"] = StorageHelper::storePublic($request->file($field), 'slides');

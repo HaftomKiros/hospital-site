@@ -323,6 +323,8 @@
                     [1,'hero_slide1_image','hero_slide1_badge','Slide 1 (shown first)'],
                     [2,'hero_slide2_image','hero_slide2_badge','Slide 2'],
                     [3,'hero_slide3_image','hero_slide3_badge','Slide 3'],
+                    [4,'hero_slide4_image','hero_slide4_badge','Slide 4 (optional)'],
+                    [5,'hero_slide5_image','hero_slide5_badge','Slide 5 (optional)'],
                 ] as [$n,$imgKey,$badgeKey,$lbl])
                 <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
                     <p class="text-xs font-bold text-slate-500 uppercase flex items-center gap-2">

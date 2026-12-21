@@ -113,11 +113,14 @@
 
     {{-- Slides --}}
     @php
-    $slides = [
+    $slides = array_filter([
         ['image' => $settings['hero_slide1_image'] ?? 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80', 'badge' => $settings['hero_slide1_badge'] ?? 'Quality Care'],
         ['image' => $settings['hero_slide2_image'] ?? 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80', 'badge' => $settings['hero_slide2_badge'] ?? 'Advanced Technology'],
         ['image' => $settings['hero_slide3_image'] ?? 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80',   'badge' => $settings['hero_slide3_badge'] ?? 'Expert Medical Team'],
-    ];
+        !empty($settings['hero_slide4_image']) ? ['image' => $settings['hero_slide4_image'], 'badge' => $settings['hero_slide4_badge'] ?? 'Compassionate Care'] : null,
+        !empty($settings['hero_slide5_image']) ? ['image' => $settings['hero_slide5_image'], 'badge' => $settings['hero_slide5_badge'] ?? 'Your Health Matters'] : null,
+    ]);
+    $slides = array_values($slides);
     @endphp
 
     @foreach($slides as $si => $slide)
@@ -718,7 +721,7 @@ $splitSlides = [
         var newDot   = document.getElementById('dot-'   + current);
         if (newSlide) { newSlide.classList.replace('opacity-0','opacity-100'); newSlide.classList.remove('pointer-events-none'); }
         if (newDot)   { newDot.classList.add('w-7','h-2.5','bg-white'); newDot.classList.remove('w-2.5','h-2.5','bg-white/50'); }
-        @php $slideBadges = [ $settings['hero_slide1_badge'] ?? 'Quality Care', $settings['hero_slide2_badge'] ?? 'Advanced Technology', $settings['hero_slide3_badge'] ?? 'Expert Medical Team', ]; @endphp
+        @php $slideBadges = array_column($slides, 'badge'); @endphp
         var badges = @json($slideBadges);
         var badgeEl   = document.getElementById('slideBadgeText');
         var counterEl = document.getElementById('slideCounter');
