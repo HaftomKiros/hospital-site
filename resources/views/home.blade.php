@@ -25,7 +25,7 @@
                     {{ ls($settings,'hero_badge') }}
                 </span>
                 <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight">
-                    <span id="slideH1">{{ $slides[0]['h1'] }}</span>
+                    {{ ls($settings,'hero_heading1','Your Health') }}
                     <span class="text-red-500 font-black">+</span><br>
                     <span class="text-primary-600">{{ ls($settings,'hero_heading2','Our Commitment') }}</span>
                 </h1>
@@ -35,10 +35,10 @@
                 <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1">
                     <a href="{{ route('appointment') }}" class="btn-primary text-white px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow-lg">
                         <i class="fas fa-calendar-check"></i>
-                        <span id="slideBtn1">{{ $slides[0]['btn1'] }}</span>
+                        {{ ls($settings,'hero_btn_text','Book Appointment') }}
                     </a>
                     <a href="{{ route('services') }}" class="bg-white border-2 border-gray-200 text-gray-700 hover:border-primary-600 hover:text-primary-600 px-7 py-4 rounded-2xl font-bold flex items-center gap-2 text-sm sm:text-base transition shadow-sm">
-                        <i class="fas fa-info-circle"></i> <span id="slideBtn2">{{ $slides[0]['btn2'] }}</span>
+                        <i class="fas fa-info-circle"></i> Our Services
                     </a>
                 </div>
             </div>
@@ -113,12 +113,17 @@
 
     {{-- Slides --}}
     @php
+    $h1d  = ls($settings,'hero_heading1','Your Health');
+    $h2d  = ls($settings,'hero_heading2','Our Commitment');
+    $dd   = ls($settings,'hero_description');
+    $b1d  = ls($settings,'hero_btn_text','Book Appointment');
+    $b2d  = 'Our Services';
     $slides = array_filter([
-        ['image' => $settings['hero_slide1_image'] ?? 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80', 'badge' => $settings['hero_slide1_badge'] ?? 'Quality Care', 'mobile' => $settings['hero_slide1_mobile'] ?? ''],
-        ['image' => $settings['hero_slide2_image'] ?? 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80', 'badge' => $settings['hero_slide2_badge'] ?? 'Advanced Technology', 'mobile' => $settings['hero_slide2_mobile'] ?? ''],
-        ['image' => $settings['hero_slide3_image'] ?? 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80',   'badge' => $settings['hero_slide3_badge'] ?? 'Expert Medical Team', 'mobile' => $settings['hero_slide3_mobile'] ?? ''],
-        !empty($settings['hero_slide4_image']) ? ['image' => $settings['hero_slide4_image'], 'badge' => $settings['hero_slide4_badge'] ?? 'Compassionate Care', 'mobile' => $settings['hero_slide4_mobile'] ?? ''] : null,
-        !empty($settings['hero_slide5_image']) ? ['image' => $settings['hero_slide5_image'], 'badge' => $settings['hero_slide5_badge'] ?? 'Your Health Matters', 'mobile' => $settings['hero_slide5_mobile'] ?? ''] : null,
+        ['image'=>$settings['hero_slide1_image']??'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80','mobile'=>$settings['hero_slide1_mobile']??'','badge'=>$settings['hero_slide1_badge']??'Quality Care','h1'=>$settings['hero_slide1_heading1']??$h1d,'h2'=>$settings['hero_slide1_heading2']??$h2d,'desc'=>$settings['hero_slide1_description']??$dd,'btn1'=>$settings['hero_slide1_btn1']??$b1d,'btn2'=>$settings['hero_slide1_btn2']??$b2d],
+        ['image'=>$settings['hero_slide2_image']??'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80','mobile'=>$settings['hero_slide2_mobile']??'','badge'=>$settings['hero_slide2_badge']??'Advanced Technology','h1'=>$settings['hero_slide2_heading1']??$h1d,'h2'=>$settings['hero_slide2_heading2']??$h2d,'desc'=>$settings['hero_slide2_description']??$dd,'btn1'=>$settings['hero_slide2_btn1']??$b1d,'btn2'=>$settings['hero_slide2_btn2']??$b2d],
+        ['image'=>$settings['hero_slide3_image']??'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80','mobile'=>$settings['hero_slide3_mobile']??'','badge'=>$settings['hero_slide3_badge']??'Expert Medical Team','h1'=>$settings['hero_slide3_heading1']??$h1d,'h2'=>$settings['hero_slide3_heading2']??$h2d,'desc'=>$settings['hero_slide3_description']??$dd,'btn1'=>$settings['hero_slide3_btn1']??$b1d,'btn2'=>$settings['hero_slide3_btn2']??$b2d],
+        !empty($settings['hero_slide4_image'])?['image'=>$settings['hero_slide4_image'],'mobile'=>$settings['hero_slide4_mobile']??'','badge'=>$settings['hero_slide4_badge']??'Compassionate Care','h1'=>$settings['hero_slide4_heading1']??$h1d,'h2'=>$settings['hero_slide4_heading2']??$h2d,'desc'=>$settings['hero_slide4_description']??$dd,'btn1'=>$settings['hero_slide4_btn1']??$b1d,'btn2'=>$settings['hero_slide4_btn2']??$b2d]:null,
+        !empty($settings['hero_slide5_image'])?['image'=>$settings['hero_slide5_image'],'mobile'=>$settings['hero_slide5_mobile']??'','badge'=>$settings['hero_slide5_badge']??'Your Health Matters','h1'=>$settings['hero_slide5_heading1']??$h1d,'h2'=>$settings['hero_slide5_heading2']??$h2d,'desc'=>$settings['hero_slide5_description']??$dd,'btn1'=>$settings['hero_slide5_btn1']??$b1d,'btn2'=>$settings['hero_slide5_btn2']??$b2d]:null,
     ]);
     $slides = array_values($slides);
     @endphp
@@ -155,8 +160,7 @@
                 <span class="text-red-400 font-black">+</span><br>
                 <span class="text-blue-200" id="slideH2">{{ $slides[0]['h2'] }}</span>
             </h1>
-            <p class="hidden sm:block text-blue-100 text-sm leading-relaxed mb-6 sm:mb-7 max-w-lg sm:mx-0" id="slideDesc">{{ $slides[0]['desc'] }}
-            </p>
+            <p class="hidden sm:block text-blue-100 text-sm leading-relaxed mb-6 sm:mb-7 max-w-lg sm:mx-0" id="slideDesc">{{ $slides[0]['desc'] }}</p>
 
             <div class="flex flex-row gap-2 sm:gap-3 mb-4 sm:mb-8 justify-center sm:justify-start">
                 <a href="{{ route('appointment') }}" class="btn-primary text-white px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow-lg">
@@ -717,23 +721,25 @@ $splitSlides = [
         var newDot   = document.getElementById('dot-'   + current);
         if (newSlide) { newSlide.classList.replace('opacity-0','opacity-100'); newSlide.classList.remove('pointer-events-none'); }
         if (newDot)   { newDot.classList.add('w-7','h-2.5','bg-white'); newDot.classList.remove('w-2.5','h-2.5','bg-white/50'); }
-                @php $slideData = array_values(array_map(fn($s)=>['badge'=>$s['badge'],'h1'=>$s['h1'],'h2'=>$s['h2'],'desc'=>$s['desc'],'btn1'=>$s['btn1'],'btn2'=>$s['btn2']], $slides)); @endphp
+        @php $slideData = array_values(array_map(fn($s)=>['badge'=>$s['badge'],'h1'=>$s['h1'],'h2'=>$s['h2'],'desc'=>$s['desc'],'btn1'=>$s['btn1'],'btn2'=>$s['btn2']], $slides)); @endphp
         var slideData = @json($slideData);
         var d = slideData[current] || {};
-        var badgeEl = document.getElementById('slideBadgeText');
-        var h1El    = document.getElementById('slideH1');
-        var h2El    = document.getElementById('slideH2');
-        var descEl  = document.getElementById('slideDesc');
-        var btn1El  = document.getElementById('slideBtn1');
-        var btn2El  = document.getElementById('slideBtn2');
-        var counterEl = document.getElementById('slideCounter');
-        if (badgeEl) badgeEl.textContent = d.badge || '';
-        if (h1El)    h1El.textContent    = d.h1    || '';
-        if (h2El)    h2El.textContent    = d.h2    || '';
-        if (descEl)  descEl.textContent  = d.desc  || '';
-        if (btn1El)  btn1El.textContent  = d.btn1  || '';
-        if (btn2El)  btn2El.textContent  = d.btn2  || '';
-        if (counterEl) counterEl.textContent = current + 1;
+        var els = {
+            badge:   document.getElementById('slideBadgeText'),
+            h1:      document.getElementById('slideH1'),
+            h2:      document.getElementById('slideH2'),
+            desc:    document.getElementById('slideDesc'),
+            btn1:    document.getElementById('slideBtn1'),
+            btn2:    document.getElementById('slideBtn2'),
+            counter: document.getElementById('slideCounter'),
+        };
+        if (els.badge)   els.badge.textContent   = d.badge || '';
+        if (els.h1)      els.h1.textContent      = d.h1    || '';
+        if (els.h2)      els.h2.textContent      = d.h2    || '';
+        if (els.desc)    els.desc.textContent    = d.desc  || '';
+        if (els.btn1)    els.btn1.textContent    = d.btn1  || '';
+        if (els.btn2)    els.btn2.textContent    = d.btn2  || '';
+        if (els.counter) els.counter.textContent = current + 1;
     };
 })();
 </script>
