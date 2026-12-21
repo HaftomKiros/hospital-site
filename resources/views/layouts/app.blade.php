@@ -1,8 +1,9 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="margin:0;padding:0;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>@yield('title', ($settings['site_name'] ?? 'Semere Primary Hospital') . ($settings['site_title_separator'] ?? ' - ') . ($settings['site_tagline'] ?? 'Quality Care, Healthy Community'))</title>
     <meta name="description" content="@yield('meta_desc', $settings['site_tagline'] ?? '')">
     <link rel="icon" type="image/png" href="{{ !empty($settings['site_favicon']) ? $settings['site_favicon'] : asset('images/semere_logo.png') }}">
@@ -106,7 +107,8 @@
         .section-badge { background:rgba(26,86,219,.1); color:#1a56db; display:inline-flex; align-items:center; gap:6px; padding:6px 16px; border-radius:50px; font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
         .star { color:#f59e0b; }
         [x-cloak] { display: none !important; }
-        body { overflow-x: hidden; }
+        body { overflow-x: hidden; margin: 0; padding: 0; }
+        * { box-sizing: border-box; }
         img { max-width: 100%; }
         input, select, textarea, button { max-width: 100%; box-sizing: border-box; }
 
