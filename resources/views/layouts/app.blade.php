@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" href="{{ !empty($settings['site_favicon']) ? $settings['site_favicon'] : asset('images/semere_logo.png') }}">
     <link rel="apple-touch-icon" href="{{ !empty($settings['site_favicon']) ? $settings['site_favicon'] : asset('images/semere_logo.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>html,body{margin:0!important;padding:0!important;}</style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <script>
         tailwind.config = {
@@ -125,7 +126,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="font-sans bg-white text-gray-800">
+<body class="font-sans bg-white text-gray-800 m-0 p-0">
 
 {{-- Top Bar --}}
 <div class="bg-gray-900 text-gray-300 text-xs py-2 px-4">
