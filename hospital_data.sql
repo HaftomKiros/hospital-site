@@ -1,5 +1,5 @@
 -- Semere Primary Hospital - Full MySQL Export
--- Generated: 2026-12-21 06:38:22
+-- Generated: 2026-12-21 08:10:59
 -- SQLite -> MySQL
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -922,7 +922,7 @@ INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) V
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('183', 'nav_pg_show_faq', '1', '2026-12-18 10:46:28', '2026-12-18 10:46:28');
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('184', 'nav_pg_show_visiting', '1', '2026-12-18 10:46:28', '2026-12-18 10:46:28');
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('185', 'nav_pg_show_rights', '1', '2026-12-18 10:46:28', '2026-12-18 10:46:28');
-INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('186', 'site_title_separator', '-', '2026-12-18 14:55:46', '2026-12-18 15:22:13');
+INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('186', 'site_title_separator', ' - ', '2026-12-18 14:55:46', '2026-12-21 08:10:34');
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('187', 'nav_show_news', '1', '2026-12-18 18:11:04', '2026-12-18 18:11:04');
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('188', 'nav_news_show_all', '1', '2026-12-18 18:11:04', '2026-12-18 18:11:04');
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('189', 'nav_news_show_events', '1', '2026-12-18 18:11:04', '2026-12-18 18:11:04');
