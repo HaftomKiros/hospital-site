@@ -15,14 +15,22 @@ class StorageHelper
         // Store to storage/app/public
         $path = $file->store($folder, 'public');
 
-        // On cPanel with LiteSpeed, copy directly to public_html/storage
-        $publicHtmlStorage = dirname(public_path()) . '/public_html/storage';
-        if (is_dir($publicHtmlStorage)) {
-            $dest = $publicHtmlStorage . '/' . $path;
-            if (!is_dir(dirname($dest))) {
-                mkdir(dirname($dest), 0775, true);
+        // Try multiple possible public_html/storage locations
+        $possiblePaths = [
+            '/home/' . get_current_user() . '/public_html/storage',  // cPanel standard
+            dirname(dirname(public_path())) . '/public_html/storage', // one level up from project
+            public_path('storage'),                                    // local symlink
+        ];
+
+        foreach ($possiblePaths as $publicStorage) {
+            if (is_dir($publicStorage) && $publicStorage !== public_path('storage')) {
+                $dest = $publicStorage . '/' . $path;
+                if (!is_dir(dirname($dest))) {
+                    mkdir(dirname($dest), 0775, true);
+                }
+                copy(Storage::disk('public')->path($path), $dest);
+                break;
             }
-            copy(Storage::disk('public')->path($path), $dest);
         }
 
         return '/storage/' . $path;
