@@ -19,7 +19,10 @@ class SettingsController extends Controller
     public function update(Request $request)
     {
         $data = $request->except(['_token', '_method', 'site_logo_file', 'site_favicon_file',
-            'hero_slide1_image_file', 'hero_slide2_image_file', 'hero_slide3_image_file']);
+            'hero_slide1_image_file', 'hero_slide2_image_file', 'hero_slide3_image_file',
+            'hero_slide4_image_file', 'hero_slide5_image_file',
+            'hero_slide1_mobile_file', 'hero_slide2_mobile_file', 'hero_slide3_mobile_file',
+            'hero_slide4_mobile_file', 'hero_slide5_mobile_file']);
 
         // Handle logo upload
         if ($request->hasFile('site_logo_file') && $request->file('site_logo_file')->isValid()) {
@@ -33,9 +36,11 @@ class SettingsController extends Controller
 
         // Handle slider image uploads
         foreach ([1, 2, 3, 4, 5] as $n) {
-            $field = "hero_slide{$n}_image_file";
-            if ($request->hasFile($field) && $request->file($field)->isValid()) {
-                $data["hero_slide{$n}_image"] = StorageHelper::storePublic($request->file($field), 'slides');
+            if ($request->hasFile("hero_slide{$n}_image_file") && $request->file("hero_slide{$n}_image_file")->isValid()) {
+                $data["hero_slide{$n}_image"] = StorageHelper::storePublic($request->file("hero_slide{$n}_image_file"), 'slides');
+            }
+            if ($request->hasFile("hero_slide{$n}_mobile_file") && $request->file("hero_slide{$n}_mobile_file")->isValid()) {
+                $data["hero_slide{$n}_mobile"] = StorageHelper::storePublic($request->file("hero_slide{$n}_mobile_file"), 'slides');
             }
         }
 

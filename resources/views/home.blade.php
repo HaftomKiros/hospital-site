@@ -109,16 +109,16 @@
      HERO "” Style 2: Full-screen Image Slider
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @elseif($heroStyle === 'slider')
-<section class="relative overflow-hidden" id="heroSlider" style="min-height:clamp(480px,88vh,900px);">
+<section class="relative overflow-hidden" id="heroSlider" style="min-height:clamp(420px,85vh,900px);">
 
     {{-- Slides --}}
     @php
     $slides = array_filter([
-        ['image' => $settings['hero_slide1_image'] ?? 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80', 'badge' => $settings['hero_slide1_badge'] ?? 'Quality Care'],
-        ['image' => $settings['hero_slide2_image'] ?? 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80', 'badge' => $settings['hero_slide2_badge'] ?? 'Advanced Technology'],
-        ['image' => $settings['hero_slide3_image'] ?? 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80',   'badge' => $settings['hero_slide3_badge'] ?? 'Expert Medical Team'],
-        !empty($settings['hero_slide4_image']) ? ['image' => $settings['hero_slide4_image'], 'badge' => $settings['hero_slide4_badge'] ?? 'Compassionate Care'] : null,
-        !empty($settings['hero_slide5_image']) ? ['image' => $settings['hero_slide5_image'], 'badge' => $settings['hero_slide5_badge'] ?? 'Your Health Matters'] : null,
+        ['image' => $settings['hero_slide1_image'] ?? 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80', 'badge' => $settings['hero_slide1_badge'] ?? 'Quality Care', 'mobile' => $settings['hero_slide1_mobile'] ?? ''],
+        ['image' => $settings['hero_slide2_image'] ?? 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80', 'badge' => $settings['hero_slide2_badge'] ?? 'Advanced Technology', 'mobile' => $settings['hero_slide2_mobile'] ?? ''],
+        ['image' => $settings['hero_slide3_image'] ?? 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80',   'badge' => $settings['hero_slide3_badge'] ?? 'Expert Medical Team', 'mobile' => $settings['hero_slide3_mobile'] ?? ''],
+        !empty($settings['hero_slide4_image']) ? ['image' => $settings['hero_slide4_image'], 'badge' => $settings['hero_slide4_badge'] ?? 'Compassionate Care', 'mobile' => $settings['hero_slide4_mobile'] ?? ''] : null,
+        !empty($settings['hero_slide5_image']) ? ['image' => $settings['hero_slide5_image'], 'badge' => $settings['hero_slide5_badge'] ?? 'Your Health Matters', 'mobile' => $settings['hero_slide5_mobile'] ?? ''] : null,
     ]);
     $slides = array_values($slides);
     @endphp
@@ -127,13 +127,18 @@
     <div class="hero-slide absolute inset-0 transition-opacity duration-700 {{ $si === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none' }}"
          id="slide-{{ $si }}">
         <img src="{{ $slide['image'] }}" alt="Slide {{ $si+1 }}"
-             class="w-full h-full object-cover absolute inset-0">
+             class="w-full h-full object-cover absolute inset-0 {{ !empty($slide['mobile']) ? 'hidden sm:block' : '' }}">
+        @if(!empty($slide['mobile']))
+        <img src="{{ $slide['mobile'] }}" alt="Slide mobile"
+             class="w-full h-full object-cover absolute inset-0 sm:hidden" style="object-position:center top;">
+        @endif
+        <div class="absolute inset-0 sm:hidden" style="background:linear-gradient(to bottom,rgba(5,15,40,0.45) 0%,rgba(5,15,40,0.85) 100%);"></div>
         <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(10,20,60,0.6) 0%,rgba(10,20,60,0.75) 100%);"></div><div class="absolute inset-0 hidden sm:block" style="background:linear-gradient(to right,rgba(10,20,60,0.85) 0%,rgba(10,20,60,0.5) 60%,transparent 100%);"></div>
     </div>
     @endforeach
 
     {{-- Content overlay --}}
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex items-center" style="min-height:clamp(480px,88vh,900px);">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex items-center" style="min-height:clamp(420px,85vh,900px);">
         <div class="w-full sm:max-w-2xl text-center sm:text-left py-14 sm:py-0">
 
             {{-- Slide badge (changes per slide) --}}
@@ -142,12 +147,12 @@
                 <span id="slideBadgeText">{{ $slides[0]['badge'] }}</span>
             </div>
 
-            <h1 class="text-2xl sm:text-4xl xl:text-5xl font-extrabold text-white leading-tight tracking-tight mb-4 sm:mb-5">
+            <h1 class="text-xl sm:text-4xl xl:text-5xl font-extrabold text-white leading-tight tracking-tight mb-3 sm:mb-5">
                 {{ ls($settings,'hero_heading1','Your Health') }}
                 <span class="text-red-400 font-black">+</span><br>
                 <span class="text-blue-200">{{ ls($settings,'hero_heading2','Our Commitment') }}</span>
             </h1>
-            <p class="text-blue-100 text-sm leading-relaxed mb-6 sm:mb-7 max-w-lg mx-auto sm:mx-0">
+            <p class="text-blue-100 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-7 max-w-lg mx-auto sm:mx-0 line-clamp-3 sm:line-clamp-none">
                 {{ ls($settings,'hero_description') }}
             </p>
 
