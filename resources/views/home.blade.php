@@ -33,7 +33,7 @@
                     {{ ls($settings,'hero_description') }}
                 </p>
                 <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1">
-                    <a href="{{ route('appointment') }}" class="btn-primary text-white px-7 py-4 rounded-2xl font-bold flex items-center gap-2 text-sm sm:text-base shadow-lg">
+                    <a href="{{ route('appointment') }}" class="btn-primary text-white px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg">
                         <i class="fas fa-calendar-check"></i>
                         {{ ls($settings,'hero_btn_text','Book Appointment') }}
                     </a>
@@ -109,7 +109,7 @@
      HERO "” Style 2: Full-screen Image Slider
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @elseif($heroStyle === 'slider')
-<section class="relative min-h-[88vh] flex items-center overflow-hidden" id="heroSlider">
+<section class="relative overflow-hidden" id="heroSlider" style="min-height:clamp(480px,88vh,900px);">
 
     {{-- Slides --}}
     @php
@@ -128,13 +128,13 @@
          id="slide-{{ $si }}">
         <img src="{{ $slide['image'] }}" alt="Slide {{ $si+1 }}"
              class="w-full h-full object-cover absolute inset-0">
-        <div class="absolute inset-0 bg-gradient-to-r from-blue-950/80 via-blue-900/60 to-transparent"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(10,20,60,0.6) 0%,rgba(10,20,60,0.75) 100%);"></div><div class="absolute inset-0 hidden sm:block" style="background:linear-gradient(to right,rgba(10,20,60,0.85) 0%,rgba(10,20,60,0.5) 60%,transparent 100%);"></div>
     </div>
     @endforeach
 
     {{-- Content overlay --}}
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 w-full">
-        <div class="max-w-2xl">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex items-center" style="min-height:clamp(480px,88vh,900px);">
+        <div class="w-full sm:max-w-2xl text-center sm:text-left py-14 sm:py-0">
 
             {{-- Slide badge (changes per slide) --}}
             <div id="slideBadge" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-5 transition-all duration-500">
@@ -142,17 +142,17 @@
                 <span id="slideBadgeText">{{ $slides[0]['badge'] }}</span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold text-white leading-tight tracking-tight mb-5">
+            <h1 class="text-2xl sm:text-4xl xl:text-5xl font-extrabold text-white leading-tight tracking-tight mb-4 sm:mb-5">
                 {{ ls($settings,'hero_heading1','Your Health') }}
                 <span class="text-red-400 font-black">+</span><br>
                 <span class="text-blue-200">{{ ls($settings,'hero_heading2','Our Commitment') }}</span>
             </h1>
-            <p class="text-blue-200 text-sm leading-relaxed mb-7 max-w-lg">
+            <p class="text-blue-100 text-sm leading-relaxed mb-6 sm:mb-7 max-w-lg mx-auto sm:mx-0">
                 {{ ls($settings,'hero_description') }}
             </p>
 
-            <div class="flex flex-wrap gap-3 mb-10">
-                <a href="{{ route('appointment') }}" class="btn-primary text-white px-7 py-4 rounded-2xl font-bold flex items-center gap-2 text-sm sm:text-base shadow-lg">
+            <div class="flex flex-col sm:flex-row gap-3 mb-6 sm:mb-8 justify-center sm:justify-start">
+                <a href="{{ route('appointment') }}" class="btn-primary text-white px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg">
                     <i class="fas fa-calendar-check"></i>
                     {{ ls($settings,'hero_btn_text','Book Appointment') }}
                 </a>
@@ -161,17 +161,6 @@
                 </a>
             </div>
 
-            {{-- Trust strip --}}
-            <div class="flex items-center gap-4">
-                <div class="flex -space-x-2.5">
-                    @foreach(['https://i.pravatar.cc/40?img=11','https://i.pravatar.cc/40?img=12','https://i.pravatar.cc/40?img=13','https://i.pravatar.cc/40?img=14'] as $av)
-                    <img src="{{ $av }}" class="w-9 h-9 rounded-full border-2 border-white/50 object-cover" alt="patient">
-                    @endforeach
-                </div>
-                <div>
-                    <div class="flex gap-0.5">@for($i=0;$i<5;$i++)<i class="fas fa-star text-amber-400 text-xs"></i>@endfor</div>
-                    <p class="text-xs text-blue-200 font-medium">Trusted by <strong class="text-white">{{ $settings['hero_trusted'] ?? '20,000+' }}</strong> Patients</p>
-                </div>
             </div>
         </div>
     </div>
