@@ -41,20 +41,6 @@
                         <i class="fas fa-info-circle"></i> Our Services
                     </a>
                 </div>
-                <div class="flex items-center justify-center lg:justify-start gap-4 pt-2">
-                    <div class="flex -space-x-2.5">
-                        @foreach(['https://i.pravatar.cc/40?img=11','https://i.pravatar.cc/40?img=12','https://i.pravatar.cc/40?img=13','https://i.pravatar.cc/40?img=14'] as $av)
-                        <img src="{{ $av }}" class="w-9 h-9 rounded-full border-2 border-white object-cover shadow" alt="patient">
-                        @endforeach
-                    </div>
-                    <div>
-                        <div class="flex gap-0.5 mb-0.5">@for($i=0;$i<5;$i++)<i class="fas fa-star star text-xs"></i>@endfor</div>
-                        <p class="text-xs text-gray-500 font-medium">
-                            Trusted by <strong class="text-gray-700">{{ $settings['hero_trusted'] ?? '20,000+' }}</strong> Patients
-                            &bull; <strong class="text-gray-700">{{ $settings['hero_rating'] ?? '4.8' }}</strong> Rating
-                        </p>
-                    </div>
-                </div>
             </div>
 
             {{-- Right: Circular images --}}
