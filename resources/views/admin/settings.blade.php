@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin')
+@extends('layouts.admin')
 @section('title', 'Site Settings')
 @section('page-title', 'Site Settings')
 @section('page-subtitle', 'Control every piece of content shown on the public website')

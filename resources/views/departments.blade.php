@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 @php
     $sep = $settings['site_title_separator'] ?? ' - ';
 

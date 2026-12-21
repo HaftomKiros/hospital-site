@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin')
+@extends('layouts.admin')
 @section('title', $department ? 'Edit ' . $department->title : 'Add Department')
 @section('page-title', $department ? 'Edit Department' : 'Add New Department')
 @section('page-subtitle', $department ? 'Update department details and content' : 'Create a new medical department')

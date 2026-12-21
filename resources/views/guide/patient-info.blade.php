@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
 
 @section('title', 'Patient Information' . $sep . ($settings['site_name'] ?? 'Semere Primary Hospital'))

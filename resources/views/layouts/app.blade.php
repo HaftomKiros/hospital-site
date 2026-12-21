@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" style="margin:0;padding:0;">
 <head>
     <meta charset="UTF-8">

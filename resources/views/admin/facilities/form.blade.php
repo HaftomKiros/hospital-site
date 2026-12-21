@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin')
+@extends('layouts.admin')
 @section('title', $facility ? 'Edit Department' : 'Add Department')
 @section('page-title', $facility ? 'Edit Department' : 'Add New Department')
 @section('page-subtitle', 'Each field supports English, Amharic and Tigrinya')
