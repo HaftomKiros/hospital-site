@@ -132,14 +132,17 @@
         <img src="{{ $slide['mobile'] }}" alt="Slide mobile"
              class="w-full h-full object-cover absolute inset-0 sm:hidden" style="object-position:center top;">
         @endif
-        <div class="absolute inset-0 sm:hidden" style="background:linear-gradient(to bottom,rgba(5,15,40,0.45) 0%,rgba(5,15,40,0.85) 100%);"></div>
-        <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(10,20,60,0.6) 0%,rgba(10,20,60,0.75) 100%);"></div><div class="absolute inset-0 hidden sm:block" style="background:linear-gradient(to right,rgba(10,20,60,0.85) 0%,rgba(10,20,60,0.5) 60%,transparent 100%);"></div>
+        <div class="absolute inset-0 sm:hidden" style="background:linear-gradient(to bottom,rgba(5,15,40,0.55) 0%,rgba(5,15,40,0.88) 100%);"></div>
+        {{-- Desktop: dark left, clear right --}}
+        <div class="absolute inset-0 hidden sm:block" style="background:linear-gradient(to right, rgba(5,15,50,0.93) 0%, rgba(5,15,50,0.88) 30%, rgba(5,15,50,0.45) 52%, rgba(5,15,50,0.08) 70%, transparent 100%);"></div>
+        {{-- Bottom fade for slide counter visibility --}}
+        <div class="absolute inset-0 hidden sm:block" style="background:linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 20%);"></div>
     </div>
     @endforeach
 
     {{-- Content overlay --}}
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex items-center" style="min-height:clamp(420px,85vh,900px);">
-        <div class="w-full sm:max-w-2xl text-center sm:text-left py-14 sm:py-0">
+        <div class="w-full sm:max-w-xl lg:max-w-lg text-center sm:text-left py-14 sm:py-0">
 
             {{-- Slide badge (changes per slide) --}}
             <div id="slideBadge" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-5 transition-all duration-500">
