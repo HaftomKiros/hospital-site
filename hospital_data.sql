@@ -1,5 +1,5 @@
 -- Semere Primary Hospital - Full MySQL Export
--- Generated: 2026-12-20 05:35:12
+-- Generated: 2026-12-21 06:38:22
 -- SQLite -> MySQL
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -55,7 +55,7 @@ INSERT INTO `news` (`id`, `title`, `title_am`, `title_ti`, `slug`, `category`, `
 INSERT INTO `news` (`id`, `title`, `title_am`, `title_ti`, `slug`, `category`, `excerpt`, `excerpt_am`, `excerpt_ti`, `body`, `body_am`, `body_ti`, `image`, `author`, `event_date`, `event_location`, `status`, `published_at`, `sort_order`, `views`, `created_at`, `updated_at`) VALUES ('5', 'New Digital X-Ray Equipment Installed', NULL, NULL, 'new-digital-x-ray-equipment-installed', 'announcement', 'Semere Primary Hospital has installed a new state-of-the-art digital X-ray system in our Radiology department, delivering faster results and clearer imaging for better patient outcomes.', NULL, NULL, NULL, NULL, NULL, 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80', 'Hospital Administration', NULL, NULL, 'published', '2026-12-18 09:00:53', '5', '2', '2026-12-18 09:00:53', '2026-12-18 19:16:39');
 INSERT INTO `news` (`id`, `title`, `title_am`, `title_ti`, `slug`, `category`, `excerpt`, `excerpt_am`, `excerpt_ti`, `body`, `body_am`, `body_ti`, `image`, `author`, `event_date`, `event_location`, `status`, `published_at`, `sort_order`, `views`, `created_at`, `updated_at`) VALUES ('6', 'Community Blood Donation Drive — February 2026', NULL, NULL, 'community-blood-donation-drive-february-2026', 'event', 'We are calling on healthy members of our community to donate blood during our upcoming drive. Every donation saves lives. Light refreshments provided for all donors.', NULL, NULL, NULL, NULL, NULL, 'https://images.unsplash.com/photo-1536064479547-7ee40b74b807?w=800&q=80', 'Dr. Dawit Amanuel', '2026-02-10', 'Semere Primary Hospital — Outpatient Hall', 'published', '2026-12-18 09:00:53', '6', '0', '2026-12-18 09:00:53', '2026-12-18 09:00:53');
 
--- Table: `page_visits` (659 rows)
+-- Table: `page_visits` (666 rows)
 TRUNCATE TABLE `page_visits`;
 INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('1', '/services', '127.0.0.1', '34472EO0zqGShApt52xPvMNltyIiZjidCtinVp6A', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://127.0.0.1:8000/appointment', '2026-12-17 17:54:55', '2026-12-17 17:54:55');
 INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('2', '/', '127.0.0.1', 'P7OWVRWlKPKHDSm5F2Um9iRTCRwkK8ncwyUwf4ZR', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-17 17:55:48', '2026-12-17 17:55:48');
@@ -716,6 +716,13 @@ INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `refe
 INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('657', '/', '127.0.0.1', 'yxNsO1MNwSpkOYCVm3xj55XXdm1LVfQcBRCeq4qH', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-20 04:35:11', '2026-12-20 04:35:11');
 INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('658', '/', '127.0.0.1', 'yxNsO1MNwSpkOYCVm3xj55XXdm1LVfQcBRCeq4qH', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-20 04:36:04', '2026-12-20 04:36:04');
 INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('659', '/', '127.0.0.1', 'yxNsO1MNwSpkOYCVm3xj55XXdm1LVfQcBRCeq4qH', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-20 05:23:11', '2026-12-20 05:23:11');
+INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('660', '/', '127.0.0.1', '55d4faJIzJloHjYZpBS44kkP3ERe7AHQ3exlZ8ET', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-21 06:16:24', '2026-12-21 06:16:24');
+INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('661', '/', '127.0.0.1', '55d4faJIzJloHjYZpBS44kkP3ERe7AHQ3exlZ8ET', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-21 06:18:42', '2026-12-21 06:18:42');
+INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('662', '/', '127.0.0.1', '55d4faJIzJloHjYZpBS44kkP3ERe7AHQ3exlZ8ET', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-21 06:19:08', '2026-12-21 06:19:08');
+INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('663', '/', '127.0.0.1', '55d4faJIzJloHjYZpBS44kkP3ERe7AHQ3exlZ8ET', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '', '2026-12-21 06:21:18', '2026-12-21 06:21:18');
+INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('664', '/news', '127.0.0.1', '55d4faJIzJloHjYZpBS44kkP3ERe7AHQ3exlZ8ET', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://127.0.0.1:8000/', '2026-12-21 06:23:12', '2026-12-21 06:23:12');
+INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('665', '/news', '127.0.0.1', '55d4faJIzJloHjYZpBS44kkP3ERe7AHQ3exlZ8ET', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://127.0.0.1:8000/', '2026-12-21 06:25:30', '2026-12-21 06:25:30');
+INSERT INTO `page_visits` (`id`, `page`, `ip`, `session_id`, `user_agent`, `referer`, `created_at`, `updated_at`) VALUES ('666', '/news', '127.0.0.1', '55d4faJIzJloHjYZpBS44kkP3ERe7AHQ3exlZ8ET', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://127.0.0.1:8000/', '2026-12-21 06:28:52', '2026-12-21 06:28:52');
 
 -- Table: `services` (8 rows)
 TRUNCATE TABLE `services`;
@@ -925,8 +932,8 @@ INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) V
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('193', 'site_lat', '12.7920', '2026-12-19 10:18:46', '2026-12-19 10:18:46');
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('194', 'site_lng', '39.5580', '2026-12-19 10:18:46', '2026-12-19 10:18:46');
 INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('195', 'site_map_zoom', '16', '2026-12-19 10:18:46', '2026-12-19 10:18:46');
-INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('196', 'site_logo', '/storage/branding/c5bNOh2s10qZWhNDY0sTyZJ7vlQW8q9UKoakvlET.png', '2026-12-20 04:15:06', '2026-12-20 05:33:34');
-INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('197', 'site_favicon', '/storage/branding/VGAwxg3PWQ9lPTjRn74LeEnSymvj0WoCcyXO8fd7.png', '2026-12-20 04:15:06', '2026-12-20 05:33:45');
+INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('196', 'site_logo', '/images/semere_logo.png', '2026-12-20 04:15:06', '2026-12-21 06:38:02');
+INSERT INTO `site_settings` (`id`, `key`, `value`, `created_at`, `updated_at`) VALUES ('197', 'site_favicon', '/images/semere_logo.png', '2026-12-20 04:15:06', '2026-12-21 06:38:02');
 
 -- Table: `testimonials` (3 rows)
 TRUNCATE TABLE `testimonials`;
