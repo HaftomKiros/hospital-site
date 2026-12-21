@@ -330,13 +330,22 @@
                         {{ $lbl }}
                     </p>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Background Image URL</label>
-                        <input type="url" name="{{ $imgKey }}" value="{{ $settings[$imgKey] ?? '' }}"
-                               placeholder="https://..."
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Background Image</label>
+                        {{-- File upload --}}
+                        <input type="file" name="hero_slide{{ $n }}_image_file" accept="image/*"
+                               class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-blue-500 mb-2">
+                        <p class="text-xs text-slate-400 mb-1">Upload image (1920x800px recommended) — OR paste URL below</p>
+                        <input type="text" name="{{ $imgKey }}" value="{{ $settings[$imgKey] ?? '' }}"
+                               placeholder="https://... or leave empty if uploading"
                                class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                oninput="previewImg('slide{{ $n }}_prev', this.value)">
-                        <img id="slide{{ $n }}_prev" src="{{ $settings[$imgKey] ?? '' }}"
-                             class="mt-2 h-16 w-28 rounded-xl object-cover border border-slate-200 {{ empty($settings[$imgKey]) ? 'hidden' : '' }}">
+                        @if(!empty($settings[$imgKey]))
+                        <img id="slide{{ $n }}_prev" src="{{ $settings[$imgKey] }}"
+                             class="mt-2 h-20 w-40 rounded-xl object-cover border border-slate-200">
+                        @else
+                        <img id="slide{{ $n }}_prev" src=""
+                             class="mt-2 h-20 w-40 rounded-xl object-cover border border-slate-200 hidden">
+                        @endif
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Slide Badge Label</label>
