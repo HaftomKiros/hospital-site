@@ -370,6 +370,50 @@
                                placeholder="e.g. Quality Care"
                                class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
                     </div>
+
+                    {{-- Heading --}}
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Heading Line 1</label>
+                            <input type="text" name="hero_slide{{ $n }}_heading1"
+                                   value="{{ $settings['hero_slide'.$n.'_heading1'] ?? '' }}"
+                                   placeholder="e.g. Your Health"
+                                   class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Heading Line 2</label>
+                            <input type="text" name="hero_slide{{ $n }}_heading2"
+                                   value="{{ $settings['hero_slide'.$n.'_heading2'] ?? '' }}"
+                                   placeholder="e.g. Our Commitment"
+                                   class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    {{-- Description --}}
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+                        <textarea name="hero_slide{{ $n }}_description" rows="2"
+                                  placeholder="Short description for this slide..."
+                                  class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500 resize-none">{{ $settings['hero_slide'.$n.'_description'] ?? '' }}</textarea>
+                    </div>
+
+                    {{-- Button text --}}
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Button 1 Text</label>
+                            <input type="text" name="hero_slide{{ $n }}_btn1"
+                                   value="{{ $settings['hero_slide'.$n.'_btn1'] ?? '' }}"
+                                   placeholder="e.g. Book Appointment"
+                                   class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Button 2 Text</label>
+                            <input type="text" name="hero_slide{{ $n }}_btn2"
+                                   value="{{ $settings['hero_slide'.$n.'_btn2'] ?? '' }}"
+                                   placeholder="e.g. Our Services"
+                                   class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
                 </div>
                 @endforeach
             </div>
