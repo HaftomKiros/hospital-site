@@ -271,6 +271,25 @@
     overlay.addEventListener('click', closeSidebar);
 })();
 </script>
+<script>
+// Global lang-input tab switcher - used by x-lang-input component
+function switchLangTab(uid, lang) {
+    ['en','am','ti'].forEach(function(l) {
+        var tab = document.getElementById(uid + '_tab_' + l);
+        var btn = document.getElementById(uid + '_btn_' + l);
+        if (!tab || !btn) return;
+        if (l === lang) {
+            tab.classList.remove('hidden');
+            btn.classList.add('border-blue-600','text-blue-700','bg-white');
+            btn.classList.remove('border-transparent','text-slate-500');
+        } else {
+            tab.classList.add('hidden');
+            btn.classList.remove('border-blue-600','text-blue-700','bg-white');
+            btn.classList.add('border-transparent','text-slate-500');
+        }
+    });
+}
+</script>
 @stack('scripts')
 </body>
 </html>
