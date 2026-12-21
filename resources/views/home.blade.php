@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
 @section('title', ($settings['site_name'] ?? 'Semere Primary Hospital') . $sep . ($settings['site_tagline'] ?? 'Quality Care, Healthy Community'))
@@ -33,7 +33,7 @@
                     {{ ls($settings,'hero_description') }}
                 </p>
                 <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1">
-                    <a href="{{ route('appointment') }}" class="btn-primary text-white px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg">
+                    <a href="{{ route('appointment') }}" class="btn-primary text-white px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow-lg">
                         <i class="fas fa-calendar-check"></i>
                         {{ ls($settings,'hero_btn_text','Book Appointment') }}
                     </a>
@@ -109,7 +109,7 @@
      HERO "” Style 2: Full-screen Image Slider
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @elseif($heroStyle === 'slider')
-<section class="relative overflow-hidden" id="heroSlider" style="min-height:clamp(420px,85vh,900px);">
+<section class="relative overflow-hidden" id="heroSlider" style="height:100svh;min-height:380px;max-height:900px;">
 
     {{-- Slides --}}
     @php
@@ -132,7 +132,7 @@
         <img src="{{ $slide['mobile'] }}" alt="Slide mobile"
              class="w-full h-full object-cover absolute inset-0 sm:hidden" style="object-position:center top;">
         @endif
-        <div class="absolute inset-0 sm:hidden" style="background:linear-gradient(to bottom,rgba(5,15,40,0.55) 0%,rgba(5,15,40,0.88) 100%);"></div>
+        <div class="absolute inset-0 sm:hidden" style="background:linear-gradient(to bottom, rgba(5,15,40,0.15) 0%, rgba(5,15,40,0.35) 40%, rgba(5,15,40,0.82) 70%, rgba(5,15,40,0.92) 100%);"></div>
         {{-- Desktop: dark left, clear right --}}
         <div class="absolute inset-0 hidden sm:block" style="background:linear-gradient(to right, rgba(5,15,50,0.93) 0%, rgba(5,15,50,0.88) 30%, rgba(5,15,50,0.45) 52%, rgba(5,15,50,0.08) 70%, transparent 100%);"></div>
         {{-- Bottom fade for slide counter visibility --}}
@@ -141,30 +141,30 @@
     @endforeach
 
     {{-- Content overlay --}}
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex items-center" style="min-height:clamp(420px,85vh,900px);">
-        <div class="w-full sm:max-w-xl lg:max-w-lg text-center sm:text-left py-14 sm:py-0">
+    <div class="relative z-10 w-full px-4 sm:px-8 lg:px-16 flex items-end sm:items-center" style="height:100svh;min-height:380px;max-height:900px;">
+        <div class="w-full sm:max-w-xl lg:max-w-lg text-center sm:text-left pb-14 sm:pb-0">
 
             {{-- Slide badge (changes per slide) --}}
-            <div id="slideBadge" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-5 transition-all duration-500">
+            <div id="slideBadge" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-3 sm:mb-5">
                 <i class="fas fa-shield-alt text-xs"></i>
                 <span id="slideBadgeText">{{ $slides[0]['badge'] }}</span>
             </div>
 
-            <h1 class="text-xl sm:text-4xl xl:text-5xl font-extrabold text-white leading-tight tracking-tight mb-3 sm:mb-5">
+            <h1 class="text-2xl sm:text-4xl xl:text-5xl font-extrabold text-white leading-tight tracking-tight mb-2 sm:mb-5">
                 {{ ls($settings,'hero_heading1','Your Health') }}
                 <span class="text-red-400 font-black">+</span><br>
                 <span class="text-blue-200">{{ ls($settings,'hero_heading2','Our Commitment') }}</span>
             </h1>
-            <p class="text-blue-100 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-7 max-w-lg mx-auto sm:mx-0 line-clamp-3 sm:line-clamp-none">
+            <p class="hidden sm:block text-blue-100 text-sm leading-relaxed mb-6 sm:mb-7 max-w-lg sm:mx-0">
                 {{ ls($settings,'hero_description') }}
             </p>
 
-            <div class="flex flex-col sm:flex-row gap-3 mb-6 sm:mb-8 justify-center sm:justify-start">
-                <a href="{{ route('appointment') }}" class="btn-primary text-white px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg">
+            <div class="flex flex-row gap-2 sm:gap-3 mb-4 sm:mb-8 justify-center sm:justify-start">
+                <a href="{{ route('appointment') }}" class="btn-primary text-white px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow-lg">
                     <i class="fas fa-calendar-check"></i>
                     {{ ls($settings,'hero_btn_text','Book Appointment') }}
                 </a>
-                <a href="{{ route('services') }}" class="bg-white/15 backdrop-blur border border-white/30 text-white hover:bg-white/25 px-7 py-4 rounded-2xl font-bold flex items-center gap-2 text-sm sm:text-base transition">
+                <a href="{{ route('services') }}" class="bg-white/15 backdrop-blur border border-white/30 text-white hover:bg-white/25 px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center gap-2 text-sm transition">
                     <i class="fas fa-info-circle"></i> Our Services
                 </a>
             </div>
@@ -175,11 +175,11 @@
 
     {{-- Prev / Next arrows --}}
     <button onclick="changeSlide(-1)"
-            class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/20 hover:bg-white/40 backdrop-blur rounded-full flex items-center justify-center text-white transition">
+            class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/20 hover:bg-white/40 backdrop-blur rounded-full hidden sm:flex items-center justify-center text-white transition">
         <i class="fas fa-chevron-left text-sm"></i>
     </button>
     <button onclick="changeSlide(1)"
-            class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/20 hover:bg-white/40 backdrop-blur rounded-full flex items-center justify-center text-white transition">
+            class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/20 hover:bg-white/40 backdrop-blur rounded-full hidden sm:flex items-center justify-center text-white transition">
         <i class="fas fa-chevron-right text-sm"></i>
     </button>
 
