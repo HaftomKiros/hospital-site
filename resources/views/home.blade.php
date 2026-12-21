@@ -109,7 +109,7 @@
      HERO "” Style 2: Full-screen Image Slider
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
 @elseif($heroStyle === 'slider')
-<section class="relative overflow-hidden" id="heroSlider" style="height:100svh;min-height:380px;max-height:900px;">
+<section class="relative overflow-hidden" id="heroSlider" style="height:clamp(420px,70vh,900px);">
 
     {{-- Slides --}}
     @php
@@ -141,7 +141,7 @@
     @endforeach
 
     {{-- Content overlay --}}
-    <div class="relative z-10 w-full px-4 sm:px-8 lg:px-16 flex items-end sm:items-center" style="height:100svh;min-height:380px;max-height:900px;">
+    <div class="relative z-10 w-full px-4 sm:px-8 lg:px-16 flex items-end sm:items-center" style="height:clamp(420px,70vh,900px);">
         <div class="w-full sm:max-w-xl lg:max-w-lg text-center sm:text-left pb-14 sm:pb-0">
 
             {{-- Slide badge (changes per slide) --}}
