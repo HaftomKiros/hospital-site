@@ -166,11 +166,10 @@
 
             <div class="flex flex-row gap-2 sm:gap-3 mb-4 sm:mb-8 justify-center sm:justify-start">
                 <a id="slideBtn1Link" href="{{ $slides[0]['btn1_url'] }}" class="btn-primary text-white px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow-lg">
-                    <i class="fas fa-calendar-check"></i>
                     <span id="slideBtn1">{{ $slides[0]['btn1'] }}</span>
                 </a>
                 <a id="slideBtn2Link" href="{{ $slides[0]['btn2_url'] }}" class="bg-white/15 backdrop-blur border border-white/30 text-white hover:bg-white/25 px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center gap-2 text-sm transition">
-                    <i class="fas fa-info-circle"></i> <span id="slideBtn2">{{ $slides[0]['btn2'] }}</span>
+                    <span id="slideBtn2">{{ $slides[0]['btn2'] }}</span>
                 </a>
             </div>
 
@@ -727,21 +726,25 @@ $splitSlides = [
         var slideData = @json($slideData);
         var d = slideData[current] || {};
         var els = {
-            badge:   document.getElementById('slideBadgeText'),
-            h1:      document.getElementById('slideH1'),
-            h2:      document.getElementById('slideH2'),
-            desc:    document.getElementById('slideDesc'),
-            btn1:    document.getElementById('slideBtn1'),
-            btn2:    document.getElementById('slideBtn2'),
-            counter: document.getElementById('slideCounter'),
+            badge:    document.getElementById('slideBadgeText'),
+            h1:       document.getElementById('slideH1'),
+            h2:       document.getElementById('slideH2'),
+            desc:     document.getElementById('slideDesc'),
+            btn1:     document.getElementById('slideBtn1'),
+            btn2:     document.getElementById('slideBtn2'),
+            btn1Link: document.getElementById('slideBtn1Link'),
+            btn2Link: document.getElementById('slideBtn2Link'),
+            counter:  document.getElementById('slideCounter'),
         };
-        if (els.badge)   els.badge.textContent   = d.badge || '';
-        if (els.h1)      els.h1.textContent      = d.h1    || '';
-        if (els.h2)      els.h2.textContent      = d.h2    || '';
-        if (els.desc)    els.desc.textContent    = d.desc  || '';
-        if (els.btn1)    els.btn1.textContent    = d.btn1  || '';
-        if (els.btn2)    els.btn2.textContent    = d.btn2  || '';
-        if (els.counter) els.counter.textContent = current + 1;
+        if (els.badge)    els.badge.textContent    = d.badge    || '';
+        if (els.h1)       els.h1.textContent       = d.h1       || '';
+        if (els.h2)       els.h2.textContent       = d.h2       || '';
+        if (els.desc)     els.desc.textContent     = d.desc     || '';
+        if (els.btn1)     els.btn1.textContent     = d.btn1     || '';
+        if (els.btn2)     els.btn2.textContent     = d.btn2     || '';
+        if (els.btn1Link) els.btn1Link.href        = d.btn1_url || '/appointment';
+        if (els.btn2Link) els.btn2Link.href        = d.btn2_url || '/services';
+        if (els.counter)  els.counter.textContent  = current + 1;
     };
 })();
 </script>
