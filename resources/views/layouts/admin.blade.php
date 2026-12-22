@@ -63,7 +63,7 @@
 </head>
 <body class="bg-slate-100 min-h-screen">
 
-<div class="flex h-screen overflow-hidden">
+<div class="flex min-h-screen">
 
     {{-- ═══════════ SIDEBAR ═══════════ --}}
     <aside id="sidebar" class="w-60 bg-slate-900 flex flex-col fixed inset-y-0 z-50 transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl">
@@ -167,7 +167,7 @@
     </aside>
 
     {{-- ═══════════ MAIN AREA ═══════════ --}}
-    <div class="flex-1 flex flex-col lg:ml-60 min-w-0 overflow-auto">
+    <div class="flex-1 flex flex-col lg:ml-60 min-w-0 min-h-screen">
 
         {{-- Top Bar --}}
         <header class="bg-white border-b border-slate-200 px-5 py-3.5 flex justify-between items-center sticky top-0 z-40 shadow-sm">
@@ -237,7 +237,7 @@
         </div>
 
         {{-- Page Content --}}
-        <main class="flex-1 px-5 pb-10">
+        <main class="flex-1 overflow-y-auto px-5 pb-10">
             @yield('content')
         </main>
 
