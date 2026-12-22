@@ -303,7 +303,7 @@
                 </div>
                 <div class="leading-tight">
                     <div class="font-bold text-gray-900 text-sm md:text-[15px] leading-snug">{{ $settings['site_name'] ?? 'Semere Primary Hospital' }}</div>
-                    <div class="text-[11px] text-primary-600 font-medium hidden sm:block">{{ __('site.site_tagline') }}</div>
+                    <div class="text-[11px] text-primary-600 font-medium hidden sm:block">{{ $settings['site_tagline'] ?? 'Quality Care, Healthy Community' }}</div>
                 </div>
             </a>
 
@@ -582,7 +582,7 @@
                          class="w-10 h-10 object-contain rounded-xl">
                     <div>
                         <div class="font-bold text-white">{{ $settings['site_name'] ?? 'Semere Primary Hospital' }}</div>
-                        <div class="text-xs text-gray-400">Quality Care, Healthy Community</div>
+                        <div class="text-xs text-gray-400">{{ $settings['site_tagline'] ?? 'Quality Care, Healthy Community' }}</div>
                     </div>
                 </div>
                 <p class="text-sm leading-relaxed mb-5">{{ $settings['site_tagline'] ?? 'Your Health, Our Priority' }}</p>
