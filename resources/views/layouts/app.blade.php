@@ -135,47 +135,54 @@
             display:flex;flex-direction:column;align-items:center;justify-content:center;
             transition:opacity .5s ease, visibility .5s ease;">
 
-    {{-- Medical cross with pulse rings --}}
-    <div style="position:relative;width:100px;height:100px;margin-bottom:28px;">
+    {{-- Logo + Medical cross with pulse rings --}}
+    <div style="position:relative;width:110px;height:110px;margin-bottom:24px;">
 
         {{-- Outer pulse rings --}}
         <div style="position:absolute;inset:-20px;border-radius:50%;
-                    border:2px solid rgba(255,255,255,0.15);
+                    border:2px solid rgba(255,255,255,0.12);
                     animation:loaderRing 2s ease-out infinite;"></div>
         <div style="position:absolute;inset:-10px;border-radius:50%;
-                    border:2px solid rgba(255,255,255,0.2);
+                    border:2px solid rgba(255,255,255,0.18);
                     animation:loaderRing 2s ease-out infinite .4s;"></div>
 
         {{-- Circle background --}}
         <div style="position:absolute;inset:0;border-radius:50%;
-                    background:rgba(255,255,255,0.1);
+                    background:rgba(255,255,255,0.12);
                     backdrop-filter:blur(4px);
                     border:2px solid rgba(255,255,255,0.3);"></div>
 
-        {{-- Medical cross SVG --}}
-        <svg style="position:absolute;inset:0;width:100%;height:100%;padding:22px;"
+        {{-- Hospital logo --}}
+        <img src="/images/semere_logo.png"
+             style="position:absolute;inset:0;width:100%;height:100%;
+                    object-fit:contain;padding:18px;border-radius:50%;"
+             alt="Semere Primary Hospital"
+             onerror="this.style.display='none';document.getElementById('loaderCross').style.display='block';">
+
+        {{-- Fallback: Medical cross (shown if logo fails) --}}
+        <svg id="loaderCross"
+             style="display:none;position:absolute;inset:0;width:100%;height:100%;padding:24px;"
              viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {{-- Cross shape --}}
             <rect x="22" y="4" width="16" height="52" rx="4" fill="white"/>
             <rect x="4" y="22" width="52" height="16" rx="4" fill="white"/>
         </svg>
 
-        {{-- Heartbeat pulse on cross --}}
+        {{-- Pulse overlay --}}
         <div style="position:absolute;inset:0;border-radius:50%;
-                    background:rgba(99,179,237,0.3);
-                    animation:loaderPulse 1.5s ease-in-out infinite;"></div>
+                    background:rgba(99,179,237,0.2);
+                    animation:loaderPulse 1.8s ease-in-out infinite;"></div>
     </div>
 
-    {{-- Hospital name --}}
+    {{-- Hospital name + tagline --}}
     <div style="text-align:center;">
-        <div style="color:#fff;font-size:1.1rem;font-weight:800;
-                    letter-spacing:.05em;margin-bottom:6px;
-                    animation:loaderFade 1s ease-in-out infinite alternate;">
+        <div style="color:#fff;font-size:1.2rem;font-weight:800;
+                    letter-spacing:.04em;margin-bottom:4px;
+                    animation:loaderFade 1.2s ease-in-out infinite alternate;">
             Semere Primary Hospital
         </div>
-        <div style="color:rgba(191,219,254,0.8);font-size:.75rem;font-weight:500;
-                    letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;">
-            Quality Care, Healthy Community
+        <div style="color:rgba(191,219,254,0.9);font-size:.82rem;font-weight:500;
+                    font-style:italic;margin-bottom:24px;letter-spacing:.02em;">
+            Your Lifelong Partner in Health
         </div>
 
         {{-- Progress bar --}}
