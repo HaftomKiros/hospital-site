@@ -469,9 +469,17 @@
                     :value_ti="$settings['about_mission_ti'] ?? ''" />
 
                 <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">About Image URL</label>
-                    <input type="url" name="about_image" value="{{ $settings['about_image'] ?? '' }}"
-                           placeholder="https://..."
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">About Image</label>
+                    @if(!empty($settings['about_image']))
+                    <div class="mb-3">
+                        <img src="{{ $settings['about_image'] }}" class="h-28 rounded-xl object-cover border border-slate-200" alt="About image">
+                    </div>
+                    @endif
+                    <input type="file" name="about_image_file" accept="image/*"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500 mb-2">
+                    <p class="text-xs text-slate-400 mb-2">Upload image (800×1000px recommended) — OR paste URL below</p>
+                    <input type="text" name="about_image" value="{{ $settings['about_image'] ?? '' }}"
+                           placeholder="https://... or leave empty if uploading"
                            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
                            oninput="previewImg('about_img_prev', this.value)">
                     <img id="about_img_prev" src="{{ $settings['about_image'] ?? '' }}"
