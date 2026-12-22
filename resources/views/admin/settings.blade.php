@@ -349,8 +349,6 @@
                              class="mt-2 h-20 w-40 rounded-xl object-cover border border-slate-200 hidden">
                         @endif
                     </div>
-                    <div>
-                        
                     <div class="bg-blue-50 rounded-xl p-3 border border-blue-100">
                         <label class="block text-xs font-semibold text-blue-700 mb-1">
                             <i class="fas fa-mobile-alt text-xs mr-1"></i> Mobile Image (optional)
