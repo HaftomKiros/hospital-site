@@ -186,7 +186,7 @@
     {{-- ══════════════════════════════════════════
          HERO
     ══════════════════════════════════════════ --}}
-    <div id="tab-hero" class="tab-panel space-y-5 hidden">
+    <div id="tab-hero" class="tab-panel space-y-5" style="display:none;">
 
         {{-- Hero Style Selector --}}
         <div class="admin-card p-6">
@@ -424,7 +424,7 @@
     {{-- ══════════════════════════════════════════
          ABOUT
     ══════════════════════════════════════════ --}}
-    <div id="tab-about" class="tab-panel space-y-5 hidden">
+    <div id="tab-about" class="tab-panel space-y-5" style="display:none;">
 
         {{-- About main content --}}
         <div class="admin-card p-6">
@@ -641,7 +641,7 @@
     {{-- ══════════════════════════════════════════
          WHY CHOOSE US
     ══════════════════════════════════════════ --}}
-    <div id="tab-why" class="tab-panel space-y-5 hidden">
+    <div id="tab-why" class="tab-panel space-y-5" style="display:none;">
         <div class="admin-card p-6">
             <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
                 <i class="fas fa-star text-blue-500"></i> Why Choose Us Section
@@ -697,7 +697,7 @@
     {{-- ══════════════════════════════════════════
          APPOINTMENT
     ══════════════════════════════════════════ --}}
-    <div id="tab-appt" class="tab-panel space-y-5 hidden">
+    <div id="tab-appt" class="tab-panel space-y-5" style="display:none;">
         <div class="admin-card p-6">
             <h3 class="font-bold text-slate-800 mb-5 flex items-center gap-2">
                 <i class="fas fa-calendar-check text-amber-500"></i> Appointment Section
@@ -720,7 +720,7 @@
     {{-- ══════════════════════════════════════════
          NAVIGATION
     ══════════════════════════════════════════ --}}
-    <div id="tab-navigation" class="tab-panel space-y-5 hidden">
+    <div id="tab-navigation" class="tab-panel space-y-5" style="display:none;">
 
         <div class="admin-card p-6">
             <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
@@ -866,7 +866,7 @@
     {{-- ══════════════════════════════════════════
          SOCIAL MEDIA
     ══════════════════════════════════════════ --}}
-    <div id="tab-social" class="tab-panel space-y-5 hidden">
+    <div id="tab-social" class="tab-panel space-y-5" style="display:none;">
         <div class="admin-card p-6">
             <h3 class="font-bold text-slate-800 mb-5 flex items-center gap-2">
                 <i class="fab fa-facebook text-blue-600"></i> Social Media Links
@@ -907,19 +907,33 @@
 @push('scripts')
 <script>
 function switchTab(tab) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-    document.querySelectorAll('.tab-btn').forEach(b => {
+    // Use style.display directly — avoids any Tailwind class conflicts
+    document.querySelectorAll('.tab-panel').forEach(function(p) {
+        p.style.display = 'none';
+    });
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.style.background = '';
+        b.style.color = '';
         b.classList.remove('bg-blue-600','text-white','shadow-sm');
         b.classList.add('bg-white','text-slate-600','border','border-slate-200');
     });
     var panel = document.getElementById('tab-' + tab);
-    if (panel) panel.classList.remove('hidden');
+    if (panel) panel.style.display = 'block';
     var btn = document.getElementById('tab-btn-' + tab);
     if (btn) {
-        btn.classList.add('bg-blue-600','text-white','shadow-sm');
         btn.classList.remove('bg-white','text-slate-600','border','border-slate-200');
+        btn.classList.add('bg-blue-600','text-white','shadow-sm');
     }
+    // Store active tab in URL hash
+    window.location.hash = tab;
 }
+
+// Initialize: show tab from hash or default to general
+document.addEventListener('DOMContentLoaded', function() {
+    var hash = window.location.hash.replace('#','');
+    var valid = ['general','hero','about','why','appt','navigation','social'];
+    switchTab(valid.includes(hash) ? hash : 'general');
+});
 
 function previewImg(id, url) {
     var el = document.getElementById(id);
