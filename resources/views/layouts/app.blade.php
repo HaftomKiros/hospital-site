@@ -128,6 +128,108 @@
 </head>
 <body class="font-sans bg-white text-gray-800 m-0 p-0">
 
+{{-- ═══ PAGE LOADER ═══ --}}
+<div id="pageLoader"
+     style="position:fixed;inset:0;z-index:99999;
+            background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#1d4ed8 100%);
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            transition:opacity .5s ease, visibility .5s ease;">
+
+    {{-- Medical cross with pulse rings --}}
+    <div style="position:relative;width:100px;height:100px;margin-bottom:28px;">
+
+        {{-- Outer pulse rings --}}
+        <div style="position:absolute;inset:-20px;border-radius:50%;
+                    border:2px solid rgba(255,255,255,0.15);
+                    animation:loaderRing 2s ease-out infinite;"></div>
+        <div style="position:absolute;inset:-10px;border-radius:50%;
+                    border:2px solid rgba(255,255,255,0.2);
+                    animation:loaderRing 2s ease-out infinite .4s;"></div>
+
+        {{-- Circle background --}}
+        <div style="position:absolute;inset:0;border-radius:50%;
+                    background:rgba(255,255,255,0.1);
+                    backdrop-filter:blur(4px);
+                    border:2px solid rgba(255,255,255,0.3);"></div>
+
+        {{-- Medical cross SVG --}}
+        <svg style="position:absolute;inset:0;width:100%;height:100%;padding:22px;"
+             viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {{-- Cross shape --}}
+            <rect x="22" y="4" width="16" height="52" rx="4" fill="white"/>
+            <rect x="4" y="22" width="52" height="16" rx="4" fill="white"/>
+        </svg>
+
+        {{-- Heartbeat pulse on cross --}}
+        <div style="position:absolute;inset:0;border-radius:50%;
+                    background:rgba(99,179,237,0.3);
+                    animation:loaderPulse 1.5s ease-in-out infinite;"></div>
+    </div>
+
+    {{-- Hospital name --}}
+    <div style="text-align:center;">
+        <div style="color:#fff;font-size:1.1rem;font-weight:800;
+                    letter-spacing:.05em;margin-bottom:6px;
+                    animation:loaderFade 1s ease-in-out infinite alternate;">
+            Semere Primary Hospital
+        </div>
+        <div style="color:rgba(191,219,254,0.8);font-size:.75rem;font-weight:500;
+                    letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;">
+            Quality Care, Healthy Community
+        </div>
+
+        {{-- Progress bar --}}
+        <div style="width:180px;height:3px;background:rgba(255,255,255,0.15);
+                    border-radius:50px;overflow:hidden;margin:0 auto;">
+            <div style="height:100%;background:linear-gradient(90deg,#60a5fa,#fff,#60a5fa);
+                        border-radius:50px;width:40%;
+                        animation:loaderBar 1.4s ease-in-out infinite;"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes loaderPulse {
+    0%,100% { transform:scale(1);   opacity:.4; }
+    50%      { transform:scale(1.4); opacity:0;  }
+}
+@keyframes loaderRing {
+    0%   { transform:scale(.8); opacity:.6; }
+    100% { transform:scale(1.6); opacity:0; }
+}
+@keyframes loaderBar {
+    0%   { transform:translateX(-100%); }
+    50%  { transform:translateX(150%);  }
+    100% { transform:translateX(350%);  }
+}
+@keyframes loaderFade {
+    from { opacity:.7; }
+    to   { opacity:1;  }
+}
+</style>
+
+<script>
+(function() {
+    // Hide loader when page is fully loaded
+    function hideLoader() {
+        var loader = document.getElementById('pageLoader');
+        if (!loader) return;
+        loader.style.opacity = '0';
+        loader.style.visibility = 'hidden';
+        setTimeout(function() { loader.style.display = 'none'; }, 500);
+    }
+    if (document.readyState === 'complete') {
+        setTimeout(hideLoader, 300);
+    } else {
+        window.addEventListener('load', function() {
+            setTimeout(hideLoader, 300);
+        });
+        // Safety fallback — never show more than 4 seconds
+        setTimeout(hideLoader, 4000);
+    }
+})();
+</script>
+
 {{-- Top Bar --}}
 <div class="bg-gray-900 text-gray-300 text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-y-1 gap-x-3">
