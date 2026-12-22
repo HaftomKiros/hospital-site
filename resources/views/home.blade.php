@@ -118,12 +118,14 @@
     $dd   = ls($settings,'hero_description');
     $b1d  = ls($settings,'hero_btn_text','Book Appointment');
     $b2d  = 'Our Services';
+    $b1ud = '/appointment';
+    $b2ud = '/services';
     $slides = array_filter([
-        ['image'=>$settings['hero_slide1_image']??'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80','mobile'=>$settings['hero_slide1_mobile']??'','badge'=>$settings['hero_slide1_badge']??'Quality Care','h1'=>$settings['hero_slide1_heading1']??$h1d,'h2'=>$settings['hero_slide1_heading2']??$h2d,'desc'=>$settings['hero_slide1_description']??$dd,'btn1'=>$settings['hero_slide1_btn1']??$b1d,'btn2'=>$settings['hero_slide1_btn2']??$b2d],
-        ['image'=>$settings['hero_slide2_image']??'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80','mobile'=>$settings['hero_slide2_mobile']??'','badge'=>$settings['hero_slide2_badge']??'Advanced Technology','h1'=>$settings['hero_slide2_heading1']??$h1d,'h2'=>$settings['hero_slide2_heading2']??$h2d,'desc'=>$settings['hero_slide2_description']??$dd,'btn1'=>$settings['hero_slide2_btn1']??$b1d,'btn2'=>$settings['hero_slide2_btn2']??$b2d],
-        ['image'=>$settings['hero_slide3_image']??'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80','mobile'=>$settings['hero_slide3_mobile']??'','badge'=>$settings['hero_slide3_badge']??'Expert Medical Team','h1'=>$settings['hero_slide3_heading1']??$h1d,'h2'=>$settings['hero_slide3_heading2']??$h2d,'desc'=>$settings['hero_slide3_description']??$dd,'btn1'=>$settings['hero_slide3_btn1']??$b1d,'btn2'=>$settings['hero_slide3_btn2']??$b2d],
-        !empty($settings['hero_slide4_image'])?['image'=>$settings['hero_slide4_image'],'mobile'=>$settings['hero_slide4_mobile']??'','badge'=>$settings['hero_slide4_badge']??'Compassionate Care','h1'=>$settings['hero_slide4_heading1']??$h1d,'h2'=>$settings['hero_slide4_heading2']??$h2d,'desc'=>$settings['hero_slide4_description']??$dd,'btn1'=>$settings['hero_slide4_btn1']??$b1d,'btn2'=>$settings['hero_slide4_btn2']??$b2d]:null,
-        !empty($settings['hero_slide5_image'])?['image'=>$settings['hero_slide5_image'],'mobile'=>$settings['hero_slide5_mobile']??'','badge'=>$settings['hero_slide5_badge']??'Your Health Matters','h1'=>$settings['hero_slide5_heading1']??$h1d,'h2'=>$settings['hero_slide5_heading2']??$h2d,'desc'=>$settings['hero_slide5_description']??$dd,'btn1'=>$settings['hero_slide5_btn1']??$b1d,'btn2'=>$settings['hero_slide5_btn2']??$b2d]:null,
+        ['image'=>$settings['hero_slide1_image']??'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80','mobile'=>$settings['hero_slide1_mobile']??'','badge'=>$settings['hero_slide1_badge']??'Quality Care','h1'=>$settings['hero_slide1_heading1']??$h1d,'h2'=>$settings['hero_slide1_heading2']??$h2d,'desc'=>$settings['hero_slide1_description']??$dd,'btn1'=>$settings['hero_slide1_btn1']??$b1d,'btn2'=>$settings['hero_slide1_btn2']??$b2d,'btn1_url'=>$settings['hero_slide1_btn1_url']??$b1ud,'btn2_url'=>$settings['hero_slide1_btn2_url']??$b2ud],
+        ['image'=>$settings['hero_slide2_image']??'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80','mobile'=>$settings['hero_slide2_mobile']??'','badge'=>$settings['hero_slide2_badge']??'Advanced Technology','h1'=>$settings['hero_slide2_heading1']??$h1d,'h2'=>$settings['hero_slide2_heading2']??$h2d,'desc'=>$settings['hero_slide2_description']??$dd,'btn1'=>$settings['hero_slide2_btn1']??$b1d,'btn2'=>$settings['hero_slide2_btn2']??$b2d,'btn1_url'=>$settings['hero_slide2_btn1_url']??$b1ud,'btn2_url'=>$settings['hero_slide2_btn2_url']??$b2ud],
+        ['image'=>$settings['hero_slide3_image']??'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1200&q=80','mobile'=>$settings['hero_slide3_mobile']??'','badge'=>$settings['hero_slide3_badge']??'Expert Medical Team','h1'=>$settings['hero_slide3_heading1']??$h1d,'h2'=>$settings['hero_slide3_heading2']??$h2d,'desc'=>$settings['hero_slide3_description']??$dd,'btn1'=>$settings['hero_slide3_btn1']??$b1d,'btn2'=>$settings['hero_slide3_btn2']??$b2d,'btn1_url'=>$settings['hero_slide3_btn1_url']??$b1ud,'btn2_url'=>$settings['hero_slide3_btn2_url']??$b2ud],
+        !empty($settings['hero_slide4_image'])?['image'=>$settings['hero_slide4_image'],'mobile'=>$settings['hero_slide4_mobile']??'','badge'=>$settings['hero_slide4_badge']??'Compassionate Care','h1'=>$settings['hero_slide4_heading1']??$h1d,'h2'=>$settings['hero_slide4_heading2']??$h2d,'desc'=>$settings['hero_slide4_description']??$dd,'btn1'=>$settings['hero_slide4_btn1']??$b1d,'btn2'=>$settings['hero_slide4_btn2']??$b2d,'btn1_url'=>$settings['hero_slide4_btn1_url']??$b1ud,'btn2_url'=>$settings['hero_slide4_btn2_url']??$b2ud]:null,
+        !empty($settings['hero_slide5_image'])?['image'=>$settings['hero_slide5_image'],'mobile'=>$settings['hero_slide5_mobile']??'','badge'=>$settings['hero_slide5_badge']??'Your Health Matters','h1'=>$settings['hero_slide5_heading1']??$h1d,'h2'=>$settings['hero_slide5_heading2']??$h2d,'desc'=>$settings['hero_slide5_description']??$dd,'btn1'=>$settings['hero_slide5_btn1']??$b1d,'btn2'=>$settings['hero_slide5_btn2']??$b2d,'btn1_url'=>$settings['hero_slide5_btn1_url']??$b1ud,'btn2_url'=>$settings['hero_slide5_btn2_url']??$b2ud]:null,
     ]);
     $slides = array_values($slides);
     @endphp
@@ -163,11 +165,11 @@
             <p class="hidden sm:block text-blue-100 text-sm leading-relaxed mb-6 sm:mb-7 max-w-lg sm:mx-0" id="slideDesc">{{ $slides[0]['desc'] }}</p>
 
             <div class="flex flex-row gap-2 sm:gap-3 mb-4 sm:mb-8 justify-center sm:justify-start">
-                <a href="{{ route('appointment') }}" class="btn-primary text-white px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow-lg">
+                <a id="slideBtn1Link" href="{{ $slides[0]['btn1_url'] }}" class="btn-primary text-white px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-sm shadow-lg">
                     <i class="fas fa-calendar-check"></i>
                     <span id="slideBtn1">{{ $slides[0]['btn1'] }}</span>
                 </a>
-                <a href="{{ route('services') }}" class="bg-white/15 backdrop-blur border border-white/30 text-white hover:bg-white/25 px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center gap-2 text-sm transition">
+                <a id="slideBtn2Link" href="{{ $slides[0]['btn2_url'] }}" class="bg-white/15 backdrop-blur border border-white/30 text-white hover:bg-white/25 px-5 py-2.5 sm:px-7 sm:py-4 rounded-xl font-bold flex items-center gap-2 text-sm transition">
                     <i class="fas fa-info-circle"></i> <span id="slideBtn2">{{ $slides[0]['btn2'] }}</span>
                 </a>
             </div>
@@ -721,7 +723,7 @@ $splitSlides = [
         var newDot   = document.getElementById('dot-'   + current);
         if (newSlide) { newSlide.classList.replace('opacity-0','opacity-100'); newSlide.classList.remove('pointer-events-none'); }
         if (newDot)   { newDot.classList.add('w-7','h-2.5','bg-white'); newDot.classList.remove('w-2.5','h-2.5','bg-white/50'); }
-        @php $slideData = array_values(array_map(fn($s)=>['badge'=>$s['badge'],'h1'=>$s['h1'],'h2'=>$s['h2'],'desc'=>$s['desc'],'btn1'=>$s['btn1'],'btn2'=>$s['btn2']], $slides)); @endphp
+        @php $slideData = array_values(array_map(fn($s)=>['badge'=>$s['badge'],'h1'=>$s['h1'],'h2'=>$s['h2'],'desc'=>$s['desc'],'btn1'=>$s['btn1'],'btn2'=>$s['btn2'],'btn1_url'=>$s['btn1_url'],'btn2_url'=>$s['btn2_url']], $slides)); @endphp
         var slideData = @json($slideData);
         var d = slideData[current] || {};
         var els = {

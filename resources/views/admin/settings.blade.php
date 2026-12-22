@@ -395,7 +395,7 @@
                                   class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500 resize-none">{{ $settings['hero_slide'.$n.'_description'] ?? '' }}</textarea>
                     </div>
 
-                    {{-- Button text --}}
+                    {{-- Button text + URLs --}}
                     <div class="grid sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Button 1 Text</label>
@@ -409,6 +409,22 @@
                             <input type="text" name="hero_slide{{ $n }}_btn2"
                                    value="{{ $settings['hero_slide'.$n.'_btn2'] ?? '' }}"
                                    placeholder="e.g. Our Services"
+                                   class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Button 1 URL</label>
+                            <input type="text" name="hero_slide{{ $n }}_btn1_url"
+                                   value="{{ $settings['hero_slide'.$n.'_btn1_url'] ?? '/appointment' }}"
+                                   placeholder="/appointment"
+                                   class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Button 2 URL</label>
+                            <input type="text" name="hero_slide{{ $n }}_btn2_url"
+                                   value="{{ $settings['hero_slide'.$n.'_btn2_url'] ?? '/services' }}"
+                                   placeholder="/services"
                                    class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
                         </div>
                     </div>
