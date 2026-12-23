@@ -443,7 +443,7 @@ $splitSlides = [
             <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm sm:text-base">World-class healthcare across a broad range of specialties, all under one roof.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            @foreach($services as $service)
+            @forelse($services as $service)
             <div class="bg-white rounded-2xl p-6 sm:p-7 card-hover border border-gray-100">
                 <div class="text-3xl sm:text-4xl mb-4">{{ $service->icon }}</div>
                 <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">{{ $service->getLocalTitle() }}</h3>
@@ -452,13 +452,26 @@ $splitSlides = [
                     Learn More <i class="fas fa-arrow-right text-xs"></i>
                 </a>
             </div>
-            @endforeach
+            @empty
+            <div class="col-span-2 lg:col-span-3 py-14 text-center">
+                <div class="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-stethoscope text-blue-300 text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-700 mb-2">Services Coming Soon</h3>
+                <p class="text-gray-400 text-sm mb-5">Our full range of medical services will be listed here shortly.</p>
+                <a href="{{ route('contact') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
+                    <i class="fas fa-phone text-xs"></i> Contact Us
+                </a>
+            </div>
+            @endforelse
         </div>
+        @if($services->count() > 0)
         <div class="text-center mt-8 sm:mt-10">
             <a href="{{ route('services') }}" class="btn-primary text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold inline-flex items-center gap-2">
                 View All Services <i class="fas fa-arrow-right"></i>
             </a>
         </div>
+        @endif
     </div>
 </section>
 
@@ -582,7 +595,7 @@ $splitSlides = [
             <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm sm:text-base">State-of-the-art infrastructure designed for the best patient experience.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            @foreach($facilities as $facility)
+            @forelse($facilities as $facility)
             <div class="bg-white rounded-2xl p-5 sm:p-7 card-hover border border-gray-100 flex gap-4 items-start">
                 <div class="text-3xl sm:text-4xl flex-shrink-0">{{ $facility->icon }}</div>
                 <div>
@@ -590,13 +603,26 @@ $splitSlides = [
                     <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">{{ $facility->getLocalDescription() }}</p>
                 </div>
             </div>
-            @endforeach
+            @empty
+            <div class="col-span-2 lg:col-span-3 py-14 text-center">
+                <div class="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-hospital text-blue-300 text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-gray-700 mb-2">Facilities Coming Soon</h3>
+                <p class="text-gray-400 text-sm mb-5">Our modern medical facilities will be listed here shortly.</p>
+                <a href="{{ route('contact') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
+                    <i class="fas fa-phone text-xs"></i> Contact Us
+                </a>
+            </div>
+            @endforelse
         </div>
+        @if($facilities->count() > 0)
         <div class="text-center mt-8 sm:mt-10">
             <a href="{{ route('facilities') }}" class="btn-primary text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold inline-flex items-center gap-2">
                 View All Facilities <i class="fas fa-arrow-right"></i>
             </a>
         </div>
+        @endif
     </div>
 </section>
 
@@ -633,7 +659,6 @@ $splitSlides = [
 @endif
 {{-- ══ LATEST NEWS ══ --}}
 @php $latestNews = \App\Models\News::published()->take(3)->get(); @endphp
-@if($latestNews->count())
 <section class="py-10 sm:py-12 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex justify-between items-center mb-8">
@@ -641,10 +666,13 @@ $splitSlides = [
                 <span class="section-badge"><i class="fas fa-newspaper text-xs"></i> Latest Updates</span>
                 <h2 class="text-2xl font-extrabold text-gray-900 mt-3">News &amp; Events</h2>
             </div>
+            @if($latestNews->count() > 0)
             <a href="{{ route('news') }}" class="text-sm text-primary-600 hover:text-primary-700 font-semibold flex items-center gap-1">
                 View all <i class="fas fa-arrow-right text-xs"></i>
             </a>
+            @endif
         </div>
+        @if($latestNews->count() > 0)
         <div class="grid sm:grid-cols-3 gap-5">
             @foreach($latestNews as $n)
             <a href="{{ route('news.show', $n->slug) }}"
@@ -674,9 +702,20 @@ $splitSlides = [
             </a>
             @endforeach
         </div>
+        @else
+        <div class="py-14 text-center">
+            <div class="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-newspaper text-blue-300 text-3xl"></i>
+            </div>
+            <h3 class="font-bold text-gray-700 mb-2">No News Yet</h3>
+            <p class="text-gray-400 text-sm mb-5">We will be sharing health tips, hospital news and events here soon. Stay tuned!</p>
+            <a href="{{ route('news') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
+                <i class="fas fa-newspaper text-xs"></i> View News Page
+            </a>
+        </div>
+        @endif
     </div>
 </section>
-@endif
 
 
 {{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• APPOINTMENT CTA â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
