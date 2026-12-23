@@ -640,7 +640,7 @@
         </div>
         <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
             <p>&copy; {{ date('Y') }} {{ $settings['site_name'] ?? 'Semere Primary Hospital' }}. All rights reserved.</p>
-            <p>Built with <i class="fas fa-heart text-red-500 mx-1"></i> for better healthcare</p>
+            <p>Built by <a href="#" class="text-blue-400 hover:text-white transition font-semibold">Swift Plus Digital Marketing</a></p>
         </div>
     </div>
 </footer>
