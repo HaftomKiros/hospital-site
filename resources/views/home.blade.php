@@ -525,11 +525,13 @@ $splitSlides = [
             </div>
             @endforelse
         </div>
+        @if($doctors->count() > 0)
         <div class="text-center mt-8 sm:mt-10">
             <a href="{{ route('doctors') }}" class="btn-primary text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold inline-flex items-center gap-2">
                 View All Doctors <i class="fas fa-arrow-right"></i>
             </a>
         </div>
+        @endif
     </div>
 </section>
 
