@@ -79,12 +79,12 @@ Route::post('/admin/logout', function () {
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/',                 [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('services',     ServiceController::class);
-    Route::resource('doctors',      DoctorController::class);
-    Route::resource('facilities',   FacilityController::class);
+    Route::resource('services',     ServiceController::class)->except(['show']);
+    Route::resource('doctors',      DoctorController::class)->except(['show']);
+    Route::resource('facilities',   FacilityController::class)->except(['show']);
     Route::resource('departments',  \App\Http\Controllers\Admin\DepartmentController::class)->except(['show']);
     Route::resource('news',         \App\Http\Controllers\Admin\NewsController::class)->except(['show']);
-    Route::resource('testimonials', TestimonialController::class);
+    Route::resource('testimonials', TestimonialController::class)->except(['show']);
 
     Route::get('appointments',                                 [AppointmentController::class, 'index'])->name('appointments.index');
     Route::get('appointments/{appointment}',                   [AppointmentController::class, 'show'])->name('appointments.show');
