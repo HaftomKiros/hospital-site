@@ -149,6 +149,36 @@
                 </div>
             </div>
             @endforeach
+            {{-- Empty state --}}
+            @if($doctors->isEmpty())
+            <div class="col-span-2 md:col-span-3 xl:col-span-4 py-20">
+                <div class="max-w-md mx-auto text-center">
+                    <div class="relative w-32 h-32 mx-auto mb-6">
+                        <div class="absolute inset-0 bg-blue-100 rounded-full animate-pulse"></div>
+                        <div class="relative w-32 h-32 bg-gradient-to-br from-blue-50 to-blue-200 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-md text-blue-400 text-6xl"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-plus text-white text-sm font-bold"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Our Doctors Are Coming Soon</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-8 max-w-sm mx-auto">
+                        We are building a team of dedicated medical specialists. Our expert doctors will be listed here soon. Contact us to get connected with the right care.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <a href="{{ route('appointment') }}"
+                           class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition shadow-sm">
+                            <i class="fas fa-calendar-check text-xs"></i> Book Appointment
+                        </a>
+                        <a href="{{ route('contact') }}"
+                           class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition">
+                            <i class="fas fa-phone text-xs"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+            @endif
         </div>
     </div>
 </section>

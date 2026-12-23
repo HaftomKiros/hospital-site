@@ -471,7 +471,7 @@ $splitSlides = [
             <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm sm:text-base">Highly qualified and experienced physicians dedicated to your well-being.</p>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            @foreach($doctors as $doctor)
+            @forelse($doctors as $doctor)
             <div class="bg-white rounded-2xl overflow-hidden card-hover border border-gray-100 group">
                 <div class="relative overflow-hidden h-40 sm:h-56">
                     <img src="{{ $doctor->image ?? 'https://via.placeholder.com/400x300' }}"
@@ -492,7 +492,38 @@ $splitSlides = [
                     </a>
                 </div>
             </div>
-            @endforeach
+            @empty
+            {{-- Empty state --}}
+            <div class="col-span-2 lg:col-span-4 py-16">
+                <div class="max-w-md mx-auto text-center">
+                    {{-- Animated icon --}}
+                    <div class="relative w-28 h-28 mx-auto mb-6">
+                        <div class="absolute inset-0 bg-blue-100 rounded-full animate-pulse"></div>
+                        <div class="relative w-28 h-28 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-md text-blue-400 text-5xl"></i>
+                        </div>
+                        {{-- Small cross badge --}}
+                        <div class="absolute -bottom-1 -right-1 w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-plus text-white text-sm font-bold"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Our Doctors Are Coming Soon</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        We are assembling a world-class team of medical specialists dedicated to your health and well-being. Check back soon to meet our expert doctors.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <a href="{{ route('appointment') }}"
+                           class="btn-primary text-white px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-calendar-check text-xs"></i> Book Appointment
+                        </a>
+                        <a href="{{ route('contact') }}"
+                           class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition">
+                            <i class="fas fa-phone text-xs"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+            @endforelse
         </div>
         <div class="text-center mt-8 sm:mt-10">
             <a href="{{ route('doctors') }}" class="btn-primary text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold inline-flex items-center gap-2">
