@@ -23,7 +23,7 @@ class SettingsController extends Controller
             'hero_slide4_image_file', 'hero_slide5_image_file',
             'hero_slide1_mobile_file', 'hero_slide2_mobile_file', 'hero_slide3_mobile_file',
             'hero_slide4_mobile_file', 'hero_slide5_mobile_file',
-            'about_image_file']);
+            'about_image_file', 'director_image_file']);
 
         // Handle logo upload
         if ($request->hasFile('site_logo_file') && $request->file('site_logo_file')->isValid()) {
@@ -48,6 +48,11 @@ class SettingsController extends Controller
         // Handle about image upload
         if ($request->hasFile('about_image_file') && $request->file('about_image_file')->isValid()) {
             $data['about_image'] = StorageHelper::storePublic($request->file('about_image_file'), 'about');
+        }
+
+        // Handle director photo upload
+        if ($request->hasFile('director_image_file') && $request->file('director_image_file')->isValid()) {
+            $data['director_image'] = StorageHelper::storePublic($request->file('director_image_file'), 'about');
         }
 
         foreach ($data as $key => $value) {
