@@ -23,7 +23,7 @@
         </div>
 
         <form action="{{ $service ? route('admin.services.update', $service) : route('admin.services.store') }}"
-              method="POST" class="space-y-5">
+              method="POST" class="space-y-5" enctype="multipart/form-data">
             @csrf
             @if($service) @method('PUT') @endif
 

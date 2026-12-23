@@ -22,7 +22,7 @@
         </div>
 
         <form action="{{ $testimonial ? route('admin.testimonials.update', $testimonial) : route('admin.testimonials.store') }}"
-              method="POST" class="space-y-5">
+              method="POST" class="space-y-5" enctype="multipart/form-data">
             @csrf
             @if($testimonial) @method('PUT') @endif
 
