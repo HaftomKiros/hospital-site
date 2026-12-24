@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
 @section('title', ($settings['site_name'] ?? 'Semere Primary Hospital') . $sep . ($settings['site_tagline'] ?? 'Quality Care, Healthy Community'))
@@ -8,7 +8,7 @@
 @php $heroStyle = $settings['hero_style'] ?? 'circles'; @endphp
 
 {{-- ═══════════════════════════════════════════════════════
-     HERO "� Style 1: Circular Image Composition
+     HERO "� Style 1: Circular Image Composition
 ══════════════════════════════════════════════════════════ --}}
 @if($heroStyle === 'circles')
 <section class="hero-gradient min-h-[88vh] flex items-center relative overflow-hidden">
@@ -106,7 +106,7 @@
 </section>
 
 {{-- ═══════════════════════════════════════════════════════
-     HERO "� Style 2: Full-screen Image Slider
+     HERO "� Style 2: Full-screen Image Slider
 ══════════════════════════════════════════════════════════ --}}
 @elseif($heroStyle === 'slider')
 <section class="relative overflow-hidden" id="heroSlider" style="height:clamp(420px,70vh,900px);">
@@ -227,7 +227,7 @@
 @endif
 
 {{-- ═══════════════════════════════════════════════════════
-     HERO "� Style 3: Split-Panel Slider (Light bg + Photo)
+     HERO "� Style 3: Split-Panel Slider (Light bg + Photo)
 ══════════════════════════════════════════════════════════ --}}
 @if($heroStyle === 'split')
 @php
@@ -271,7 +271,7 @@ $splitSlides = [
         'accent'    => '#035829',
         'badge'     => $settings['hero_slide3_badge'] ?? 'Chosen for Our Care.',
         'title'     => 'Advanced Facilities & Modern Care',
-        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "� all under one roof for your complete care.',
+        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "� all under one roof for your complete care.',
         'cta1_txt'  => 'View Departments',
         'cta1_url'  => route('facilities'),
         'cta1_icon' => 'fas fa-building',
@@ -659,6 +659,7 @@ $splitSlides = [
 @endif
 {{-- -- LATEST NEWS -- --}}
 @php $latestNews = \App\Models\News::published()->take(3)->get(); @endphp
+@if($latestNews->count() > 0)
 <section class="py-10 sm:py-12 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex justify-between items-center mb-8">
@@ -666,13 +667,10 @@ $splitSlides = [
                 <span class="section-badge"><i class="fas fa-newspaper text-xs"></i> Latest Updates</span>
                 <h2 class="text-2xl font-extrabold text-gray-900 mt-3">News &amp; Events</h2>
             </div>
-            @if($latestNews->count() > 0)
             <a href="{{ route('news') }}" class="text-sm text-primary-600 hover:text-primary-700 font-semibold flex items-center gap-1">
                 View all <i class="fas fa-arrow-right text-xs"></i>
             </a>
-            @endif
         </div>
-        @if($latestNews->count() > 0)
         <div class="grid sm:grid-cols-3 gap-5">
             @foreach($latestNews as $n)
             <a href="{{ route('news.show', $n->slug) }}"
@@ -683,7 +681,7 @@ $splitSlides = [
                          class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     @else
                     <div class="w-full h-full flex items-center justify-center">
-                        <i class="fas fa-newspaper text-blue-200 text-4xl"></i>
+                        <i class="fas fa-newspaper text-green-200 text-4xl"></i>
                     </div>
                     @endif
                     <span class="absolute top-3 left-3 {{ $n->category_color }} text-xs font-bold px-2.5 py-1 rounded-full">
@@ -702,20 +700,9 @@ $splitSlides = [
             </a>
             @endforeach
         </div>
-        @else
-        <div class="py-14 text-center">
-            <div class="w-20 h-20 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <i class="fas fa-newspaper text-blue-300 text-3xl"></i>
-            </div>
-            <h3 class="font-bold text-gray-700 mb-2">No News Yet</h3>
-            <p class="text-gray-400 text-sm mb-5">We will be sharing health tips, hospital news and events here soon. Stay tuned!</p>
-            <a href="{{ route('news') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
-                <i class="fas fa-newspaper text-xs"></i> View News Page
-            </a>
-        </div>
-        @endif
     </div>
 </section>
+@endif
 
 
 {{-- ═══════════════════════════════ APPOINTMENT CTA ═══════════════════════════════ --}}
