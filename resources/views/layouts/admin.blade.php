@@ -71,7 +71,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-700/60">
-            <img src="{{ asset('images/semere_logo.png') }}" alt="Logo" class="w-9 h-9 rounded-xl object-contain flex-shrink-0">
+            <img src="{{ !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png') }}" alt="Logo" class="w-9 h-9 rounded-xl object-contain flex-shrink-0">
             <div class="min-w-0">
                 <div class="font-bold text-white text-xs leading-tight">Semere Primary Hospital</div>
                 <div class="text-[10px] text-blue-400 font-medium">Admin Panel</div>
