@@ -10,15 +10,6 @@
        class="inline-flex items-center gap-2 text-slate-500 hover:text-primary-600 text-sm font-medium transition-colors">
         <i class="fas fa-arrow-left text-xs"></i> Back to Departments
     </a>
-    @if($department)
-    <form action="{{ route('admin.departments.destroy', $department) }}" method="POST"
-          onsubmit="return confirm('Delete «{{ $department->title }}» permanently? This cannot be undone.')">
-        @csrf @method('DELETE')
-        <button type="submit" class="btn btn-danger btn-sm">
-            <i class="fas fa-trash-alt"></i> Delete Department
-        </button>
-    </form>
-    @endif
 </div>
 
 <form action="{{ $department ? route('admin.departments.update',$department) : route('admin.departments.store') }}"
@@ -288,14 +279,11 @@
                     <h3 class="font-bold text-slate-800 text-sm">Danger Zone</h3>
                 </div>
                 <p class="text-xs text-slate-500 mb-4">Permanently delete this department. This action cannot be undone.</p>
-                <form action="{{ route('admin.departments.destroy', $department) }}" method="POST"
-                      onsubmit="return confirm('Delete «{{ $department->title }}» permanently?')">
-                    @csrf @method('DELETE')
-                    <button type="submit"
-                            class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors">
-                        <i class="fas fa-trash-alt"></i> Delete Department
-                    </button>
-                </form>
+                <button type="button"
+                        onclick="document.getElementById('delete-department-form').submit()"
+                        class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    <i class="fas fa-trash-alt"></i> Delete Department
+                </button>
             </div>
             @endif
 
@@ -303,6 +291,16 @@
     </div>
 
 </form>
+
+{{-- Delete form sits OUTSIDE the update form to avoid nested form bug --}}
+@if($department)
+<form id="delete-department-form"
+      action="{{ route('admin.departments.destroy', $department) }}"
+      method="POST"
+      onsubmit="return confirm('Delete «{{ $department->title }}» permanently? This cannot be undone.')">
+    @csrf @method('DELETE')
+</form>
+@endif
 @endsection
 
 @push('scripts')
