@@ -133,10 +133,10 @@
     @foreach($slides as $si => $slide)
     <div class="hero-slide absolute inset-0 transition-opacity duration-700 {{ $si === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none' }}"
          id="slide-{{ $si }}">
-        <img src="{{ $slide['image'] }}" alt="Slide {{ $si+1 }}"
+        <img src="{{ $slide['image'] }}" alt="{{ $slide['badge'] }} - Semere Primary Hospital, Alamata"
              class="w-full h-full object-cover absolute inset-0 {{ !empty($slide['mobile']) ? 'hidden sm:block' : '' }}">
         @if(!empty($slide['mobile']))
-        <img src="{{ $slide['mobile'] }}" alt="Slide mobile"
+        <img src="{{ $slide['mobile'] }}" alt="{{ $slide['badge'] }} - Semere Primary Hospital, Alamata"
              class="w-full h-full object-cover absolute inset-0 sm:hidden" style="object-position:center top;">
         @endif
         <div class="absolute inset-0 sm:hidden" style="background:linear-gradient(to bottom, rgba(5,15,40,0.15) 0%, rgba(5,15,40,0.35) 40%, rgba(5,15,40,0.82) 70%, rgba(5,15,40,0.92) 100%);"></div>
@@ -254,7 +254,7 @@ $splitSlides = [
         'accent'    => '#035829',
         'badge'     => $settings['hero_slide2_badge'] ?? 'Trusted for Our Expertise.',
         'title'     => 'Expert Doctors & Specialists',
-        'subtitle'  => 'Our experienced team of physicians delivers world-class care with compassion and precision.',
+        'subtitle'  => 'Our experienced team of physicians delivers professional care with compassion and dedication.',
         'cta1_txt'  => 'Meet Our Doctors',
         'cta1_url'  => route('doctors'),
         'cta1_icon' => 'fas fa-user-md',
@@ -440,7 +440,7 @@ $splitSlides = [
         <div class="text-center mb-8 sm:mb-10">
             <span class="section-badge"><i class="fas fa-stethoscope text-xs"></i> Our Services</span>
             <h2 class="text-2xl sm:text-2xl font-extrabold text-gray-900 mt-4">Comprehensive Medical Services</h2>
-            <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm sm:text-base">World-class healthcare across a broad range of specialties, all under one roof.</p>
+            <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm sm:text-base">Professional medical care across a range of specialties, serving patients in Alamata and surrounding communities.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             @forelse($services as $service)
@@ -522,7 +522,7 @@ $splitSlides = [
                     </div>
                     <h3 class="text-xl font-bold text-gray-800 mb-2">Our Doctors Are Coming Soon</h3>
                     <p class="text-gray-500 text-sm leading-relaxed mb-6">
-                        We are assembling a world-class team of medical specialists dedicated to your health and well-being. Check back soon to meet our expert doctors.
+                            We are building our medical team directory. Check back soon to meet our doctors and specialists.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3 justify-center">
                         <a href="{{ route('appointment') }}"
@@ -563,10 +563,10 @@ $splitSlides = [
             @foreach([1,2,3,4] as $i)
             @php
                 $wDefIcons = ['fas fa-award','fas fa-flask','fas fa-hands-helping','fas fa-shield-alt'];
-                $wDefTitles = ['Accredited Hospital','Advanced Technology','Compassionate Care','Safe & Secure'];
+                $wDefTitles = ['Licensed Hospital','Modern Equipment','Compassionate Care','Safe & Secure'];
                 $wDefDescs  = [
-                    'Fully certified and accredited by national health authorities.',
-                    'Cutting-edge equipment for precise diagnosis and treatment.',
+                    'A licensed primary hospital providing accessible healthcare in Alamata, Tigray.',
+                    'Diagnostic equipment including digital X-ray, Doppler ultrasound and ECG for accurate diagnosis.',
                     'Patient well-being is at the heart of everything we do.',
                     'Highest standards of safety and hygiene maintained always.',
                 ];
@@ -591,8 +591,8 @@ $splitSlides = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 sm:mb-10">
             <span class="section-badge"><i class="fas fa-building text-xs"></i> Facilities</span>
-            <h2 class="text-2xl sm:text-2xl font-extrabold text-gray-900 mt-4">World-Class Facilities</h2>
-            <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm sm:text-base">State-of-the-art infrastructure designed for the best patient experience.</p>
+            <h2 class="text-2xl sm:text-2xl font-extrabold text-gray-900 mt-4">Our Facilities</h2>
+            <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm sm:text-base">Essential facilities and equipment to support quality patient care in Alamata.</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             @forelse($facilities as $facility)

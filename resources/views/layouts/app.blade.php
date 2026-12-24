@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>@yield('title', ($settings['site_name'] ?? 'Semere Primary Hospital') . ($settings['site_title_separator'] ?? ' - ') . ($settings['site_tagline'] ?? 'Quality Care, Healthy Community'))</title>
-    <meta name="description" content="@yield('meta_desc', $settings['site_tagline'] ?? '')">
+    <meta name="description" content="@yield('meta_desc', ($settings['site_name'] ?? 'Semere Primary Hospital') . ' — ' . ($settings['site_tagline'] ?? 'Quality Healthcare and Compassionate Service') . '. Located in Alamata, Tigray, Ethiopia.')">
     <link rel="icon" type="image/png" href="{{ !empty($settings['site_favicon']) ? $settings['site_favicon'] : asset('images/semere_logo.png') }}">
     <link rel="apple-touch-icon" href="{{ !empty($settings['site_favicon']) ? $settings['site_favicon'] : asset('images/semere_logo.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -587,11 +587,19 @@
                     </div>
                 </div>
                 <p class="text-sm leading-relaxed mb-5">{{ $settings['site_tagline'] ?? 'Your Health, Our Priority' }}</p>
+                @if(!empty($settings['site_facebook']) || !empty($settings['site_instagram']) || !empty($settings['site_twitter']))
                 <div class="flex gap-3">
-                    <a href="{{ $settings['site_facebook'] ?? '#' }}" class="w-9 h-9 bg-gray-700 hover:bg-primary-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-facebook-f text-sm"></i></a>
-                    <a href="{{ $settings['site_instagram'] ?? '#' }}" class="w-9 h-9 bg-gray-700 hover:bg-primary-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-instagram text-sm"></i></a>
-                    <a href="{{ $settings['site_twitter'] ?? '#' }}" class="w-9 h-9 bg-gray-700 hover:bg-primary-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-twitter text-sm"></i></a>
+                    @if(!empty($settings['site_facebook']))
+                    <a href="{{ $settings['site_facebook'] }}" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-700 hover:bg-primary-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-facebook-f text-sm"></i></a>
+                    @endif
+                    @if(!empty($settings['site_instagram']))
+                    <a href="{{ $settings['site_instagram'] }}" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-700 hover:bg-primary-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-instagram text-sm"></i></a>
+                    @endif
+                    @if(!empty($settings['site_twitter']))
+                    <a href="{{ $settings['site_twitter'] }}" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-700 hover:bg-primary-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-twitter text-sm"></i></a>
+                    @endif
                 </div>
+                @endif
             </div>
 
             {{-- Quick Links --}}
