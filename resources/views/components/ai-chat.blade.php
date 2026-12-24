@@ -123,7 +123,13 @@
     {{-- Disclaimer --}}
     <div style="padding:6px 16px 10px; text-align:center; font-size:.68rem; color:#9ca3af;">
         <i class="fas fa-shield-alt" style="font-size:9px;"></i>
-        For emergencies call <strong>your local emergency number</strong> or visit our Emergency Dept.
+        For emergencies call
+        @if(!empty($settings['site_phone']))
+            <strong><a href="tel:{{ $settings['site_phone'] }}" style="color:#035829;">{{ $settings['site_phone'] }}</a></strong>
+        @else
+            <strong>the hospital directly</strong>
+        @endif
+        or visit our Emergency Dept. (24/7).
     </div>
 </div>
 
