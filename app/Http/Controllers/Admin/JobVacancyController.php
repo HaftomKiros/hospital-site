@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\CacheHelper;
 use App\Models\JobVacancy;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,7 @@ class JobVacancyController extends Controller
     public function store(Request $request)
     {
         JobVacancy::create($this->validated($request));
+        CacheHelper::clearContent();
         return redirect()->route('admin.vacancies.index')
                          ->with('success', 'Job vacancy created successfully!');
     }
@@ -35,6 +37,7 @@ class JobVacancyController extends Controller
     public function update(Request $request, JobVacancy $vacancy)
     {
         $vacancy->update($this->validated($request));
+        CacheHelper::clearContent();
         return redirect()->route('admin.vacancies.index')
                          ->with('success', 'Job vacancy updated successfully!');
     }
@@ -42,6 +45,7 @@ class JobVacancyController extends Controller
     public function destroy(JobVacancy $vacancy)
     {
         $vacancy->delete();
+        CacheHelper::clearContent();
         return back()->with('success', 'Vacancy deleted.');
     }
 

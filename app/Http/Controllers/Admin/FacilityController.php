@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\CacheHelper;
 use App\Helpers\StorageHelper;
 use App\Models\Facility;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class FacilityController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request));
         Facility::create($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.facilities.index')->with('success', 'Facility added successfully!');
     }
 
@@ -35,12 +37,14 @@ class FacilityController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request), $facility->image);
         $facility->update($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.facilities.index')->with('success', 'Facility updated successfully!');
     }
 
     public function destroy(Facility $facility)
     {
         $facility->delete();
+        CacheHelper::clearContent();
         return back()->with('success', 'Facility deleted!');
     }
 

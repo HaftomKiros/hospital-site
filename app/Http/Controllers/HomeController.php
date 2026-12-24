@@ -10,22 +10,26 @@ use App\Models\Testimonial;
 use App\Models\Appointment;
 use App\Models\Contact;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
 {
+    // Cache TTL: 2 hours for content that rarely changes
+    private const TTL = 7200;
+
     private function settings(): array
     {
-        return SiteSetting::getAllAsArray();
+        return Cache::remember('site_settings', self::TTL, fn() => SiteSetting::getAllAsArray());
     }
 
     public function index()
     {
         return view('home', [
             'settings'     => $this->settings(),
-            'services'     => Service::active()->take(6)->get(),
-            'doctors'      => Doctor::active()->take(4)->get(),
-            'testimonials' => Testimonial::active()->take(3)->get(),
-            'facilities'   => Facility::active()->take(3)->get(),
+            'services'     => Cache::remember('home_services', self::TTL, fn() => Service::active()->take(6)->get()),
+            'doctors'      => Cache::remember('home_doctors', self::TTL, fn() => Doctor::active()->take(4)->get()),
+            'testimonials' => Cache::remember('home_testimonials', self::TTL, fn() => Testimonial::active()->take(3)->get()),
+            'facilities'   => Cache::remember('home_facilities', self::TTL, fn() => Facility::active()->take(3)->get()),
         ]);
     }
 
@@ -33,22 +37,20 @@ class HomeController extends Controller
     {
         return view('about', [
             'settings' => $this->settings(),
-            'doctors'  => Doctor::active()->get(),
+            'doctors'  => Cache::remember('all_doctors', self::TTL, fn() => Doctor::active()->get()),
         ]);
     }
 
     public function mission()
     {
-        return view('about.mission', [
-            'settings' => $this->settings(),
-        ]);
+        return view('about.mission', ['settings' => $this->settings()]);
     }
 
     public function leadership()
     {
         return view('about.leadership', [
             'settings' => $this->settings(),
-            'doctors'  => Doctor::active()->get(),
+            'doctors'  => Cache::remember('all_doctors', self::TTL, fn() => Doctor::active()->get()),
         ]);
     }
 
@@ -56,7 +58,7 @@ class HomeController extends Controller
     {
         return view('about.careers', [
             'settings'  => $this->settings(),
-            'vacancies' => \App\Models\JobVacancy::active()->get(),
+            'vacancies' => Cache::remember('active_vacancies', self::TTL, fn() => \App\Models\JobVacancy::active()->get()),
         ]);
     }
 
@@ -83,8 +85,8 @@ class HomeController extends Controller
 
     public function services()
     {
-        $departments = \App\Models\Department::active()->withCount(['services'])->get();
-        $services    = Service::active()->with('department')->get();
+        $departments = Cache::remember('active_departments', self::TTL, fn() => \App\Models\Department::active()->withCount(['services'])->get());
+        $services    = Cache::remember('all_services', self::TTL, fn() => Service::active()->with('department')->get());
 
         return view('services', [
             'settings'    => $this->settings(),
@@ -95,7 +97,7 @@ class HomeController extends Controller
 
     public function doctors()
     {
-        $doctors     = Doctor::active()->with('department')->get();
+        $doctors     = Cache::remember('all_doctors_dept', self::TTL, fn() => Doctor::active()->with('department')->get());
         $departments = \App\Models\Department::active()
                         ->whereIn('id', $doctors->pluck('department_id')->filter()->unique())
                         ->orderBy('sort_order')->get();
@@ -113,7 +115,7 @@ class HomeController extends Controller
     {
         return view('facilities', [
             'settings'   => $this->settings(),
-            'facilities' => Facility::active()->get(),
+            'facilities' => Cache::remember('all_facilities', self::TTL, fn() => Facility::active()->get()),
         ]);
     }
 
@@ -121,26 +123,27 @@ class HomeController extends Controller
     {
         return view('departments', [
             'settings'    => $this->settings(),
-            'departments' => \App\Models\Department::active()->get(),
+            'departments' => Cache::remember('all_departments', self::TTL, fn() => \App\Models\Department::active()->get()),
         ]);
     }
 
     public function news()
     {
+        // News is paginated — not cached to avoid stale pagination
         return view('news.index', [
-            'settings'  => $this->settings(),
-            'articles'  => \App\Models\News::published()->paginate(9),
-            'categories'=> ['news'=>'News','event'=>'Events','announcement'=>'Announcements','health-tip'=>'Health Tips','press'=>'Press Releases'],
+            'settings'   => $this->settings(),
+            'articles'   => \App\Models\News::published()->paginate(9),
+            'categories' => ['news'=>'News','event'=>'Events','announcement'=>'Announcements','health-tip'=>'Health Tips','press'=>'Press Releases'],
         ]);
     }
 
     public function newsByCategory(string $category)
     {
         return view('news.index', [
-            'settings'    => $this->settings(),
-            'articles'    => \App\Models\News::published()->category($category)->paginate(9),
+            'settings'       => $this->settings(),
+            'articles'       => \App\Models\News::published()->category($category)->paginate(9),
             'activeCategory' => $category,
-            'categories'  => ['news'=>'News','event'=>'Events','announcement'=>'Announcements','health-tip'=>'Health Tips','press'=>'Press Releases'],
+            'categories'     => ['news'=>'News','event'=>'Events','announcement'=>'Announcements','health-tip'=>'Health Tips','press'=>'Press Releases'],
         ]);
     }
 
@@ -158,9 +161,7 @@ class HomeController extends Controller
 
     public function contact()
     {
-        return view('contact', [
-            'settings' => $this->settings(),
-        ]);
+        return view('contact', ['settings' => $this->settings()]);
     }
 
     public function contactStore(Request $request)
@@ -182,8 +183,8 @@ class HomeController extends Controller
     {
         return view('appointment', [
             'settings' => $this->settings(),
-            'doctors'  => Doctor::active()->get(),
-            'services' => Service::active()->get(),
+            'doctors'  => Cache::remember('all_doctors', self::TTL, fn() => Doctor::active()->get()),
+            'services' => Cache::remember('all_services_simple', self::TTL, fn() => Service::active()->get()),
         ]);
     }
 
@@ -209,38 +210,30 @@ class HomeController extends Controller
 
     public function healthTips()
     {
-        return view('guide.health-tips', [
-            'settings' => $this->settings(),
-        ]);
+        return view('guide.health-tips', ['settings' => $this->settings()]);
     }
 
     public function patientInfo()
     {
         return view('guide.patient-info', [
             'settings' => $this->settings(),
-            'doctors'  => Doctor::active()->take(4)->get(),
-            'services' => Service::active()->get(),
+            'doctors'  => Cache::remember('all_doctors', self::TTL, fn() => Doctor::active()->get()),
+            'services' => Cache::remember('all_services_simple', self::TTL, fn() => Service::active()->get()),
         ]);
     }
 
     public function faq()
     {
-        return view('guide.faq', [
-            'settings' => $this->settings(),
-        ]);
+        return view('guide.faq', ['settings' => $this->settings()]);
     }
 
     public function visitingHours()
     {
-        return view('guide.visiting-hours', [
-            'settings' => $this->settings(),
-        ]);
+        return view('guide.visiting-hours', ['settings' => $this->settings()]);
     }
 
     public function patientRights()
     {
-        return view('guide.patient-rights', [
-            'settings' => $this->settings(),
-        ]);
+        return view('guide.patient-rights', ['settings' => $this->settings()]);
     }
 }

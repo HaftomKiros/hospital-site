@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\CacheHelper;
 use App\Helpers\StorageHelper;
 use App\Models\Department;
 use App\Models\Doctor;
@@ -29,6 +30,7 @@ class DoctorController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request));
         Doctor::create($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.doctors.index')->with('success', 'Doctor added successfully!');
     }
 
@@ -44,12 +46,14 @@ class DoctorController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request), $doctor->image);
         $doctor->update($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.doctors.index')->with('success', 'Doctor updated successfully!');
     }
 
     public function destroy(Doctor $doctor)
     {
         $doctor->delete();
+        CacheHelper::clearContent();
         return back()->with('success', 'Doctor deleted!');
     }
 

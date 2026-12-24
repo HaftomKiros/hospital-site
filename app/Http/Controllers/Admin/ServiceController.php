@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\CacheHelper;
 use App\Models\Department;
 use App\Models\Service;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ class ServiceController extends Controller
     public function store(Request $request)
     {
         Service::create($this->validated($request));
+        CacheHelper::clearContent();
         return redirect()->route('admin.services.index')->with('success', 'Service added successfully!');
     }
 
@@ -37,12 +39,14 @@ class ServiceController extends Controller
     public function update(Request $request, Service $service)
     {
         $service->update($this->validated($request));
+        CacheHelper::clearContent();
         return redirect()->route('admin.services.index')->with('success', 'Service updated successfully!');
     }
 
     public function destroy(Service $service)
     {
         $service->delete();
+        CacheHelper::clearContent();
         return back()->with('success', 'Service deleted!');
     }
 

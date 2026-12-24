@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\CacheHelper;
 use App\Helpers\StorageHelper;
 use App\Models\News;
 use Illuminate\Http\Request;
@@ -27,6 +28,7 @@ class NewsController extends Controller
         $data['slug']         = News::generateSlug($data['title']);
         $data['published_at'] = $data['published_at'] ?? now();
         News::create($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.news.index')->with('success', 'Article published successfully!');
     }
 
@@ -40,12 +42,14 @@ class NewsController extends Controller
         $data = $this->handleImage($request, $this->validated($request), $news->image);
         $data['published_at'] = $data['published_at'] ?? $news->published_at ?? now();
         $news->update($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.news.index')->with('success', 'Article updated successfully!');
     }
 
     public function destroy(News $news)
     {
         $news->delete();
+        CacheHelper::clearContent();
         return back()->with('success', 'Article deleted!');
     }
 

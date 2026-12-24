@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\CacheHelper;
 use App\Helpers\StorageHelper;
 use App\Models\Department;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ class DepartmentController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request));
         Department::create($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.departments.index')->with('success', 'Department created successfully!');
     }
 
@@ -37,12 +39,14 @@ class DepartmentController extends Controller
     {
         $data = $this->handleImage($request, $this->validated($request), $department->image);
         $department->update($data);
+        CacheHelper::clearContent();
         return redirect()->route('admin.departments.index')->with('success', 'Department updated successfully!');
     }
 
     public function destroy(Department $department)
     {
         $department->delete();
+        CacheHelper::clearContent();
         return back()->with('success', 'Department deleted!');
     }
 

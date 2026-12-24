@@ -59,6 +59,9 @@ class SettingsController extends Controller
             SiteSetting::set($key, $value ?? '');
         }
 
+        // Clear settings cache so changes appear immediately
+        \Illuminate\Support\Facades\Cache::forget('site_settings');
+
         return back()->with('success', 'Settings saved successfully!');
     }
 }

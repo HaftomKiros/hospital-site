@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Helpers\CacheHelper;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 
@@ -21,6 +22,7 @@ class TestimonialController extends Controller
     public function store(Request $request)
     {
         Testimonial::create($this->validated($request));
+        CacheHelper::clearContent();
         return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial added successfully!');
     }
 
@@ -32,12 +34,14 @@ class TestimonialController extends Controller
     public function update(Request $request, Testimonial $testimonial)
     {
         $testimonial->update($this->validated($request));
+        CacheHelper::clearContent();
         return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial updated successfully!');
     }
 
     public function destroy(Testimonial $testimonial)
     {
         $testimonial->delete();
+        CacheHelper::clearContent();
         return back()->with('success', 'Testimonial deleted!');
     }
 
