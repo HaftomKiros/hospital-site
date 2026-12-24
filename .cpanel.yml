@@ -1,9 +1,12 @@
 ---
 deployment:
   tasks:
+    # ── 1. Sync the full Laravel app (outside docroot) ───────────────────────
     - export DEPLOYPATH=/home/semereob/hospital-site
     - /bin/cp -R * $DEPLOYPATH/
+    # ── 2. Install PHP dependencies ──────────────────────────────────────────
     - cd $DEPLOYPATH && composer install --optimize-autoloader --no-dev --quiet
+    # ── 3. Run migrations & cache ────────────────────────────────────────────
     - cd $DEPLOYPATH && php artisan migrate --force
     - cd $DEPLOYPATH && php artisan config:cache
     - cd $DEPLOYPATH && php artisan view:cache
@@ -11,3 +14,6 @@ deployment:
     - cd $DEPLOYPATH && php artisan storage:link
     - chmod -R 775 $DEPLOYPATH/storage
     - chmod -R 775 $DEPLOYPATH/bootstrap/cache
+    # ── 4. Deploy docroot bridge to public_html ──────────────────────────────
+    - /bin/cp $DEPLOYPATH/public_html/index.php /home/semereob/public_html/index.php
+    - /bin/cp $DEPLOYPATH/public_html/.htaccess /home/semereob/public_html/.htaccess
