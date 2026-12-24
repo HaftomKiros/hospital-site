@@ -73,7 +73,7 @@
                         @if($vacancy->responsibilities)
                         <div>
                             <h4 class="font-bold text-gray-900 text-sm mb-3 flex items-center gap-2">
-                                <i class="fas fa-tasks text-blue-500 text-xs"></i> Key Responsibilities
+                                <i class="fas fa-tasks text-primary-600 text-xs"></i> Key Responsibilities
                             </h4>
                             <ul class="space-y-1.5">
                                 @foreach(array_filter(explode("\n", $vacancy->responsibilities)) as $r)
@@ -105,7 +105,7 @@
                         @if($vacancy->salary_range)
                         <span class="flex items-center gap-1.5"><i class="fas fa-money-bill-wave text-green-500 text-xs"></i>Salary: {{ $vacancy->salary_range }}</span>
                         @endif
-                        <span class="flex items-center gap-1.5"><i class="fas fa-users text-blue-500 text-xs"></i>{{ $vacancy->vacancies_count }} position(s) available</span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-users text-primary-600 text-xs"></i>{{ $vacancy->vacancies_count }} position(s) available</span>
                     </div>
                 </div>
             </div>
@@ -113,7 +113,7 @@
         </div>
         @else
         <div class="bg-white rounded-2xl p-12 text-center border border-gray-100 shadow-sm">
-            <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <i class="fas fa-briefcase text-blue-400 text-2xl"></i>
             </div>
             <h3 class="font-bold text-gray-900 mb-2">No Vacancies Right Now</h3>
@@ -126,7 +126,7 @@
             <p class="text-gray-500 text-sm mb-3">Don't see the right role? Send us a speculative application.</p>
             <button type="button"
                     onclick="openApplyForm('','General / Speculative Application','')"
-                    class="bg-white border-2 border-primary-600 text-primary-600 hover:bg-blue-50 px-7 py-3 rounded-xl font-bold text-sm flex items-center gap-2 mx-auto transition">
+                    class="bg-white border-2 border-primary-600 text-primary-600 hover:bg-green-50 px-7 py-3 rounded-xl font-bold text-sm flex items-center gap-2 mx-auto transition">
                 <i class="fas fa-envelope"></i> Submit General Application
             </button>
         </div>
@@ -175,7 +175,7 @@
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Position Applying For *</label>
                 <input type="text" name="position" id="positionField" required
-                       class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 @error('position') border-red-400 @enderror"
+                       class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 @error('position') border-red-400 @enderror"
                        placeholder="Job title">
                 @error('position')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
             </div>
@@ -185,14 +185,14 @@
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
                     <input type="text" name="full_name" required value="{{ old('full_name') }}"
-                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 @error('full_name') border-red-400 @enderror"
+                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 @error('full_name') border-red-400 @enderror"
                            placeholder="Your full name">
                     @error('full_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
                     <input type="email" name="email" required value="{{ old('email') }}"
-                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 @error('email') border-red-400 @enderror"
+                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 @error('email') border-red-400 @enderror"
                            placeholder="your@email.com">
                     @error('email')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
@@ -203,14 +203,14 @@
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
                     <input type="tel" name="phone" required value="{{ old('phone') }}"
-                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 @error('phone') border-red-400 @enderror"
+                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 @error('phone') border-red-400 @enderror"
                            placeholder="+251 ...">
                     @error('phone')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Availability <span class="text-gray-400 font-normal">(when can you start?)</span></label>
                     <input type="text" name="availability" value="{{ old('availability') }}"
-                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100"
+                           class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100"
                            placeholder="e.g. Immediately / 2 weeks">
                 </div>
             </div>
@@ -220,7 +220,7 @@
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Highest Qualification *</label>
                     <select name="education" required
-                            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 text-gray-600 @error('education') border-red-400 @enderror">
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 text-gray-600 @error('education') border-red-400 @enderror">
                         <option value="">Select qualification</option>
                         @foreach(['Certificate','Diploma','Advanced Diploma','Bachelor\'s Degree (BSc / BA)','Postgraduate Diploma','Master\'s Degree','Doctorate (PhD / MD)','Professional Certification','Other'] as $q)
                         <option value="{{ $q }}" @selected(old('education') === $q)>{{ $q }}</option>
@@ -231,7 +231,7 @@
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Years of Experience *</label>
                     <select name="experience" required
-                            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 text-gray-600 @error('experience') border-red-400 @enderror">
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 text-gray-600 @error('experience') border-red-400 @enderror">
                         <option value="">Select experience</option>
                         @foreach(['No experience (Fresh graduate)','Less than 1 year','1"“2 years','3"“5 years','6"“10 years','10+ years'] as $e)
                         <option value="{{ $e }}" @selected(old('experience') === $e)>{{ $e }}</option>
@@ -247,7 +247,7 @@
                     CV / Resume Link <span class="text-gray-400 font-normal">(Google Drive, Dropbox, LinkedIn, etc.)</span>
                 </label>
                 <input type="url" name="cv_url" value="{{ old('cv_url') }}"
-                       class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 @error('cv_url') border-red-400 @enderror"
+                       class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 @error('cv_url') border-red-400 @enderror"
                        placeholder="https://drive.google.com/...">
                 <p class="text-xs text-gray-400 mt-1">Share a public link to your CV. Make sure it is accessible.</p>
                 @error('cv_url')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
@@ -259,7 +259,7 @@
                     Cover Letter <span class="text-gray-400 font-normal">(optional but recommended)</span>
                 </label>
                 <textarea name="cover_letter" rows="4"
-                          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 resize-none"
+                          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 resize-none"
                           placeholder="Tell us why you are the right person for this role...">{{ old('cover_letter') }}</textarea>
             </div>
 
@@ -279,9 +279,9 @@
 {{-- How to Apply --}}
 <section class="py-8 sm:py-16 bg-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        <div class="bg-blue-50 rounded-3xl p-8 sm:p-10 border border-blue-100">
+        <div class="bg-green-50 rounded-3xl p-8 sm:p-10 border border-blue-100">
             <h3 class="text-xl font-extrabold text-gray-900 mb-6 flex items-center gap-2">
-                <i class="fas fa-info-circle text-blue-500"></i> How the Application Process Works
+                <i class="fas fa-info-circle text-primary-600"></i> How the Application Process Works
             </h3>
             <div class="grid sm:grid-cols-4 gap-5">
                 @foreach([
@@ -291,9 +291,9 @@
                     ['4','fas fa-phone','Interview','Shortlisted candidates are contacted for an interview.'],
                 ] as [$step,$icon,$title,$desc])
                 <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-black text-base">{{ $step }}</div>
-                    <div class="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center">
-                        <i class="{{ $icon }} text-blue-600 text-sm"></i>
+                    <div class="w-10 h-10 bg-primary-600 text-white rounded-full flex items-center justify-center font-black text-base">{{ $step }}</div>
+                    <div class="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center">
+                        <i class="{{ $icon }} text-primary-600 text-sm"></i>
                     </div>
                     <h4 class="font-bold text-gray-900 text-sm">{{ $title }}</h4>
                     <p class="text-gray-500 text-xs leading-relaxed">{{ $desc }}</p>
@@ -303,7 +303,7 @@
 
             <div class="mt-6 pt-5 border-t border-blue-100 flex flex-wrap gap-3 items-center justify-between">
                 <p class="text-sm text-gray-600">
-                    <i class="fas fa-envelope text-blue-500 mr-1"></i>
+                    <i class="fas fa-envelope text-primary-600 mr-1"></i>
                     Questions? Email us at
                     <a href="mailto:{{ $settings['site_email'] ?? 'info@semerehospital.com' }}"
                        class="text-primary-600 font-semibold hover:underline">
@@ -348,8 +348,8 @@ function toggleDetails(id, btn) {
     const open = !el.classList.contains('hidden');
     el.classList.toggle('hidden', open);
     chev.style.transform = open ? '' : 'rotate(180deg)';
-    btn.classList.toggle('bg-blue-50', !open);
-    btn.classList.toggle('text-blue-700', !open);
+    btn.classList.toggle('bg-green-50', !open);
+    btn.classList.toggle('text-primary-700', !open);
 }
 
 // â”€â”€ Auto-open modal if there were validation errors â”€â”€â”€

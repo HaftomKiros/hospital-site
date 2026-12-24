@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
 @section('title', ($settings['site_name'] ?? 'Semere Primary Hospital') . $sep . ($settings['site_tagline'] ?? 'Quality Care, Healthy Community'))
@@ -7,13 +7,13 @@
 
 @php $heroStyle = $settings['hero_style'] ?? 'circles'; @endphp
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     HERO "” Style 1: Circular Image Composition
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════════════════════════════
+     HERO "� Style 1: Circular Image Composition
+══════════════════════════════════════════════════════════ --}}
 @if($heroStyle === 'circles')
 <section class="hero-gradient min-h-[88vh] flex items-center relative overflow-hidden">
     <div class="absolute top-10 right-0 w-[500px] h-[500px] bg-blue-200 rounded-full opacity-25 blur-3xl pointer-events-none translate-x-1/3"></div>
-    <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-100 rounded-full opacity-40 blur-2xl pointer-events-none -translate-x-1/4"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-green-100 rounded-full opacity-40 blur-2xl pointer-events-none -translate-x-1/4"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 w-full">
         <div class="grid lg:grid-cols-2 gap-10 xl:gap-16 items-center">
@@ -73,7 +73,7 @@
                     <div class="text-xs text-blue-200">{{ $settings['about_stat1_lbl'] ?? 'Years of Service' }}</div>
                 </div>
                 <div class="absolute top-1/2 -translate-y-1/2 -right-2 sm:right-0 bg-white rounded-2xl shadow-xl px-3 py-2.5 z-30 border border-gray-100 flex items-center gap-2">
-                    <div class="w-8 h-8 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div class="w-8 h-8 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
                         <i class="fas fa-user-md text-primary-600 text-sm"></i>
                     </div>
                     <div>
@@ -87,7 +87,7 @@
         {{-- Stats strip --}}
         <div class="bg-white rounded-3xl shadow-xl px-6 py-5 mt-14 sm:mt-16 grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
             @foreach([
-                ['fas fa-ambulance','bg-blue-100','text-blue-600','24/7 Emergency Care','Round-the-clock care for any medical emergency.'],
+                ['fas fa-ambulance','bg-green-100','text-primary-600','24/7 Emergency Care','Round-the-clock care for any medical emergency.'],
                 ['fas fa-user-md','bg-green-100','text-green-600','Experienced Medical Team','Highly qualified doctors and healthcare experts.'],
                 ['fas fa-heart','bg-red-100','text-red-500','Patient Focused Service','We care about you and your family\'s well-being.'],
             ] as [$icon,$ibg,$icol,$title,$desc])
@@ -105,9 +105,9 @@
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     HERO "” Style 2: Full-screen Image Slider
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════════════════════════════
+     HERO "� Style 2: Full-screen Image Slider
+══════════════════════════════════════════════════════════ --}}
 @elseif($heroStyle === 'slider')
 <section class="relative overflow-hidden" id="heroSlider" style="height:clamp(420px,70vh,900px);">
 
@@ -207,7 +207,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 py-5">
             @foreach([
-                ['fas fa-ambulance','bg-blue-100','text-blue-600','24/7 Emergency Care','Round-the-clock care for any medical emergency.'],
+                ['fas fa-ambulance','bg-green-100','text-primary-600','24/7 Emergency Care','Round-the-clock care for any medical emergency.'],
                 ['fas fa-user-md','bg-green-100','text-green-600','Experienced Medical Team','Highly qualified doctors and healthcare experts.'],
                 ['fas fa-heart','bg-red-100','text-red-500','Patient Focused Service','We care about you and your family\'s well-being.'],
             ] as [$icon,$ibg,$icol,$title,$desc])
@@ -226,15 +226,15 @@
 </div>
 @endif
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     HERO "” Style 3: Split-Panel Slider (Light bg + Photo)
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════════════════════════════
+     HERO "� Style 3: Split-Panel Slider (Light bg + Photo)
+══════════════════════════════════════════════════════════ --}}
 @if($heroStyle === 'split')
 @php
 $splitSlides = [
     [
         'bg'        => '#EBF4FF',
-        'accent'    => '#1a56db',
+        'accent'    => '#035829',
         'badge'     => $settings['hero_slide1_badge'] ?? 'Quality Care. Healthy Community.',
         'title'     => ls($settings,'hero_heading1','Your Health') . ' + ' . ls($settings,'hero_heading2','Our Commitment'),
         'subtitle'  => ls($settings,'hero_description'),
@@ -251,7 +251,7 @@ $splitSlides = [
     ],
     [
         'bg'        => '#F0F7FF',
-        'accent'    => '#1a56db',
+        'accent'    => '#035829',
         'badge'     => $settings['hero_slide2_badge'] ?? 'Trusted for Our Expertise.',
         'title'     => 'Expert Doctors & Specialists',
         'subtitle'  => 'Our experienced team of physicians delivers world-class care with compassion and precision.',
@@ -268,10 +268,10 @@ $splitSlides = [
     ],
     [
         'bg'        => '#EEF6FF',
-        'accent'    => '#1a56db',
+        'accent'    => '#035829',
         'badge'     => $settings['hero_slide3_badge'] ?? 'Chosen for Our Care.',
         'title'     => 'Advanced Facilities & Modern Care',
-        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "” all under one roof for your complete care.',
+        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "� all under one roof for your complete care.',
         'cta1_txt'  => 'View Departments',
         'cta1_url'  => route('facilities'),
         'cta1_icon' => 'fas fa-building',
@@ -376,7 +376,7 @@ $splitSlides = [
     <div class="max-w-screen-xl mx-auto px-6 sm:px-10">
         <div class="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 py-5">
             @foreach([
-                ['fas fa-clock',   'text-blue-600',  'bg-blue-50',  '24/7 Emergency Care',    'Round-the-clock care for any medical emergency.'],
+                ['fas fa-clock',   'text-primary-600',  'bg-green-50',  '24/7 Emergency Care',    'Round-the-clock care for any medical emergency.'],
                 ['fas fa-user-md', 'text-green-600', 'bg-green-50', 'Experienced Medical Team','Highly qualified doctors dedicated to your well-being.'],
                 ['fas fa-heart',   'text-red-500',   'bg-red-50',   'Patient Focused Service', 'We care about you and your family at every step.'],
             ] as [$icon,$col,$bg,$title,$desc])
@@ -394,7 +394,7 @@ $splitSlides = [
     </div>
 </div>
 @endif
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• ABOUT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════ ABOUT ═══════════════════════════════ --}}
 <section class="py-10 sm:py-8 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -420,7 +420,7 @@ $splitSlides = [
                         [$settings['about_stat3_num'] ?? '50K+',ls($settings, 'about_stat3_lbl', 'Happy Patients')],
                         [$settings['about_stat4_num'] ?? '25+',ls($settings, 'about_stat4_lbl', 'Departments')],
                     ] as [$num,$lbl])
-                    <div class="text-center p-3 sm:p-4 bg-blue-50 rounded-2xl">
+                    <div class="text-center p-3 sm:p-4 bg-green-50 rounded-2xl">
                         <div class="text-2xl sm:text-2xl font-extrabold text-primary-600">{{ $num }}</div>
                         <div class="text-xs text-gray-500 mt-1">{{ $lbl }}</div>
                     </div>
@@ -434,7 +434,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• SERVICES â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════ SERVICES ═══════════════════════════════ --}}
 <section class="py-10 sm:py-8 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 sm:mb-10">
@@ -454,12 +454,12 @@ $splitSlides = [
             </div>
             @empty
             <div class="col-span-2 lg:col-span-3 py-14 text-center">
-                <div class="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <div class="w-20 h-20 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-stethoscope text-blue-300 text-3xl"></i>
                 </div>
                 <h3 class="font-bold text-gray-700 mb-2">Services Coming Soon</h3>
                 <p class="text-gray-400 text-sm mb-5">Our full range of medical services will be listed here shortly.</p>
-                <a href="{{ route('contact') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
+                <a href="{{ route('contact') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
                     <i class="fas fa-phone text-xs"></i> Contact Us
                 </a>
             </div>
@@ -475,7 +475,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• DOCTORS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════ DOCTORS ═══════════════════════════════ --}}
 <section class="py-10 sm:py-8 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 sm:mb-10">
@@ -500,7 +500,7 @@ $splitSlides = [
                     <h3 class="font-bold text-gray-900 text-sm sm:text-base">{{ $doctor->name }}</h3>
                     <p class="text-primary-600 text-xs sm:text-sm font-medium">{{ $doctor->getLocalSpecialty() }}</p>
                     <p class="text-gray-400 text-xs mt-1 hidden sm:block"><i class="fas fa-briefcase mr-1"></i>{{ $doctor->experience }}</p>
-                    <a href="{{ route('appointment') }}" class="mt-3 w-full bg-blue-50 hover:bg-primary-600 hover:text-white text-primary-600 py-2 rounded-xl text-xs sm:text-sm font-semibold text-center block transition">
+                    <a href="{{ route('appointment') }}" class="mt-3 w-full bg-green-50 hover:bg-primary-600 hover:text-white text-primary-600 py-2 rounded-xl text-xs sm:text-sm font-semibold text-center block transition">
                         Book Now
                     </a>
                 </div>
@@ -511,12 +511,12 @@ $splitSlides = [
                 <div class="max-w-md mx-auto text-center">
                     {{-- Animated icon --}}
                     <div class="relative w-28 h-28 mx-auto mb-6">
-                        <div class="absolute inset-0 bg-blue-100 rounded-full animate-pulse"></div>
+                        <div class="absolute inset-0 bg-green-100 rounded-full animate-pulse"></div>
                         <div class="relative w-28 h-28 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center">
                             <i class="fas fa-user-md text-blue-400 text-5xl"></i>
                         </div>
                         {{-- Small cross badge --}}
-                        <div class="absolute -bottom-1 -right-1 w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                        <div class="absolute -bottom-1 -right-1 w-9 h-9 bg-primary-600 rounded-full flex items-center justify-center shadow-lg">
                             <i class="fas fa-plus text-white text-sm font-bold"></i>
                         </div>
                     </div>
@@ -548,7 +548,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• WHY CHOOSE US â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════ WHY CHOOSE US ═══════════════════════════════ --}}
 <section class="py-10 sm:py-8 bg-primary-600 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10 sm:mb-12">
@@ -586,7 +586,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• FACILITIES â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════ FACILITIES ═══════════════════════════════ --}}
 <section class="py-10 sm:py-8 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 sm:mb-10">
@@ -605,12 +605,12 @@ $splitSlides = [
             </div>
             @empty
             <div class="col-span-2 lg:col-span-3 py-14 text-center">
-                <div class="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <div class="w-20 h-20 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-hospital text-blue-300 text-3xl"></i>
                 </div>
                 <h3 class="font-bold text-gray-700 mb-2">Facilities Coming Soon</h3>
                 <p class="text-gray-400 text-sm mb-5">Our modern medical facilities will be listed here shortly.</p>
-                <a href="{{ route('contact') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
+                <a href="{{ route('contact') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
                     <i class="fas fa-phone text-xs"></i> Contact Us
                 </a>
             </div>
@@ -626,7 +626,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TESTIMONIALS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ --}}
 @if($testimonials->count())
 <section class="py-10 sm:py-8 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -657,7 +657,7 @@ $splitSlides = [
     </div>
 </section>
 @endif
-{{-- ══ LATEST NEWS ══ --}}
+{{-- -- LATEST NEWS -- --}}
 @php $latestNews = \App\Models\News::published()->take(3)->get(); @endphp
 <section class="py-10 sm:py-12 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -677,7 +677,7 @@ $splitSlides = [
             @foreach($latestNews as $n)
             <a href="{{ route('news.show', $n->slug) }}"
                class="bg-white rounded-2xl overflow-hidden card-hover border border-gray-100 group flex flex-col">
-                <div class="relative h-40 overflow-hidden bg-blue-50">
+                <div class="relative h-40 overflow-hidden bg-green-50">
                     @if($n->image)
                     <img src="{{ $n->image }}" alt="{{ $n->getLocalTitle() }}"
                          class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -704,12 +704,12 @@ $splitSlides = [
         </div>
         @else
         <div class="py-14 text-center">
-            <div class="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div class="w-20 h-20 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <i class="fas fa-newspaper text-blue-300 text-3xl"></i>
             </div>
             <h3 class="font-bold text-gray-700 mb-2">No News Yet</h3>
             <p class="text-gray-400 text-sm mb-5">We will be sharing health tips, hospital news and events here soon. Stay tuned!</p>
-            <a href="{{ route('news') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
+            <a href="{{ route('news') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition">
                 <i class="fas fa-newspaper text-xs"></i> View News Page
             </a>
         </div>
@@ -718,7 +718,7 @@ $splitSlides = [
 </section>
 
 
-{{-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• APPOINTMENT CTA â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• --}}
+{{-- ═══════════════════════════════ APPOINTMENT CTA ═══════════════════════════════ --}}
 <section class="py-10 sm:py-8 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid lg:grid-cols-2 gap-10 sm:gap-12 items-center">

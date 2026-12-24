@@ -28,14 +28,14 @@
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.patient_name') }} *</label>
                         <input type="text" name="patient_name" required value="{{ old('patient_name') }}"
-                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 @error('patient_name') border-red-400 @enderror"
+                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 @error('patient_name') border-red-400 @enderror"
                                placeholder="{{ __('site.full_name') }}">
                         @error('patient_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.email_address') }} *</label>
                         <input type="email" name="email" required value="{{ old('email') }}"
-                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100"
+                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100"
                                placeholder="your@email.com">
                     </div>
                 </div>
@@ -43,12 +43,12 @@
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.phone_number') }} *</label>
                         <input type="tel" name="phone" required value="{{ old('phone') }}"
-                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100"
+                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100"
                                placeholder="+251 911 000 000">
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.department') }}</label>
-                        <select name="department" class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 text-gray-600">
+                        <select name="department" class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 text-gray-600">
                             <option value="">{{ __('site.select_department') }}</option>
                             @foreach($services as $s)<option value="{{ $s->title }}" @selected(old('department')==$s->title)>{{ $s->icon }} {{ $s->title }}</option>@endforeach
                         </select>
@@ -56,7 +56,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.preferred_doctor') }}</label>
-                    <select name="doctor_id" class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 text-gray-600">
+                    <select name="doctor_id" class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 text-gray-600">
                         <option value="">{{ __('site.any_doctor') }}</option>
                         @foreach($doctors as $d)<option value="{{ $d->id }}" @selected(old('doctor_id')==$d->id)>{{ $d->name }} "” {{ $d->specialty }}{{ $d->is_available ? '' : ' ('.__('site.busy').')' }}</option>@endforeach
                     </select>
@@ -65,11 +65,11 @@
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.preferred_date') }} *</label>
                         <input type="date" name="preferred_date" required value="{{ old('preferred_date') }}" min="{{ date('Y-m-d') }}"
-                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100">
+                               class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100">
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.preferred_time') }}</label>
-                        <select name="preferred_time" class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 text-gray-600">
+                        <select name="preferred_time" class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 text-gray-600">
                             <option value="">{{ __('site.select_time') }}</option>
                             @foreach(['08:00 AM','09:00 AM','10:00 AM','11:00 AM','12:00 PM','01:00 PM','02:00 PM','03:00 PM','04:00 PM','05:00 PM','06:00 PM'] as $t)
                             <option value="{{ $t }}" @selected(old('preferred_time')==$t)>{{ $t }}</option>
@@ -80,7 +80,7 @@
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.additional_notes') }}</label>
                     <textarea name="message" rows="4"
-                              class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-blue-100 resize-none"
+                              class="w-full border border-gray-200 rounded-xl px-4 py-3 sm:py-3.5 text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 resize-none"
                               placeholder="...">{{ old('message') }}</textarea>
                 </div>
                 <button type="submit" class="btn-primary text-white w-full py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 sm:gap-3">

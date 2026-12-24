@@ -23,7 +23,7 @@
 
         <div class="grid sm:grid-cols-3 gap-5 mb-8">
             @foreach([
-                ['fas fa-hospital','bg-blue-600 text-white',   'Outpatient (OPD)',  'Mon "“ Sat','8:00 AM "“ 8:00 PM','Closed on public holidays (emergency always open)'],
+                ['fas fa-hospital','bg-primary-600 text-white',   'Outpatient (OPD)',  'Mon "“ Sat','8:00 AM "“ 8:00 PM','Closed on public holidays (emergency always open)'],
                 ['fas fa-ambulance','bg-red-500 text-white',   'Emergency Unit',    'Every Day','24 Hours / 7 Days','Never closed "” always staffed and ready'],
                 ['fas fa-flask','bg-green-600 text-white',     'Laboratory',        'Mon "“ Sat','7:30 AM "“ 6:00 PM','Urgent tests available outside normal hours'],
             ] as [$icon,$bg,$name,$days,$hours,$note])
@@ -44,13 +44,13 @@
         {{-- Visiting schedule --}}
         <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 mb-10">
             <h2 class="text-xl font-extrabold text-gray-900 mb-6 flex items-center gap-3">
-                <span class="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center"><i class="fas fa-users text-blue-600 text-sm"></i></span>
+                <span class="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center"><i class="fas fa-users text-primary-600 text-sm"></i></span>
                 Inpatient Visiting Schedule
             </h2>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="bg-blue-600 text-white">
+                        <tr class="bg-primary-600 text-white">
                             <th class="px-5 py-3 text-left font-semibold rounded-tl-xl">Ward</th>
                             <th class="px-5 py-3 text-left font-semibold">Morning Visit</th>
                             <th class="px-5 py-3 text-left font-semibold">Afternoon Visit</th>
@@ -66,12 +66,12 @@
                             ['Private Rooms',         'Flexible',           'Flexible',          '2 visitors at a time'],
                             ['ICU / HDU',             'By arrangement only','By arrangement only','1 immediate family member'],
                         ] as [$ward,$morning,$afternoon,$max])
-                        <tr class="hover:bg-blue-50/40">
+                        <tr class="hover:bg-green-50/40">
                             <td class="px-5 py-3.5 font-semibold text-gray-800">{{ $ward }}</td>
                             <td class="px-5 py-3.5 text-gray-600">{{ $morning }}</td>
                             <td class="px-5 py-3.5 text-gray-600">{{ $afternoon }}</td>
                             <td class="px-5 py-3.5">
-                                <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-full">{{ $max }}</span>
+                                <span class="bg-green-100 text-primary-700 text-xs font-semibold px-2.5 py-1 rounded-full">{{ $max }}</span>
                             </td>
                         </tr>
                         @endforeach
@@ -82,9 +82,9 @@
 
         {{-- Rules --}}
         <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+            <div class="bg-green-50 rounded-2xl p-6 border border-blue-100">
                 <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                    <i class="fas fa-check-circle text-blue-500"></i> Visitor Guidelines
+                    <i class="fas fa-check-circle text-primary-600"></i> Visitor Guidelines
                 </h3>
                 <ul class="space-y-2 text-sm text-gray-600">
                     @foreach(['Sign in at the reception before visiting','Wash or sanitise your hands before entering a ward','Speak quietly and avoid disturbing other patients','Bring small, practical gifts (not flowers in clinical areas)','Follow all instructions from nursing staff','Respect patient privacy at all times'] as $rule)

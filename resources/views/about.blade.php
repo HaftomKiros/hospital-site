@@ -45,7 +45,7 @@
                         [$settings['about_stat3_num'] ?? '30K+', ls($settings,'about_stat3_lbl','Patients Served')],
                         [$settings['about_stat4_num'] ?? '15+',  ls($settings,'about_stat4_lbl','Departments')],
                     ] as [$num,$lbl])
-                    <div class="text-center p-3 sm:p-4 bg-blue-50 rounded-2xl">
+                    <div class="text-center p-3 sm:p-4 bg-green-50 rounded-2xl">
                         <div class="text-2xl font-extrabold text-primary-600">{{ $num }}</div>
                         <div class="text-xs text-gray-500 mt-1">{{ $lbl }}</div>
                     </div>
@@ -71,7 +71,7 @@
                 </h2>
             </div>
             <a href="{{ route('doctors') }}"
-               class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700
+               class="hidden sm:inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700
                       text-white text-sm font-bold px-4 py-2 rounded-xl transition flex-shrink-0">
                 View All Doctors <i class="fas fa-arrow-right text-xs"></i>
             </a>
@@ -99,7 +99,7 @@
         </div>
         <div class="text-center mt-6 sm:hidden">
             <a href="{{ route('doctors') }}"
-               class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white
+               class="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white
                       text-sm font-bold px-6 py-3 rounded-xl transition">
                 View All Doctors <i class="fas fa-arrow-right text-xs"></i>
             </a>
@@ -126,7 +126,7 @@
                 $defaults = [
                     1 => ['fas fa-heart',     'text-red-500',    'Compassion', 'We treat every patient with empathy, dignity and respect.'],
                     2 => ['fas fa-medal',     'text-yellow-500', 'Excellence', 'We strive for the highest standards in medical care and service.'],
-                    3 => ['fas fa-shield-alt','text-blue-500',   'Integrity',  'Transparency and ethical practice guide every decision we make.'],
+                    3 => ['fas fa-shield-alt','text-primary-600',   'Integrity',  'Transparency and ethical practice guide every decision we make.'],
                     4 => ['fas fa-lightbulb', 'text-green-500',  'Innovation', 'We embrace the latest research and technology for better outcomes.'],
                 ];
                 $icon  = $settings['value'.$i.'_icon']  ?? $defaults[$i][0];
@@ -151,14 +151,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
-                <span class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-3">
+                <span class="inline-flex items-center gap-2 bg-green-100 text-primary-700 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-3">
                     <i class="fas fa-users text-xs"></i> Why Work With Us
                 </span>
                 <h2 class="text-2xl font-extrabold text-gray-900">Why Join {{ $settings['site_name'] ?? 'Semere Primary Hospital' }}?</h2>
                 <p class="text-gray-500 text-sm mt-1">Be part of a team that makes a real difference every day.</p>
             </div>
             <a href="{{ route('about.careers') }}"
-               class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white
+               class="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white
                       text-sm font-bold px-5 py-2.5 rounded-xl transition flex-shrink-0 self-start">
                 View Open Positions <i class="fas fa-arrow-right text-xs"></i>
             </a>
@@ -166,7 +166,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             @foreach([
                 ['fas fa-heart',          'bg-red-50',    'text-red-500',    'Meaningful Work',   'Make a real difference in patient lives every day.'],
-                ['fas fa-graduation-cap', 'bg-blue-50',   'text-blue-500',   'Growth & Learning', 'Continuous training and professional development.'],
+                ['fas fa-graduation-cap', 'bg-green-50',   'text-primary-600',   'Growth & Learning', 'Continuous training and professional development.'],
                 ['fas fa-users',          'bg-green-50',  'text-green-500',  'Supportive Team',   'Compassionate colleagues in a collaborative environment.'],
                 ['fas fa-shield-alt',     'bg-purple-50', 'text-purple-500', 'Job Security',      'A stable, growing institution with long-term careers.'],
                 ['fas fa-clock',          'bg-amber-50',  'text-amber-500',  'Work-Life Balance', 'Fair scheduling and supportive workplace policies.'],

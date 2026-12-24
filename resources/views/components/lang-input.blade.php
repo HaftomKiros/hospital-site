@@ -34,7 +34,7 @@
                     onclick="switchLangTab('{{ $uid }}', '{{ $lang }}')"
                     id="{{ $uid }}_btn_{{ $lang }}"
                     class="lang-tab-btn flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold transition-colors border-b-2
-                           {{ $lang === 'en' ? 'border-blue-600 text-blue-700 bg-white' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-white' }}">
+                           {{ $lang === 'en' ? 'border-blue-600 text-primary-700 bg-white' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-white' }}">
                 <span>{{ $flag }}</span>
                 <span>{{ $short }}</span>
                 <span class="hidden sm:inline text-slate-400 font-normal">{{ $full }}</span>

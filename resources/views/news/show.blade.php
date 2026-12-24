@@ -5,7 +5,7 @@
 @section('content')
 
 {{-- Compact Banner --}}
-<div style="background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#2563eb 100%);position:relative;overflow:hidden;padding:2.5rem 1rem;">
+<div style="background:linear-gradient(135deg,#1e3a8a 0%,#035829 50%,#035829 100%);position:relative;overflow:hidden;padding:2.5rem 1rem;">
     <div style="position:absolute;inset:0;pointer-events:none;">
         <div style="position:absolute;top:-60px;left:-60px;width:240px;height:240px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.1);"></div>
         <div style="position:absolute;bottom:-80px;right:-80px;width:300px;height:300px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.1);"></div>
@@ -57,25 +57,25 @@
 
                 {{-- Event details box --}}
                 @if($article->event_date || $article->event_location)
-                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5 flex flex-wrap gap-5">
+                <div class="bg-green-50 border border-blue-100 rounded-2xl p-5 flex flex-wrap gap-5">
                     @if($article->event_date)
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <div class="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-calendar text-white text-sm"></i>
                         </div>
                         <div>
-                            <div class="text-xs text-blue-500 font-semibold uppercase">Date</div>
+                            <div class="text-xs text-primary-600 font-semibold uppercase">Date</div>
                             <div class="font-bold text-blue-900 text-sm">{{ $article->event_date->format('l, F d, Y') }}</div>
                         </div>
                     </div>
                     @endif
                     @if($article->event_location)
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <div class="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-map-marker-alt text-white text-sm"></i>
                         </div>
                         <div>
-                            <div class="text-xs text-blue-500 font-semibold uppercase">Location</div>
+                            <div class="text-xs text-primary-600 font-semibold uppercase">Location</div>
                             <div class="font-bold text-blue-900 text-sm">{{ $article->event_location }}</div>
                         </div>
                     </div>
@@ -107,7 +107,7 @@
                     <div class="flex items-center gap-2">
                         <span class="text-xs text-slate-400 font-semibold">Share:</span>
                         <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(request()->url()) }}"
-                           target="_blank" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center transition">
+                           target="_blank" class="w-8 h-8 bg-primary-600 hover:bg-primary-700 text-white rounded-lg flex items-center justify-center transition">
                             <i class="fab fa-facebook-f text-xs"></i>
                         </a>
                         <a href="https://twitter.com/intent/tweet?url={{ urlencode(request()->url()) }}&text={{ urlencode($article->getLocalTitle()) }}"
@@ -132,7 +132,7 @@
                     </div>
                     <h3 class="font-bold mb-2">Book an Appointment</h3>
                     <p class="text-blue-100 text-xs mb-4">Consult with our experienced doctors today.</p>
-                    <a href="{{ route('appointment') }}" class="bg-white text-blue-700 hover:bg-blue-50 px-5 py-2.5 rounded-xl font-bold text-sm block transition">
+                    <a href="{{ route('appointment') }}" class="bg-white text-primary-700 hover:bg-green-50 px-5 py-2.5 rounded-xl font-bold text-sm block transition">
                         Book Now
                     </a>
                 </div>
@@ -149,13 +149,13 @@
                             <img src="{{ $rel->image }}" alt="{{ $rel->getLocalTitle() }}"
                                  class="w-14 h-14 rounded-xl object-cover flex-shrink-0">
                             @else
-                            <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
                                 <i class="fas fa-newspaper text-blue-300 text-lg"></i>
                             </div>
                             @endif
                             <div class="flex-1 min-w-0">
                                 <span class="{{ $rel->category_color }} text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{ $rel->category_label }}</span>
-                                <p class="text-sm font-semibold text-slate-800 mt-1 group-hover:text-blue-600 transition line-clamp-2">
+                                <p class="text-sm font-semibold text-slate-800 mt-1 group-hover:text-primary-600 transition line-clamp-2">
                                     {{ $rel->getLocalTitle() }}
                                 </p>
                                 <p class="text-xs text-slate-400 mt-0.5">{{ $rel->published_at?->format('M d, Y') }}</p>

@@ -18,7 +18,7 @@
         {{-- Your First Visit --}}
         <div class="admin-card p-8 rounded-3xl border border-gray-100 shadow-sm" style="border-radius:1.5rem;">
             <h2 class="text-xl font-extrabold text-gray-900 mb-6 flex items-center gap-3">
-                <span class="w-9 h-9 bg-blue-100 rounded-xl flex items-center justify-center"><i class="fas fa-door-open text-blue-600 text-sm"></i></span>
+                <span class="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center"><i class="fas fa-door-open text-primary-600 text-sm"></i></span>
                 Your First Visit
             </h2>
             <div class="grid sm:grid-cols-2 gap-6">
@@ -27,7 +27,7 @@
                     <ul class="space-y-2">
                         @foreach(['National ID or any valid identification','Previous medical records or test results','List of current medications you are taking','Insurance card (if applicable)','Referral letter (if referred from another facility)'] as $item)
                         <li class="flex items-start gap-2 text-sm text-gray-600">
-                            <i class="fas fa-check text-blue-500 mt-1 flex-shrink-0 text-xs"></i>{{ $item }}
+                            <i class="fas fa-check text-primary-600 mt-1 flex-shrink-0 text-xs"></i>{{ $item }}
                         </li>
                         @endforeach
                     </ul>
@@ -37,7 +37,7 @@
                     <div class="space-y-3">
                         @foreach(['Arrive at the reception and register your details','Receive your patient card and queue number','Wait to be called to the consulting room','See the doctor, receive diagnosis and treatment plan','Collect prescriptions from the pharmacy if needed'] as $i => $step)
                         <div class="flex items-start gap-3">
-                            <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">{{ $i+1 }}</span>
+                            <span class="w-6 h-6 bg-primary-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">{{ $i+1 }}</span>
                             <span class="text-sm text-gray-600">{{ $step }}</span>
                         </div>
                         @endforeach
@@ -48,8 +48,8 @@
 
         {{-- Outpatient vs Inpatient --}}
         <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-blue-50 rounded-3xl p-7 border border-blue-100">
-                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-4">
+            <div class="bg-green-50 rounded-3xl p-7 border border-blue-100">
+                <div class="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center mb-4">
                     <i class="fas fa-clinic-medical text-white text-lg"></i>
                 </div>
                 <h3 class="text-lg font-extrabold text-gray-900 mb-3">Outpatient Services (OPD)</h3>
@@ -116,8 +116,8 @@
                     </div>
                     <div class="p-3 sm:p-4">
                         <h3 class="font-bold text-gray-900 text-xs sm:text-sm">{{ $doctor->name }}</h3>
-                        <p class="text-blue-600 text-xs font-medium mt-0.5">{{ $doctor->getLocalSpecialty() }}</p>
-                        <a href="{{ route('appointment') }}" class="mt-2 w-full bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-600 py-1.5 rounded-lg text-xs font-semibold text-center block transition">
+                        <p class="text-primary-600 text-xs font-medium mt-0.5">{{ $doctor->getLocalSpecialty() }}</p>
+                        <a href="{{ route('appointment') }}" class="mt-2 w-full bg-green-50 hover:bg-primary-600 hover:text-white text-primary-600 py-1.5 rounded-lg text-xs font-semibold text-center block transition">
                             Book
                         </a>
                     </div>

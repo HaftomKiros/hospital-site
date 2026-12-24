@@ -19,13 +19,13 @@
         <div class="flex flex-wrap gap-2 mb-8">
             <a href="{{ route('news') }}"
                class="px-4 py-2 rounded-xl text-sm font-semibold transition
-                      {{ !isset($activeCategory) ? 'bg-blue-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-blue-50 border border-slate-200' }}">
+                      {{ !isset($activeCategory) ? 'bg-primary-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-green-50 border border-slate-200' }}">
                 All
             </a>
             @foreach($categories as $catKey => $catLabel)
             <a href="{{ route('news.category', $catKey) }}"
                class="px-4 py-2 rounded-xl text-sm font-semibold transition
-                      {{ (isset($activeCategory) && $activeCategory === $catKey) ? 'bg-blue-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-blue-50 border border-slate-200' }}">
+                      {{ (isset($activeCategory) && $activeCategory === $catKey) ? 'bg-primary-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-green-50 border border-slate-200' }}">
                 {{ $catLabel }}
             </a>
             @endforeach
@@ -57,7 +57,7 @@
                     {{-- Event date badge --}}
                     @if($article->event_date)
                     <div class="absolute top-3 right-3 bg-white rounded-xl px-3 py-1.5 text-center shadow-sm">
-                        <div class="text-blue-600 font-black text-sm leading-tight">{{ $article->event_date->format('d') }}</div>
+                        <div class="text-primary-600 font-black text-sm leading-tight">{{ $article->event_date->format('d') }}</div>
                         <div class="text-slate-500 text-[10px] font-semibold uppercase">{{ $article->event_date->format('M') }}</div>
                     </div>
                     @endif
@@ -86,7 +86,7 @@
                     @endif
 
                     <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
-                        <span class="text-xs text-blue-600 font-semibold flex items-center gap-1">
+                        <span class="text-xs text-primary-600 font-semibold flex items-center gap-1">
                             Read more <i class="fas fa-arrow-right text-[10px]"></i>
                         </span>
                         <span class="text-xs text-slate-400 flex items-center gap-1">
@@ -105,7 +105,7 @@
 
         @else
         <div class="text-center py-16 bg-white rounded-2xl border border-gray-100">
-            <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <i class="fas fa-newspaper text-blue-300 text-2xl"></i>
             </div>
             <h3 class="font-bold text-gray-700 mb-2">No articles found</h3>

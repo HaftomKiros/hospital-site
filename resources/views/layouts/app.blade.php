@@ -16,8 +16,9 @@
             theme: {
                 extend: {
                     colors: {
-                        primary:  { DEFAULT: '#1a56db', 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#1a56db', 700: '#1e40af' },
-                        hospital: { light: '#e8f4fd', dark: '#0d2137' }
+                        primary:  { DEFAULT: '#035829', 50: '#f0fdf4', 100: '#dcfce7', 500: '#16a34a', 600: '#035829', 700: '#014d23' },
+                        accent:   { DEFAULT: '#F50000', 600: '#F50000', 700: '#cc0000' },
+                        hospital: { light: '#f0fdf4', dark: '#012a14' }
                     },
                     fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
                 }
@@ -27,16 +28,16 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         html { scroll-behavior: smooth; }
-        .hero-gradient { background: linear-gradient(135deg, #e8f4fd 0%, #dbeafe 50%, #eff6ff 100%); }
+        .hero-gradient { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f0fdf4 100%); }
         .card-hover { transition: all .3s ease; }
-        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,86,219,.12); }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(3,88,41,.12); }
 
         /* ── Nav base link ── */
         .nav-link { position: relative; white-space: nowrap; }
         .nav-link::after {
             content:''; position:absolute; bottom:-2px; left:50%;
             transform:translateX(-50%);
-            width:0; height:2px; background:#1a56db;
+            width:0; height:2px; background:#035829;
             border-radius:2px; transition: width .25s ease;
         }
         .nav-link:hover::after, .nav-link.active::after { width:80%; }
@@ -50,7 +51,7 @@
         .nav-dropdown > .nav-dd-trigger::after {
             content:''; position:absolute; bottom:-2px; left:50%;
             transform:translateX(-50%);
-            width:0; height:2px; background:#1a56db;
+            width:0; height:2px; background:#035829;
             border-radius:2px; transition: width .25s ease;
         }
         .nav-dropdown:hover > .nav-dd-trigger::after { width:80%; }
@@ -87,25 +88,25 @@
             font-size:.82rem; font-weight:500; color:#374151;
             text-decoration:none; transition: background .15s, color .15s;
         }
-        .nav-dd-item:hover { background:#eff6ff; color:#1a56db; }
+        .nav-dd-item:hover { background:#f0fdf4; color:#035829; }
         .nav-dd-item .dd-icon {
             width:28px; height:28px; border-radius:7px;
-            background:#eff6ff; color:#1a56db;
+            background:#f0fdf4; color:#035829;
             display:flex; align-items:center; justify-content:center;
             font-size:.7rem; flex-shrink:0; transition: background .15s;
         }
-        .nav-dd-item:hover .dd-icon { background:#dbeafe; }
+        .nav-dd-item:hover .dd-icon { background:#dcfce7; }
         .nav-dd-divider { height:1px; background:#f3f4f6; margin:4px 6px; }
 
         /* ── CTA button ── */
-        .btn-primary { background: linear-gradient(135deg,#1a56db,#1e40af); transition: all .3s; }
-        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(26,86,219,.4); }
+        .btn-primary { background: linear-gradient(135deg,#035829,#014d23); transition: all .3s; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(3,88,41,.4); }
 
         /* nav vertical separator */
         .nav-sep { width:1px; height:22px; background:#e5e7eb; flex-shrink:0; margin:0 4px; }
 
         /* ── Misc ── */
-        .section-badge { background:rgba(26,86,219,.1); color:#1a56db; display:inline-flex; align-items:center; gap:6px; padding:6px 16px; border-radius:50px; font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+        .section-badge { background:rgba(3,88,41,.1); color:#035829; display:inline-flex; align-items:center; gap:6px; padding:6px 16px; border-radius:50px; font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
         .star { color:#f59e0b; }
         [x-cloak] { display: none !important; }
         body { overflow-x: hidden; margin: 0; padding: 0; }
@@ -131,7 +132,7 @@
 {{-- ═══ PAGE LOADER ═══ --}}
 <div id="pageLoader"
      style="position:fixed;inset:0;z-index:99999;
-            background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#1d4ed8 100%);
+            background:linear-gradient(135deg,#012a14 0%,#035829 50%,#047a38 100%);
             display:flex;flex-direction:column;align-items:center;justify-content:center;
             transition:opacity .5s ease, visibility .5s ease;">
 
@@ -341,7 +342,7 @@
                 @if($navAbout)
                     @if($anyAboutItem)
                     <div class="nav-dropdown">
-                        <button class="nav-dd-trigger px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('about*')) text-primary-600 @endif">
+                        <button class="nav-dd-trigger px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('about*')) text-primary-600 @endif">
                             {{ __('site.nav_about') }}
                             <i class="fas fa-chevron-down text-[10px] dd-chev opacity-50"></i>
                         </button>
@@ -354,30 +355,30 @@
                         </div>
                     </div>
                     @else
-                    <a href="{{ route('about') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('about')) text-primary-600 active @endif">{{ __('site.nav_about') }}</a>
+                    <a href="{{ route('about') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('about')) text-primary-600 active @endif">{{ __('site.nav_about') }}</a>
                     @endif
                 @endif
 
                 {{-- Services --}}
                 @if($navServices)
-                <a href="{{ route('services') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('services')) text-primary-600 active @endif">{{ __('site.nav_services') }}</a>
+                <a href="{{ route('services') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('services')) text-primary-600 active @endif">{{ __('site.nav_services') }}</a>
                 @endif
 
                 {{-- Departments --}}
                 @if($navDepts)
-                <a href="{{ route('departments') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('departments')) text-primary-600 active @endif">{{ __('site.nav_departments') }}</a>
+                <a href="{{ route('departments') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('departments')) text-primary-600 active @endif">{{ __('site.nav_departments') }}</a>
                 @endif
 
                 {{-- Our Doctors --}}
                 @if($navDoctors)
-                <a href="{{ route('doctors') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('doctors')) text-primary-600 active @endif">{{ __('site.nav_doctors') }}</a>
+                <a href="{{ route('doctors') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('doctors')) text-primary-600 active @endif">{{ __('site.nav_doctors') }}</a>
                 @endif
 
                 {{-- Patient Guide ▾ --}}
                 @if($navGuide)
                     @if($anyPgItem)
                     <div class="nav-dropdown">
-                        <button class="nav-dd-trigger px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors">
+                        <button class="nav-dd-trigger px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors">
                             Patient Guide
                             <i class="fas fa-chevron-down text-[10px] dd-chev opacity-50"></i>
                         </button>
@@ -390,7 +391,7 @@
                         </div>
                     </div>
                     @else
-                    <a href="{{ route('patient.info') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors">Patient Guide</a>
+                    <a href="{{ route('patient.info') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors">Patient Guide</a>
                     @endif
                 @endif
 
@@ -406,7 +407,7 @@
                 @endphp
                 @if($anyNewsItem)
                 <div class="nav-dropdown">
-                    <button class="nav-dd-trigger px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('news*')) text-primary-600 @endif">
+                    <button class="nav-dd-trigger px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('news*')) text-primary-600 @endif">
                         News &amp; Events <i class="fas fa-chevron-down text-[10px] dd-chev opacity-50"></i>
                     </button>
                     <div class="nav-dd-panel" style="min-width:220px;">
@@ -418,12 +419,12 @@
                     </div>
                 </div>
                 @else
-                <a href="{{ route('news') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('news*')) text-primary-600 active @endif">News &amp; Events</a>
+                <a href="{{ route('news') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('news*')) text-primary-600 active @endif">News &amp; Events</a>
                 @endif
                 @endif
 
                 @if($navContact)
-                <a href="{{ route('contact') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-blue-50/60 transition-colors @if(request()->routeIs('contact')) text-primary-600 active @endif">{{ __('site.nav_contact') }}</a>
+                <a href="{{ route('contact') }}" class="nav-link px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:text-primary-600 rounded-lg hover:bg-green-50/60 transition-colors @if(request()->routeIs('contact')) text-primary-600 active @endif">{{ __('site.nav_contact') }}</a>
                 @endif
 
             </div>{{-- /desktop nav --}}
@@ -438,7 +439,7 @@
                 </a>
                 @endif
                 <button id="mobileMenuBtn"
-                        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-600 hover:text-primary-600 hover:bg-blue-50 transition-colors border border-gray-200"
+                        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-600 hover:text-primary-600 hover:bg-green-50 transition-colors border border-gray-200"
                         aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
                     <i class="fas fa-bars text-base" id="hamburgerIcon"></i>
                 </button>
@@ -454,70 +455,70 @@
                 @if($navAbout)
                 @if($anyAboutItem)
                 <div>
-                    <button class="mobile-acc-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors @if(request()->routeIs('about*')) bg-blue-50 text-primary-600 @endif"
+                    <button class="mobile-acc-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors @if(request()->routeIs('about*')) bg-green-50 text-primary-600 @endif"
                             data-target="mob-about">
                         <span class="flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-hospital-alt text-xs text-primary-500"></i></span>
+                            <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-hospital-alt text-xs text-primary-500"></i></span>
                             {{ __('site.nav_about') }}
                         </span>
                         <i class="fas fa-chevron-down text-xs acc-chevron text-gray-400"></i>
                     </button>
                     <div id="mob-about" class="mobile-acc-content">
                         <div class="pl-14 pr-4 py-1 space-y-0.5">
-                            @if($showOverview)   <a href="{{ route('about') }}"            class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-hospital-alt mr-2 text-primary-300 text-xs"></i>Hospital Overview</a>@endif
-                            @if($showMission)    <a href="{{ route('about.mission') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-bullseye mr-2 text-primary-300 text-xs"></i>Mission &amp; Vision</a>@endif
-                            @if($showLeadership) <a href="{{ route('about.leadership') }}" class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-user-tie mr-2 text-primary-300 text-xs"></i>Hospital Leadership</a>@endif
-                            @if($showFacilities) <a href="{{ route('facilities') }}"       class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-building mr-2 text-primary-300 text-xs"></i>Facilities</a>@endif
-                            @if($showCareers)    <a href="{{ route('about.careers') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-briefcase mr-2 text-primary-300 text-xs"></i>Careers</a>@endif
+                            @if($showOverview)   <a href="{{ route('about') }}"            class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-hospital-alt mr-2 text-primary-300 text-xs"></i>Hospital Overview</a>@endif
+                            @if($showMission)    <a href="{{ route('about.mission') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-bullseye mr-2 text-primary-300 text-xs"></i>Mission &amp; Vision</a>@endif
+                            @if($showLeadership) <a href="{{ route('about.leadership') }}" class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-user-tie mr-2 text-primary-300 text-xs"></i>Hospital Leadership</a>@endif
+                            @if($showFacilities) <a href="{{ route('facilities') }}"       class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-building mr-2 text-primary-300 text-xs"></i>Facilities</a>@endif
+                            @if($showCareers)    <a href="{{ route('about.careers') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-briefcase mr-2 text-primary-300 text-xs"></i>Careers</a>@endif
                         </div>
                     </div>
                 </div>
                 @else
-                <a href="{{ route('about') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors @if(request()->routeIs('about')) bg-blue-50 text-primary-600 @endif">
-                    <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-hospital-alt text-xs text-primary-500"></i></span>{{ __('site.nav_about') }}
+                <a href="{{ route('about') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors @if(request()->routeIs('about')) bg-green-50 text-primary-600 @endif">
+                    <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-hospital-alt text-xs text-primary-500"></i></span>{{ __('site.nav_about') }}
                 </a>
                 @endif
                 @endif
 
                 {{-- Services --}}
                 @if($navServices)
-                <a href="{{ route('services') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors @if(request()->routeIs('services')) bg-blue-50 text-primary-600 @endif">
-                    <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-stethoscope text-xs text-primary-500"></i></span>{{ __('site.nav_services') }}
+                <a href="{{ route('services') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors @if(request()->routeIs('services')) bg-green-50 text-primary-600 @endif">
+                    <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-stethoscope text-xs text-primary-500"></i></span>{{ __('site.nav_services') }}
                 </a>
                 @endif
 
                 {{-- Departments --}}
                 @if($navDepts)
-                <a href="{{ route('departments') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors @if(request()->routeIs('departments')) bg-blue-50 text-primary-600 @endif">
-                    <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-building text-xs text-primary-500"></i></span>{{ __('site.nav_departments') }}
+                <a href="{{ route('departments') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors @if(request()->routeIs('departments')) bg-green-50 text-primary-600 @endif">
+                    <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-building text-xs text-primary-500"></i></span>{{ __('site.nav_departments') }}
                 </a>
                 @endif
 
                 {{-- Our Doctors --}}
                 @if($navDoctors)
-                <a href="{{ route('doctors') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors @if(request()->routeIs('doctors')) bg-blue-50 text-primary-600 @endif">
-                    <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-user-md text-xs text-primary-500"></i></span>{{ __('site.nav_doctors') }}
+                <a href="{{ route('doctors') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors @if(request()->routeIs('doctors')) bg-green-50 text-primary-600 @endif">
+                    <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-user-md text-xs text-primary-500"></i></span>{{ __('site.nav_doctors') }}
                 </a>
                 @endif
 
                 {{-- Patient Guide --}}
                 @if($navGuide && $anyPgItem)
                 <div>
-                    <button class="mobile-acc-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors"
+                    <button class="mobile-acc-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors"
                             data-target="mob-guide">
                         <span class="flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-book-medical text-xs text-primary-500"></i></span>
+                            <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-book-medical text-xs text-primary-500"></i></span>
                             Patient Guide
                         </span>
                         <i class="fas fa-chevron-down text-xs acc-chevron text-gray-400"></i>
                     </button>
                     <div id="mob-guide" class="mobile-acc-content">
                         <div class="pl-14 pr-4 py-1 space-y-0.5">
-                            @if($pgHealthTips)  <a href="{{ route('health.tips') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-heartbeat mr-2 text-primary-300 text-xs"></i>Health Tips</a>@endif
-                            @if($pgPatientInfo) <a href="{{ route('patient.info') }}"   class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-info-circle mr-2 text-primary-300 text-xs"></i>Patient Information</a>@endif
-                            @if($pgFaq)         <a href="{{ route('faq') }}"             class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-question-circle mr-2 text-primary-300 text-xs"></i>FAQ</a>@endif
-                            @if($pgVisiting)    <a href="{{ route('visiting.hours') }}" class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-clock mr-2 text-primary-300 text-xs"></i>Visiting Hours</a>@endif
-                            @if($pgRights)      <a href="{{ route('patient.rights') }}" class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-shield-alt mr-2 text-primary-300 text-xs"></i>Patient Rights</a>@endif
+                            @if($pgHealthTips)  <a href="{{ route('health.tips') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-heartbeat mr-2 text-primary-300 text-xs"></i>Health Tips</a>@endif
+                            @if($pgPatientInfo) <a href="{{ route('patient.info') }}"   class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-info-circle mr-2 text-primary-300 text-xs"></i>Patient Information</a>@endif
+                            @if($pgFaq)         <a href="{{ route('faq') }}"             class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-question-circle mr-2 text-primary-300 text-xs"></i>FAQ</a>@endif
+                            @if($pgVisiting)    <a href="{{ route('visiting.hours') }}" class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-clock mr-2 text-primary-300 text-xs"></i>Visiting Hours</a>@endif
+                            @if($pgRights)      <a href="{{ route('patient.rights') }}" class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-shield-alt mr-2 text-primary-300 text-xs"></i>Patient Rights</a>@endif
                         </div>
                     </div>
                 </div>
@@ -526,21 +527,21 @@
                 {{-- News & Events (mobile) --}}
                 @if(($settings['nav_show_news'] ?? '1') === '1')
                 <div>
-                    <button class="mobile-acc-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors @if(request()->routeIs('news*')) bg-blue-50 text-primary-600 @endif"
+                    <button class="mobile-acc-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors @if(request()->routeIs('news*')) bg-green-50 text-primary-600 @endif"
                             data-target="mob-news">
                         <span class="flex items-center gap-3">
-                            <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-newspaper text-xs text-primary-500"></i></span>
+                            <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-newspaper text-xs text-primary-500"></i></span>
                             News &amp; Events
                         </span>
                         <i class="fas fa-chevron-down text-xs acc-chevron text-gray-400"></i>
                     </button>
                     <div id="mob-news" class="mobile-acc-content">
                         <div class="pl-14 pr-4 py-1 space-y-0.5">
-                            <a href="{{ route('news') }}"                          class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-newspaper mr-2 text-primary-300 text-xs"></i>All News</a>
-                            <a href="{{ route('news.category','event') }}"         class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-calendar mr-2 text-primary-300 text-xs"></i>Upcoming Events</a>
-                            <a href="{{ route('news.category','announcement') }}"  class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-bullhorn mr-2 text-primary-300 text-xs"></i>Announcements</a>
-                            <a href="{{ route('news.category','health-tip') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-heartbeat mr-2 text-primary-300 text-xs"></i>Health Articles</a>
-                            <a href="{{ route('news.category','press') }}"         class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-blue-50 rounded-lg"><i class="fas fa-file-alt mr-2 text-primary-300 text-xs"></i>Press Releases</a>
+                            <a href="{{ route('news') }}"                          class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-newspaper mr-2 text-primary-300 text-xs"></i>All News</a>
+                            <a href="{{ route('news.category','event') }}"         class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-calendar mr-2 text-primary-300 text-xs"></i>Upcoming Events</a>
+                            <a href="{{ route('news.category','announcement') }}"  class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-bullhorn mr-2 text-primary-300 text-xs"></i>Announcements</a>
+                            <a href="{{ route('news.category','health-tip') }}"    class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-heartbeat mr-2 text-primary-300 text-xs"></i>Health Articles</a>
+                            <a href="{{ route('news.category','press') }}"         class="block px-3 py-2 text-sm text-gray-600 hover:text-primary-600 hover:bg-green-50 rounded-lg"><i class="fas fa-file-alt mr-2 text-primary-300 text-xs"></i>Press Releases</a>
                         </div>
                     </div>
                 </div>
@@ -548,8 +549,8 @@
 
                 {{-- Contact Us --}}
                 @if($navContact)
-                <a href="{{ route('contact') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-primary-600 transition-colors @if(request()->routeIs('contact')) bg-blue-50 text-primary-600 @endif">
-                    <span class="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-xs text-primary-500"></i></span>{{ __('site.nav_contact') }}
+                <a href="{{ route('contact') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-primary-600 transition-colors @if(request()->routeIs('contact')) bg-green-50 text-primary-600 @endif">
+                    <span class="w-7 h-7 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-xs text-primary-500"></i></span>{{ __('site.nav_contact') }}
                 </a>
                 @endif
 

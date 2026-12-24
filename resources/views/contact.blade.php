@@ -28,10 +28,10 @@
     .map-popup p  { font-size: .78rem; color: #6b7280; margin: 0 0 10px; }
     .map-popup a  {
         display: inline-flex; align-items: center; gap: 6px;
-        background: #2563eb; color: #fff; font-size: .75rem; font-weight: 700;
+        background: #035829; color: #fff; font-size: .75rem; font-weight: 700;
         padding: 7px 14px; border-radius: 10px; text-decoration: none;
     }
-    .map-popup a:hover { background: #1d4ed8; }
+    .map-popup a:hover { background: #035829; }
 </style>
 @endpush
 
@@ -51,7 +51,7 @@
             {{-- ── Info Cards ── --}}
             <div class="space-y-4">
                 @foreach([
-                    ['fas fa-map-marker-alt','bg-blue-100','text-blue-600',  __('site.our_location'),   $addr],
+                    ['fas fa-map-marker-alt','bg-green-100','text-primary-600',  __('site.our_location'),   $addr],
                     ['fas fa-phone',         'bg-green-100','text-green-600', __('site.phone'),          $settings['site_phone'] ?? ''],
                     ['fas fa-envelope',      'bg-red-100',  'text-red-600',   __('site.email'),          $settings['site_email'] ?? ''],
                     ['fas fa-clock',         'bg-amber-100','text-amber-600', __('site.working_hours'),  $settings['site_hours'] ?? ''],
@@ -75,7 +75,7 @@
                     <div class="flex gap-3">
                         @if(!empty($settings['social_facebook']))
                         <a href="{{ $settings['social_facebook'] }}" target="_blank"
-                           class="w-9 h-9 bg-blue-600 text-white rounded-xl flex items-center justify-center hover:bg-blue-700 transition">
+                           class="w-9 h-9 bg-primary-600 text-white rounded-xl flex items-center justify-center hover:bg-primary-700 transition">
                             <i class="fab fa-facebook-f text-sm"></i>
                         </a>
                         @endif
@@ -118,7 +118,7 @@
                                 <input type="text" name="name" required value="{{ old('name') }}"
                                        placeholder="{{ __('site.full_name') }}"
                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm
-                                              focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition
+                                              focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 transition
                                               @error('name') border-red-400 @enderror">
                                 @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
@@ -129,7 +129,7 @@
                                 <input type="email" name="email" required value="{{ old('email') }}"
                                        placeholder="your@email.com"
                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm
-                                              focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition
+                                              focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 transition
                                               @error('email') border-red-400 @enderror">
                                 @error('email')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
@@ -140,14 +140,14 @@
                                 <input type="tel" name="phone" value="{{ old('phone') }}"
                                        placeholder="+251 911 000 000"
                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm
-                                              focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition">
+                                              focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 transition">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1.5">{{ __('site.subject') }}</label>
                                 <input type="text" name="subject" value="{{ old('subject') }}"
                                        placeholder="How can we help?"
                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm
-                                              focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition">
+                                              focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 transition">
                             </div>
                         </div>
                         <div>
@@ -157,12 +157,12 @@
                             <textarea name="message" rows="5" required
                                       placeholder="Write your message here..."
                                       class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm
-                                             focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition resize-none
+                                             focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 transition resize-none
                                              @error('message') border-red-400 @enderror">{{ old('message') }}</textarea>
                             @error('message')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
                         <button type="submit"
-                                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl
+                                class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3.5 rounded-xl
                                        font-bold text-sm flex items-center justify-center gap-2
                                        transition shadow-sm hover:shadow-md">
                             <i class="fas fa-paper-plane"></i> {{ __('site.send_btn') }}
@@ -181,7 +181,7 @@
 
         {{-- Section heading --}}
         <div class="text-center mb-8">
-            <span class="inline-flex items-center gap-2 bg-blue-50 text-blue-600 text-xs font-bold
+            <span class="inline-flex items-center gap-2 bg-green-50 text-primary-600 text-xs font-bold
                          uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
                 <i class="fas fa-map-marker-alt text-xs"></i> Find Us
             </span>
@@ -202,7 +202,7 @@
                         box-shadow:0 8px 32px rgba(0,0,0,.18);
                         padding:18px 22px; min-width:220px; max-width:280px;">
                 <div class="flex items-center gap-3 mb-2">
-                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div class="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
                         <i class="fas fa-hospital text-white text-sm"></i>
                     </div>
                     <div>
@@ -216,7 +216,7 @@
                 </div>
                 <a href="https://www.google.com/maps/dir/?api=1&destination={{ $lat }},{{ $lng }}"
                    target="_blank"
-                   class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700
+                   class="flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700
                           text-white text-xs font-bold py-2.5 rounded-xl transition w-full">
                     <i class="fas fa-directions"></i> Get Directions
                 </a>
@@ -260,7 +260,7 @@
     // Custom blue marker
     var markerHtml = '<div style="'
         + 'width:42px;height:42px;border-radius:50% 50% 50% 0;'
-        + 'background:linear-gradient(135deg,#1d4ed8,#2563eb);'
+        + 'background:linear-gradient(135deg,#035829,#035829);'
         + 'transform:rotate(-45deg);'
         + 'box-shadow:0 4px 16px rgba(29,78,216,.5);'
         + 'display:flex;align-items:center;justify-content:center;'
@@ -291,8 +291,8 @@
 
     // Pulse circle around hospital
     L.circle([lat, lng], {
-        color:       '#2563eb',
-        fillColor:   '#3b82f6',
+        color:       '#035829',
+        fillColor:   '#035829',
         fillOpacity: 0.08,
         weight:      1.5,
         radius:      150,

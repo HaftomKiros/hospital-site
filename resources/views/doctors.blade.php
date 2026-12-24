@@ -20,7 +20,7 @@
             <input type="text" id="docSearch" placeholder="Search doctors..."
                    oninput="applyFilters()"
                    class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-2xl text-sm bg-gray-50
-                          focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition">
+                          focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 transition">
         </div>
 
         {{-- Department filter --}}
@@ -30,13 +30,13 @@
             <div class="flex flex-wrap gap-2" id="deptTabs">
                 <button onclick="setFilter('dept','all')" id="dept-tab-all"
                         class="filter-tab dept-tab active-tab px-4 py-2 rounded-full text-sm font-semibold transition-all
-                               border border-blue-600 bg-blue-600 text-white">
+                               border border-blue-600 bg-primary-600 text-white">
                     All
                 </button>
                 @foreach($departments as $dept)
                 <button onclick="setFilter('dept',{{ $dept->id }})" id="dept-tab-{{ $dept->id }}"
                         class="filter-tab dept-tab px-4 py-2 rounded-full text-sm font-semibold transition-all
-                               border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-blue-600">
+                               border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-primary-600">
                     {{ $dept->getLocalTitle() }}
                 </button>
                 @endforeach
@@ -51,14 +51,14 @@
             <div class="flex flex-wrap gap-2" id="specTabs">
                 <button onclick="setFilter('spec','all')" id="spec-tab-all"
                         class="filter-tab spec-tab active-tab px-4 py-2 rounded-full text-sm font-semibold transition-all
-                               border border-blue-600 bg-blue-600 text-white">
+                               border border-blue-600 bg-primary-600 text-white">
                     All
                 </button>
                 @foreach($specialties as $spec)
                 <button onclick="setFilter('spec', {{ json_encode($spec) }})"
                         id="spec-tab-{{ Str::slug($spec) }}"
                         class="filter-tab spec-tab px-4 py-2 rounded-full text-sm font-semibold transition-all
-                               border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-blue-600">
+                               border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-primary-600">
                     {{ $spec }}
                 </button>
                 @endforeach
@@ -78,7 +78,7 @@
             <i class="fas fa-user-md text-5xl text-gray-200 mb-4"></i>
             <p class="text-gray-400 font-semibold text-lg">No doctors match your search.</p>
             <button onclick="resetFilters()"
-                    class="mt-4 text-blue-500 text-sm hover:underline">Clear all filters</button>
+                    class="mt-4 text-primary-600 text-sm hover:underline">Clear all filters</button>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6" id="doctorGrid">
@@ -110,7 +110,7 @@
                     {{-- Department badge overlaid at bottom of photo --}}
                     @if($doctor->department)
                     <div class="absolute bottom-3 left-3">
-                        <span class="bg-blue-600/90 text-white text-[10px] font-semibold
+                        <span class="bg-primary-600/90 text-white text-[10px] font-semibold
                                      px-2.5 py-1 rounded-lg backdrop-blur-sm">
                             {{ $doctor->department->getLocalTitle() }}
                         </span>
@@ -123,7 +123,7 @@
                     <h3 class="font-bold text-gray-900 text-sm sm:text-base leading-tight">
                         {{ $doctor->name }}
                     </h3>
-                    <p class="text-blue-600 font-medium text-xs sm:text-sm mt-0.5">
+                    <p class="text-primary-600 font-medium text-xs sm:text-sm mt-0.5">
                         {{ $doctor->getLocalSpecialty() }}
                     </p>
 
@@ -141,7 +141,7 @@
                     @endif
 
                     <a href="{{ route('appointment') }}?doctor={{ $doctor->id }}"
-                       class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl
+                       class="mt-4 w-full bg-primary-600 hover:bg-primary-700 text-white py-2.5 rounded-xl
                               text-xs sm:text-sm font-bold text-center flex items-center justify-center gap-2
                               transition shadow-sm hover:shadow-md">
                         <i class="fas fa-calendar-check text-xs"></i> Book Appointment
@@ -154,11 +154,11 @@
             <div class="col-span-2 md:col-span-3 xl:col-span-4 py-20">
                 <div class="max-w-md mx-auto text-center">
                     <div class="relative w-32 h-32 mx-auto mb-6">
-                        <div class="absolute inset-0 bg-blue-100 rounded-full animate-pulse"></div>
+                        <div class="absolute inset-0 bg-green-100 rounded-full animate-pulse"></div>
                         <div class="relative w-32 h-32 bg-gradient-to-br from-blue-50 to-blue-200 rounded-full flex items-center justify-center">
                             <i class="fas fa-user-md text-blue-400 text-6xl"></i>
                         </div>
-                        <div class="absolute -bottom-1 -right-1 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                        <div class="absolute -bottom-1 -right-1 w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center shadow-lg">
                             <i class="fas fa-plus text-white text-sm font-bold"></i>
                         </div>
                     </div>
@@ -168,7 +168,7 @@
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3 justify-center">
                         <a href="{{ route('appointment') }}"
-                           class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition shadow-sm">
+                           class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition shadow-sm">
                             <i class="fas fa-calendar-check text-xs"></i> Book Appointment
                         </a>
                         <a href="{{ route('contact') }}"
@@ -195,27 +195,27 @@ function setFilter(type, value) {
         activeDept = value;
         // Update dept tab styles
         document.querySelectorAll('.dept-tab').forEach(function(btn) {
-            btn.classList.remove('bg-blue-600','text-white','border-blue-600');
+            btn.classList.remove('bg-primary-600','text-white','border-blue-600');
             btn.classList.add('bg-white','text-gray-600','border-gray-200');
         });
         var activeId = (value === 'all') ? 'dept-tab-all' : 'dept-tab-' + value;
         var activeBtn = document.getElementById(activeId);
         if (activeBtn) {
             activeBtn.classList.remove('bg-white','text-gray-600','border-gray-200');
-            activeBtn.classList.add('bg-blue-600','text-white','border-blue-600');
+            activeBtn.classList.add('bg-primary-600','text-white','border-blue-600');
         }
     } else {
         activeSpec = value;
         // Update spec tab styles
         document.querySelectorAll('.spec-tab').forEach(function(btn) {
-            btn.classList.remove('bg-blue-600','text-white','border-blue-600');
+            btn.classList.remove('bg-primary-600','text-white','border-blue-600');
             btn.classList.add('bg-white','text-gray-600','border-gray-200');
         });
         var specId = (value === 'all') ? 'spec-tab-all' : 'spec-tab-' + value.toLowerCase().replace(/[^a-z0-9]+/g,'-');
         var specBtn = document.getElementById(specId);
         if (specBtn) {
             specBtn.classList.remove('bg-white','text-gray-600','border-gray-200');
-            specBtn.classList.add('bg-blue-600','text-white','border-blue-600');
+            specBtn.classList.add('bg-primary-600','text-white','border-blue-600');
         }
     }
     applyFilters();

@@ -21,13 +21,13 @@
                    id="svcSearch"
                    placeholder="Search services..."
                    oninput="filterServices()"
-                   class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition bg-gray-50">
+                   class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-green-100 transition bg-gray-50">
         </div>
 
         {{-- Department tabs --}}
         <div class="flex flex-wrap gap-2" id="deptTabs">
             <button onclick="filterDept('all')" id="tab-all"
-                    class="dept-tab active-tab px-4 py-2 rounded-full text-sm font-semibold transition-all border border-blue-600 bg-blue-600 text-white">
+                    class="dept-tab active-tab px-4 py-2 rounded-full text-sm font-semibold transition-all border border-blue-600 bg-primary-600 text-white">
                 All
                 <span class="ml-1 text-xs opacity-80">({{ $services->count() }})</span>
             </button>
@@ -36,7 +36,7 @@
             @php $deptCount = $services->where('department_id', $dept->id)->count(); @endphp
             @if($deptCount > 0)
             <button onclick="filterDept({{ $dept->id }})" id="tab-{{ $dept->id }}"
-                    class="dept-tab px-4 py-2 rounded-full text-sm font-semibold transition-all border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-blue-600">
+                    class="dept-tab px-4 py-2 rounded-full text-sm font-semibold transition-all border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-primary-600">
                 {{ $dept->getLocalTitle() }}
                 <span class="ml-1 text-xs opacity-60">({{ $deptCount }})</span>
             </button>
@@ -45,7 +45,7 @@
 
             @if($services->whereNull('department_id')->count() > 0)
             <button onclick="filterDept('general')" id="tab-general"
-                    class="dept-tab px-4 py-2 rounded-full text-sm font-semibold transition-all border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-blue-600">
+                    class="dept-tab px-4 py-2 rounded-full text-sm font-semibold transition-all border border-gray-200 bg-white text-gray-600 hover:border-blue-400 hover:text-primary-600">
                 General
                 <span class="ml-1 text-xs opacity-60">({{ $services->whereNull('department_id')->count() }})</span>
             </button>
@@ -63,7 +63,7 @@
             <i class="fas fa-search text-4xl text-gray-200 mb-4"></i>
             <p class="text-gray-400 font-medium">No services match your search.</p>
             <button onclick="document.getElementById('svcSearch').value=''; filterServices();"
-                    class="mt-4 text-blue-500 text-sm hover:underline">Clear search</button>
+                    class="mt-4 text-primary-600 text-sm hover:underline">Clear search</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="svcGrid">
@@ -79,7 +79,7 @@
                     {{-- Department badge --}}
                     @if($service->department)
                     <div class="mb-3">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 text-xs font-semibold">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-green-50 text-primary-600 text-xs font-semibold">
                             <i class="fas fa-hospital-alt text-[9px]"></i>
                             {{ $service->department->getLocalTitle() }}
                         </span>
@@ -88,9 +88,9 @@
 
                     {{-- Icon --}}
                     <div class="mb-4">
-                        <div class="w-14 h-14 bg-blue-50 group-hover:bg-blue-100 rounded-2xl flex items-center justify-center transition-colors">
+                        <div class="w-14 h-14 bg-green-50 group-hover:bg-green-100 rounded-2xl flex items-center justify-center transition-colors">
                             @if(str_starts_with($service->icon ?? '', 'fa'))
-                                <i class="{{ $service->icon }} text-blue-600 text-2xl"></i>
+                                <i class="{{ $service->icon }} text-primary-600 text-2xl"></i>
                             @else
                                 <span class="text-3xl">{{ $service->icon ?? '🏥' }}</span>
                             @endif
@@ -98,7 +98,7 @@
                     </div>
 
                     {{-- Title --}}
-                    <h3 class="text-base font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors leading-snug">
+                    <h3 class="text-base font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors leading-snug">
                         {{ $service->getLocalTitle() }}
                     </h3>
 
@@ -110,12 +110,12 @@
                     {{-- Buttons --}}
                     <div class="flex gap-2 mt-auto pt-4 border-t border-gray-100">
                         <a href="{{ route('appointment') }}?service={{ urlencode($service->getLocalTitle()) }}"
-                           class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm hover:shadow-md">
+                           class="flex-1 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm hover:shadow-md">
                             <i class="fas fa-calendar-check text-[10px]"></i> Book Now
                         </a>
                         <button type="button"
                                 onclick="openSvcModal({{ $service->id }})"
-                                class="px-3 py-2.5 bg-gray-100 hover:bg-blue-600 text-gray-500 hover:text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all">
+                                class="px-3 py-2.5 bg-gray-100 hover:bg-primary-600 text-gray-500 hover:text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all">
                             <i class="fas fa-info-circle text-xs"></i>
                             <span class="hidden sm:inline">Details</span>
                         </button>
@@ -160,10 +160,10 @@
         {{-- Circle icon --}}
         <div id="svcMIcon"
              style="width:72px; height:72px; border-radius:50%;
-                    border:2px solid #bfdbfe; background:#eff6ff;
+                    border:2px solid #bbf7d0; background:#f0fdf4;
                     display:flex; align-items:center; justify-content:center;
                     margin:0 auto 20px;">
-            <i class="fas fa-stethoscope" style="font-size:28px; color:#2563eb;"></i>
+            <i class="fas fa-stethoscope" style="font-size:28px; color:#035829;"></i>
         </div>
 
         {{-- Title --}}
@@ -183,7 +183,7 @@
         {{-- Info pills --}}
         <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:24px;">
             <span style="display:inline-flex; align-items:center; gap:5px;
-                         background:#eff6ff; color:#1d4ed8; font-size:.72rem;
+                         background:#f0fdf4; color:#035829; font-size:.72rem;
                          font-weight:600; padding:7px 14px; border-radius:50px;">
                 <i class="fas fa-clock" style="font-size:10px;"></i> Mon–Sat, 8am–8pm
             </span>
@@ -205,7 +205,7 @@
     {{-- Buttons --}}
     <div style="padding:0 24px 24px; display:flex; flex-direction:column; gap:10px;">
         <a id="svcMBookBtn" href="{{ route('appointment') }}"
-           style="display:block; width:100%; background:#2563eb; color:#fff;
+           style="display:block; width:100%; background:#035829; color:#fff;
                   font-weight:700; font-size:.9rem; padding:14px;
                   border-radius:16px; text-decoration:none;
                   box-shadow:0 4px 16px rgba(37,99,235,.35); transition:background .18s;">
@@ -226,7 +226,7 @@
         <h2 class="text-2xl font-extrabold mb-3">{{ __('site.need_help') }}</h2>
         <p class="text-blue-200 text-sm mb-6">{{ __('site.need_help_sub') }}</p>
         <a href="{{ route('appointment') }}"
-           class="bg-white text-blue-700 hover:bg-blue-50 px-8 py-3.5 rounded-xl font-bold text-sm inline-flex items-center gap-3 transition shadow-sm hover:shadow-md">
+           class="bg-white text-primary-700 hover:bg-green-50 px-8 py-3.5 rounded-xl font-bold text-sm inline-flex items-center gap-3 transition shadow-sm hover:shadow-md">
             <i class="fas fa-calendar-check"></i> {{ __('site.book_appointment_btn') }}
         </a>
     </div>
@@ -255,13 +255,13 @@ function filterDept(id) {
     activeDept = id;
     // Update tab styles
     document.querySelectorAll('.dept-tab').forEach(function(btn) {
-        btn.classList.remove('bg-blue-600','text-white','border-blue-600');
+        btn.classList.remove('bg-primary-600','text-white','border-blue-600');
         btn.classList.add('bg-white','text-gray-600','border-gray-200');
     });
     var activeBtn = document.getElementById('tab-' + id);
     if (activeBtn) {
         activeBtn.classList.remove('bg-white','text-gray-600','border-gray-200');
-        activeBtn.classList.add('bg-blue-600','text-white','border-blue-600');
+        activeBtn.classList.add('bg-primary-600','text-white','border-blue-600');
     }
     applyFilters();
 }
@@ -305,7 +305,7 @@ function openSvcModal(id) {
     var deptEl = document.getElementById('svcMDept');
     if (s.dept) {
         deptEl.innerHTML = '<span style="display:inline-flex;align-items:center;gap:5px;' +
-            'background:#eff6ff;color:#2563eb;font-size:.72rem;font-weight:700;' +
+            'background:#f0fdf4;color:#035829;font-size:.72rem;font-weight:700;' +
             'padding:5px 12px;border-radius:50px;">' +
             '<i class="fas fa-hospital-alt" style="font-size:9px;"></i>' + s.dept + '</span>';
     } else {
@@ -315,7 +315,7 @@ function openSvcModal(id) {
     // Icon
     var iconEl = document.getElementById('svcMIcon');
     if (s.icon && s.icon.substring(0, 2) === 'fa') {
-        iconEl.innerHTML = '<i class="' + s.icon + '" style="font-size:28px;color:#2563eb;"></i>';
+        iconEl.innerHTML = '<i class="' + s.icon + '" style="font-size:28px;color:#035829;"></i>';
     } else {
         iconEl.innerHTML = '<span style="font-size:32px;line-height:1;">' + (s.icon || '🏥') + '</span>';
     }

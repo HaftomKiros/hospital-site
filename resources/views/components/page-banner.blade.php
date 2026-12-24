@@ -5,7 +5,7 @@
 ])
 {{-- ═══ PAGE HERO BANNER ═══ --}}
 <div class="relative overflow-hidden text-white text-center"
-     style="background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%);
+     style="background: linear-gradient(135deg, #1e3a8a 0%, #035829 50%, #035829 100%);
             padding: clamp(2.5rem,6vw,4rem) 1rem;">
 
     {{-- Circle pattern overlay --}}

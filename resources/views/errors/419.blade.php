@@ -30,7 +30,7 @@
         {{-- Action buttons --}}
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
             <button onclick="history.back()"
-                    class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition shadow-sm hover:shadow-md">
+                    class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition shadow-sm hover:shadow-md">
                 <i class="fas fa-arrow-left"></i> Go Back & Retry
             </button>
             <a href="/"

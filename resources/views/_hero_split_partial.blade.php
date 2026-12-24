@@ -7,7 +7,7 @@
 $splitSlides = [
     [
         'bg'        => '#EBF4FF',
-        'accent'    => '#1a56db',
+        'accent'    => '#035829',
         'badge'     => $settings['hero_slide1_badge'] ?? 'Quality Care. Healthy Community.',
         'title'     => ls($settings,'hero_heading1','Your Health') . ' + ' . ls($settings,'hero_heading2','Our Commitment'),
         'subtitle'  => ls($settings,'hero_description'),
@@ -24,7 +24,7 @@ $splitSlides = [
     ],
     [
         'bg'        => '#F0F7FF',
-        'accent'    => '#1a56db',
+        'accent'    => '#035829',
         'badge'     => $settings['hero_slide2_badge'] ?? 'Trusted for Our Expertise.',
         'title'     => 'Expert Doctors & Specialists',
         'subtitle'  => 'Our experienced team of physicians delivers world-class care with compassion and precision.',
@@ -41,7 +41,7 @@ $splitSlides = [
     ],
     [
         'bg'        => '#EEF6FF',
-        'accent'    => '#1a56db',
+        'accent'    => '#035829',
         'badge'     => $settings['hero_slide3_badge'] ?? 'Chosen for Our Care.',
         'title'     => 'Advanced Facilities & Modern Care',
         'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "” all under one roof for your complete care.',
@@ -149,7 +149,7 @@ $splitSlides = [
     <div class="max-w-screen-xl mx-auto px-6 sm:px-10">
         <div class="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 py-5">
             @foreach([
-                ['fas fa-clock',   'text-blue-600',  'bg-blue-50',  '24/7 Emergency Care',    'Round-the-clock care for any medical emergency.'],
+                ['fas fa-clock',   'text-primary-600',  'bg-green-50',  '24/7 Emergency Care',    'Round-the-clock care for any medical emergency.'],
                 ['fas fa-user-md', 'text-green-600', 'bg-green-50', 'Experienced Medical Team','Highly qualified doctors dedicated to your well-being.'],
                 ['fas fa-heart',   'text-red-500',   'bg-red-50',   'Patient Focused Service', 'We care about you and your family at every step.'],
             ] as [$icon,$col,$bg,$title,$desc])

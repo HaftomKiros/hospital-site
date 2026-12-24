@@ -16,7 +16,7 @@
         <div class="grid md:grid-cols-2 gap-10">
 
             {{-- Mission --}}
-            <div class="bg-blue-600 rounded-3xl p-8 sm:p-10 text-white">
+            <div class="bg-primary-600 rounded-3xl p-8 sm:p-10 text-white">
                 <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-6">
                     <i class="fas fa-bullseye text-2xl"></i>
                 </div>
@@ -36,8 +36,8 @@
 
             {{-- Vision --}}
             <div class="bg-gray-50 rounded-3xl p-8 sm:p-10 border border-gray-100">
-                <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
-                    <i class="fas fa-eye text-blue-600 text-2xl"></i>
+                <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-eye text-primary-600 text-2xl"></i>
                 </div>
                 <h2 class="text-2xl sm:text-2xl font-extrabold text-gray-900 mb-5">Our Vision</h2>
                 <p class="text-gray-600 leading-relaxed text-base sm:text-lg">
@@ -46,7 +46,7 @@
                 <ul class="mt-6 space-y-3 text-gray-600 text-sm">
                     @foreach(array_filter(explode('|', $settings['vision_points'] ?? '')) as $point)
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-star text-blue-500 mt-0.5 flex-shrink-0"></i>
+                        <i class="fas fa-star text-primary-600 mt-0.5 flex-shrink-0"></i>
                         <span>{{ trim($point) }}</span>
                     </li>
                     @endforeach
@@ -65,7 +65,7 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
                 @foreach([1,2,3,4] as $i)
                 @php
-                    $defaults = [1=>['fas fa-heart','text-red-500','bg-red-50','Compassion','Every patient is treated with empathy, dignity and respect.'],2=>['fas fa-medal','text-amber-500','bg-amber-50','Excellence','We strive for the highest clinical and service standards.'],3=>['fas fa-shield-alt','text-blue-500','bg-blue-50','Integrity','Transparency and ethics guide every decision we make.'],4=>['fas fa-lightbulb','text-green-500','bg-green-50','Innovation','We embrace evidence-based practice and new technologies.']];
+                    $defaults = [1=>['fas fa-heart','text-red-500','bg-red-50','Compassion','Every patient is treated with empathy, dignity and respect.'],2=>['fas fa-medal','text-amber-500','bg-amber-50','Excellence','We strive for the highest clinical and service standards.'],3=>['fas fa-shield-alt','text-primary-600','bg-green-50','Integrity','Transparency and ethics guide every decision we make.'],4=>['fas fa-lightbulb','text-green-500','bg-green-50','Innovation','We embrace evidence-based practice and new technologies.']];
                     $icon  = $settings['value'.$i.'_icon']  ?? $defaults[$i][0];
                     $col   = $settings['value'.$i.'_color'] ?? $defaults[$i][1];
                     $bg    = $defaults[$i][2];

@@ -47,7 +47,7 @@
             @foreach($faqs as $category => $questions)
             <div>
                 <h2 class="text-lg font-extrabold text-gray-900 mb-4 flex items-center gap-2">
-                    <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                    <span class="w-2 h-6 bg-primary-600 rounded-full"></span>
                     {{ $category }}
                 </h2>
                 <div class="space-y-3">
@@ -56,7 +56,7 @@
                     <div class="border border-gray-200 rounded-2xl overflow-hidden">
                         <button type="button"
                                 onclick="toggleFaq('{{ $id }}')"
-                                class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left bg-gray-50 hover:bg-blue-50 transition-colors">
+                                class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left bg-gray-50 hover:bg-green-50 transition-colors">
                             <span class="font-semibold text-gray-800 text-sm sm:text-base">{{ $qa[0] }}</span>
                             <i class="fas fa-chevron-down text-gray-400 text-xs flex-shrink-0 transition-transform" id="{{ $id }}_icon"></i>
                         </button>
@@ -71,8 +71,8 @@
         </div>
 
         {{-- Still have questions --}}
-        <div class="mt-12 bg-blue-50 rounded-3xl p-8 border border-blue-100 text-center">
-            <div class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <div class="mt-12 bg-green-50 rounded-3xl p-8 border border-blue-100 text-center">
+            <div class="w-14 h-14 bg-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <i class="fas fa-question-circle text-white text-2xl"></i>
             </div>
             <h3 class="text-xl font-extrabold text-gray-900 mb-2">Still Have a Question?</h3>

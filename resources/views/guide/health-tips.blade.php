@@ -37,7 +37,7 @@
                     'Eat smaller meals more frequently rather than large portions.',
                     'Breastfeed babies exclusively for the first 6 months.',
                 ]],
-                ['fas fa-running','text-blue-500','bg-blue-50','Physical Activity',[
+                ['fas fa-running','text-primary-600','bg-green-50','Physical Activity',[
                     'Aim for at least 30 minutes of moderate exercise most days.',
                     'Walking is one of the best and most accessible exercises.',
                     'Stretching and flexibility exercises prevent injuries.',

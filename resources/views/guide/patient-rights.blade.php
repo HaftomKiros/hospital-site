@@ -16,8 +16,8 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
 
         {{-- Intro --}}
-        <div class="bg-blue-50 rounded-3xl p-8 border border-blue-100 mb-12 flex flex-col md:flex-row items-start gap-6">
-            <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+        <div class="bg-green-50 rounded-3xl p-8 border border-blue-100 mb-12 flex flex-col md:flex-row items-start gap-6">
+            <div class="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center flex-shrink-0">
                 <i class="fas fa-balance-scale text-white text-2xl"></i>
             </div>
             <div>
@@ -65,8 +65,8 @@
             {{-- Responsibilities --}}
             <div>
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-hands-helping text-blue-600 text-base"></i>
+                    <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-hands-helping text-primary-600 text-base"></i>
                     </div>
                     <h2 class="text-xl font-extrabold text-gray-900">Your Responsibilities</h2>
                 </div>
@@ -81,9 +81,9 @@
                         ['fas fa-question','Ask When Unsure','If you do not understand something about your care, please ask. Never leave the hospital confused about your treatment.'],
                         ['fas fa-sign-out-alt','Formal Discharge','Do not leave the hospital against medical advice without first discussing it with your doctor.'],
                     ] as [$icon,$title,$desc])
-                    <div class="flex items-start gap-4 p-4 bg-blue-50 rounded-xl border border-blue-100">
-                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <i class="{{ $icon }} text-blue-600 text-xs"></i>
+                    <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl border border-blue-100">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="{{ $icon }} text-primary-600 text-xs"></i>
                         </div>
                         <div>
                             <h3 class="font-semibold text-gray-900 text-sm">{{ $title }}</h3>

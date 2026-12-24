@@ -4,7 +4,7 @@
 
     // Soft accent palette — cycles through departments
     $accents = [
-        ['bg'=>'#eff6ff','border'=>'#bfdbfe','icon_bg'=>'#2563eb','text'=>'#1d4ed8'],  // blue
+        ['bg'=>'#f0fdf4','border'=>'#bbf7d0','icon_bg'=>'#035829','text'=>'#035829'],  // blue
         ['bg'=>'#f0fdf4','border'=>'#bbf7d0','icon_bg'=>'#16a34a','text'=>'#15803d'],  // green
         ['bg'=>'#faf5ff','border'=>'#e9d5ff','icon_bg'=>'#7c3aed','text'=>'#6d28d9'],  // purple
         ['bg'=>'#fff7ed','border'=>'#fed7aa','icon_bg'=>'#ea580c','text'=>'#c2410c'],  // orange
@@ -102,7 +102,7 @@
                     {{-- Book button --}}
                     <a href="{{ route('appointment') }}?department={{ urlencode($dept->getLocalTitle()) }}"
                        class="mt-auto flex items-center justify-center gap-2 w-full py-3 rounded-xl
-                              bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm
+                              bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm
                               shadow-sm hover:shadow-md transition-all"
                        style="text-decoration:none;">
                         <i class="fas fa-calendar-check text-xs"></i>
@@ -122,9 +122,9 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="grid md:grid-cols-2 gap-5">
 
-            <div class="rounded-2xl p-7 border border-blue-100 bg-blue-50 flex flex-col">
+            <div class="rounded-2xl p-7 border border-green-100 bg-green-50 flex flex-col">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 bg-blue-600 rounded-xl flex items-center justify-center">
+                    <div class="w-11 h-11 bg-primary-600 rounded-xl flex items-center justify-center">
                         <i class="fas fa-user-md text-white"></i>
                     </div>
                     <h3 class="font-extrabold text-gray-900 text-base">Meet Our Doctors</h3>
@@ -133,7 +133,7 @@
                     Our departments are led by specialist doctors who provide expert diagnosis, treatment and ongoing care.
                 </p>
                 <a href="{{ route('doctors') }}"
-                   class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm
+                   class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-xl text-sm
                           font-bold inline-flex items-center gap-2 transition self-start">
                     <i class="fas fa-arrow-right text-xs"></i> View Doctors
                 </a>
@@ -161,14 +161,14 @@
 </section>
 
 {{-- ═══ CTA ═══ --}}
-<section class="py-12 bg-gradient-to-br from-blue-900 to-blue-700 text-white text-center px-4">
+<section class="py-12 bg-gradient-to-br from-green-900 to-primary-600 text-white text-center px-4">
     <div class="max-w-2xl mx-auto">
         <h2 class="text-2xl font-extrabold mb-3">Not Sure Which Department You Need?</h2>
-        <p class="text-blue-200 text-sm mb-6">
+        <p class="text-green-200 text-sm mb-6">
             Book a General Medicine consultation and our doctors will direct you to the right specialist.
         </p>
         <a href="{{ route('appointment') }}"
-           class="bg-white text-blue-700 hover:bg-blue-50 px-8 py-3.5 rounded-xl
+           class="bg-white text-primary-700 hover:bg-green-50 px-8 py-3.5 rounded-xl
                   font-bold inline-flex items-center gap-2 transition shadow-sm hover:shadow-md">
             <i class="fas fa-calendar-check"></i> Book a Consultation
         </a>
