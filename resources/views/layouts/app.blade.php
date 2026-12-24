@@ -587,8 +587,11 @@
                     </div>
                 </div>
                 <p class="text-sm leading-relaxed mb-5">{{ $settings['site_tagline'] ?? 'Your Health, Our Priority' }}</p>
-                @if(!empty($settings['site_facebook']) || !empty($settings['site_instagram']) || !empty($settings['site_twitter']))
+                @if(!empty($settings['site_facebook']) || !empty($settings['site_instagram']) || !empty($settings['site_twitter']) || !empty($settings['site_whatsapp']))
                 <div class="flex gap-3">
+                    @if(!empty($settings['site_whatsapp']))
+                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings['site_whatsapp']) }}" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-700 hover:bg-green-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-whatsapp text-sm"></i></a>
+                    @endif
                     @if(!empty($settings['site_facebook']))
                     <a href="{{ $settings['site_facebook'] }}" target="_blank" rel="noopener" class="w-9 h-9 bg-gray-700 hover:bg-primary-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-facebook-f text-sm"></i></a>
                     @endif

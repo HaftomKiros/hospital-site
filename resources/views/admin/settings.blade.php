@@ -903,9 +903,10 @@
             </h3>
             <div class="space-y-4">
                 @foreach([
-                    ['site_facebook',  'fab fa-facebook',  'text-blue-600', 'bg-blue-50',  'Facebook Page URL'],
-                    ['site_instagram', 'fab fa-instagram', 'text-pink-600', 'bg-pink-50',  'Instagram Profile URL'],
-                    ['site_twitter',   'fab fa-twitter',   'text-sky-500',  'bg-sky-50',   'Twitter / X Profile URL'],
+                    ['site_facebook',  'fab fa-facebook',  'text-blue-600',  'bg-blue-50',   'Facebook Page URL'],
+                    ['site_instagram', 'fab fa-instagram', 'text-pink-600',  'bg-pink-50',   'Instagram Profile URL'],
+                    ['site_twitter',   'fab fa-twitter',   'text-sky-500',   'bg-sky-50',    'Twitter / X Profile URL'],
+                    ['site_whatsapp',  'fab fa-whatsapp',  'text-green-600', 'bg-green-50',  'WhatsApp Number (with country code, e.g. +251912345678)'],
                 ] as [$key,$icon,$icol,$ibg,$label])
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">{{ $label }}</label>
