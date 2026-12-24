@@ -153,7 +153,7 @@
                     border:2px solid rgba(255,255,255,0.3);"></div>
 
         {{-- Hospital logo --}}
-        <img src="/images/semere_logo.png"
+        <img src="{{ !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png') }}"
              style="position:absolute;inset:0;width:100%;height:100%;
                     object-fit:contain;padding:18px;border-radius:50%;"
              alt="Semere Primary Hospital"

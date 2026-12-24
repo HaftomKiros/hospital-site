@@ -64,6 +64,93 @@
 </head>
 <body class="bg-slate-100 min-h-screen">
 
+{{-- ═══ PAGE LOADER ═══ --}}
+<div id="pageLoader"
+     style="position:fixed;inset:0;z-index:99999;
+            background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#1d4ed8 100%);
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            transition:opacity .5s ease, visibility .5s ease;">
+
+    {{-- Logo with pulse rings --}}
+    <div style="position:relative;width:100px;height:100px;margin-bottom:24px;">
+        <div style="position:absolute;inset:-20px;border-radius:50%;
+                    border:2px solid rgba(255,255,255,0.12);
+                    animation:loaderRing 2s ease-out infinite;"></div>
+        <div style="position:absolute;inset:-10px;border-radius:50%;
+                    border:2px solid rgba(255,255,255,0.18);
+                    animation:loaderRing 2s ease-out infinite .4s;"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;
+                    background:rgba(255,255,255,0.12);
+                    backdrop-filter:blur(4px);
+                    border:2px solid rgba(255,255,255,0.3);"></div>
+        <img src="{{ !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png') }}"
+             style="position:absolute;inset:0;width:100%;height:100%;
+                    object-fit:contain;padding:16px;border-radius:50%;"
+             alt="Logo"
+             onerror="this.style.display='none';">
+        <div style="position:absolute;inset:0;border-radius:50%;
+                    background:rgba(99,179,237,0.2);
+                    animation:loaderPulse 1.8s ease-in-out infinite;"></div>
+    </div>
+
+    {{-- Name + bar --}}
+    <div style="text-align:center;">
+        <div style="color:#fff;font-size:1.1rem;font-weight:800;
+                    letter-spacing:.04em;margin-bottom:4px;
+                    animation:loaderFade 1.2s ease-in-out infinite alternate;">
+            {{ $settings['site_name'] ?? 'Semere Primary Hospital' }}
+        </div>
+        <div style="color:rgba(191,219,254,0.85);font-size:.75rem;font-weight:500;
+                    margin-bottom:20px;letter-spacing:.02em;">
+            Admin Panel
+        </div>
+        <div style="width:160px;height:3px;background:rgba(255,255,255,0.15);
+                    border-radius:50px;overflow:hidden;margin:0 auto;">
+            <div style="height:100%;background:linear-gradient(90deg,#60a5fa,#fff,#60a5fa);
+                        border-radius:50px;width:40%;
+                        animation:loaderBar 1.4s ease-in-out infinite;"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes loaderPulse {
+    0%,100% { transform:scale(1);   opacity:.4; }
+    50%      { transform:scale(1.4); opacity:0;  }
+}
+@keyframes loaderRing {
+    0%   { transform:scale(.8); opacity:.6; }
+    100% { transform:scale(1.6); opacity:0; }
+}
+@keyframes loaderBar {
+    0%   { transform:translateX(-100%); }
+    50%  { transform:translateX(150%);  }
+    100% { transform:translateX(350%);  }
+}
+@keyframes loaderFade {
+    from { opacity:.7; }
+    to   { opacity:1;  }
+}
+</style>
+
+<script>
+(function() {
+    function hideLoader() {
+        var loader = document.getElementById('pageLoader');
+        if (!loader) return;
+        loader.style.opacity = '0';
+        loader.style.visibility = 'hidden';
+        setTimeout(function() { loader.style.display = 'none'; }, 500);
+    }
+    if (document.readyState === 'complete') {
+        setTimeout(hideLoader, 300);
+    } else {
+        window.addEventListener('load', function() { setTimeout(hideLoader, 300); });
+        setTimeout(hideLoader, 4000);
+    }
+})();
+</script>
+
 <div class="flex min-h-screen">
 
     {{-- ═══════════ SIDEBAR ═══════════ --}}
