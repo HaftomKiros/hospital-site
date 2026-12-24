@@ -47,7 +47,7 @@ class FacilityController extends Controller
     private function validated(Request $request): array
     {
         return $request->validate([
-            'icon'           => 'nullable|string|max:10',
+            'icon'           => 'nullable|string|max:20',
             'title'          => 'required|string|max:255',
             'title_am'       => 'nullable|string|max:255',
             'title_ti'       => 'nullable|string|max:255',
