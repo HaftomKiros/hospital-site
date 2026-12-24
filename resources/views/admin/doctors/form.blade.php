@@ -153,16 +153,22 @@
                     <i class="fas fa-times"></i> Cancel
                 </a>
                 @if($doctor)
-                <form action="{{ route('admin.doctors.destroy', $doctor) }}" method="POST"
-                      onsubmit="return confirm('Remove Dr. {{ addslashes($doctor->name) }} permanently?')" class="ml-auto">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-md">
-                        <i class="fas fa-trash-alt"></i> Delete Doctor
-                    </button>
-                </form>
+                <button type="button" class="btn btn-danger btn-md ml-auto"
+                        onclick="document.getElementById('delete-doctor-form').submit()">
+                    <i class="fas fa-trash-alt"></i> Delete Doctor
+                </button>
                 @endif
             </div>
         </form>
+
+        @if($doctor)
+        <form id="delete-doctor-form"
+              action="{{ route('admin.doctors.destroy', $doctor) }}"
+              method="POST"
+              onsubmit="return confirm('Remove Dr. {{ addslashes($doctor->name) }} permanently?')">
+            @csrf @method('DELETE')
+        </form>
+        @endif
     </div>
 </div>
 @endsection

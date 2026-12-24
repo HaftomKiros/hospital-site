@@ -104,16 +104,22 @@
                     <i class="fas fa-times"></i> Cancel
                 </a>
                 @if($testimonial)
-                <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST"
-                      onsubmit="return confirm('Delete this testimonial?')" class="ml-auto">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-md">
-                        <i class="fas fa-trash-alt"></i> Delete
-                    </button>
-                </form>
+                <button type="button" class="btn btn-danger btn-md ml-auto"
+                        onclick="document.getElementById('delete-testimonial-form').submit()">
+                    <i class="fas fa-trash-alt"></i> Delete
+                </button>
                 @endif
             </div>
         </form>
+
+        @if($testimonial)
+        <form id="delete-testimonial-form"
+              action="{{ route('admin.testimonials.destroy', $testimonial) }}"
+              method="POST"
+              onsubmit="return confirm('Delete this testimonial?')">
+            @csrf @method('DELETE')
+        </form>
+        @endif
     </div>
 </div>
 @endsection

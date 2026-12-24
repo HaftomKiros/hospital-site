@@ -105,16 +105,22 @@
                     <i class="fas fa-times"></i> Cancel
                 </a>
                 @if($facility)
-                <form action="{{ route('admin.facilities.destroy', $facility) }}" method="POST"
-                      onsubmit="return confirm('Delete this department permanently?')" class="ml-auto">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-md">
-                        <i class="fas fa-trash-alt"></i> Delete
-                    </button>
-                </form>
+                <button type="button" class="btn btn-danger btn-md ml-auto"
+                        onclick="document.getElementById('delete-facility-form').submit()">
+                    <i class="fas fa-trash-alt"></i> Delete
+                </button>
                 @endif
             </div>
         </form>
+
+        @if($facility)
+        <form id="delete-facility-form"
+              action="{{ route('admin.facilities.destroy', $facility) }}"
+              method="POST"
+              onsubmit="return confirm('Delete this facility permanently?')">
+            @csrf @method('DELETE')
+        </form>
+        @endif
     </div>
 </div>
 @endsection

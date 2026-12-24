@@ -115,16 +115,24 @@
                     <i class="fas fa-times"></i> Cancel
                 </a>
                 @if($service)
-                <form action="{{ route('admin.services.destroy', $service) }}" method="POST"
-                      onsubmit="return confirm('Delete this service permanently?')" class="ml-auto">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-md">
-                        <i class="fas fa-trash-alt"></i> Delete
-                    </button>
-                </form>
+                <button type="button" onclick="document.getElementById('delete-service-form').submit()"
+                        class="btn btn-danger btn-md ml-auto"
+                        onclick="return confirm('Delete this service permanently?')">
+                    <i class="fas fa-trash-alt"></i> Delete
+                </button>
                 @endif
             </div>
         </form>
+
+        {{-- Delete form sits OUTSIDE the update form to avoid nested form bug --}}
+        @if($service)
+        <form id="delete-service-form"
+              action="{{ route('admin.services.destroy', $service) }}"
+              method="POST"
+              onsubmit="return confirm('Delete this service permanently?')">
+            @csrf @method('DELETE')
+        </form>
+        @endif
     </div>
 </div>
 @endsection
