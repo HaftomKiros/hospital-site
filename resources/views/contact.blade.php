@@ -11,27 +11,8 @@
 @section('title', __('site.page_contact') . $sep . $name)
 
 @push('styles')
-{{-- Leaflet CSS --}}
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
     #hospitalMap { height: 100%; width: 100%; min-height: 420px; border-radius: 0; }
-    .leaflet-popup-content-wrapper {
-        border-radius: 16px !important;
-        box-shadow: 0 8px 32px rgba(0,0,0,.18) !important;
-        padding: 0 !important;
-        overflow: hidden;
-    }
-    .leaflet-popup-content { margin: 0 !important; width: auto !important; }
-    .leaflet-popup-tip-container { margin-top: -1px; }
-    .map-popup { padding: 16px 20px; min-width: 220px; }
-    .map-popup h4 { font-size: .9rem; font-weight: 800; color: #111827; margin: 0 0 4px; }
-    .map-popup p  { font-size: .78rem; color: #6b7280; margin: 0 0 10px; }
-    .map-popup a  {
-        display: inline-flex; align-items: center; gap: 6px;
-        background: #035829; color: #fff; font-size: .75rem; font-weight: 700;
-        padding: 7px 14px; border-radius: 10px; text-decoration: none;
-    }
-    .map-popup a:hover { background: #035829; }
 </style>
 @endpush
 
@@ -193,8 +174,16 @@
         <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-100"
              style="height:480px; position:relative;">
 
-            {{-- Map container --}}
-            <div id="hospitalMap"></div>
+            {{-- Google Maps Embed --}}
+            <iframe
+                id="hospitalMap"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d243.0!2d{{ $lng }}!3d{{ $lat }}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x16405b76a7040b49%3A0xeb48fb290f218bd9!2sSemere%20Primary%20Hospital!5e0!3m2!1sen!2set!4v1"
+                width="100%" height="100%"
+                style="border:0; display:block;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
 
             {{-- Floating info card over the map --}}
             <div style="position:absolute; bottom:24px; left:24px; z-index:1000;
@@ -228,78 +217,3 @@
 </section>
 
 @endsection
-
-@push('scripts')
-{{-- Leaflet JS --}}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-(function() {
-    var lat  = {{ (float)$lat }};
-    var lng  = {{ (float)$lng }};
-    var zoom = {{ (int)$zoom }};
-    var name = {!! json_encode($name) !!};
-    var addr = {!! json_encode($addr) !!};
-
-    // Init map
-    var map = L.map('hospitalMap', {
-        center: [lat, lng],
-        zoom:   zoom,
-        zoomControl: false,
-        scrollWheelZoom: false,
-    });
-
-    // Zoom control top-right
-    L.control.zoom({ position: 'topright' }).addTo(map);
-
-    // Tile layer — OpenStreetMap (free, no key)
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19,
-    }).addTo(map);
-
-    // Custom blue marker
-    var markerHtml = '<div style="'
-        + 'width:42px;height:42px;border-radius:50% 50% 50% 0;'
-        + 'background:linear-gradient(135deg,#035829,#035829);'
-        + 'transform:rotate(-45deg);'
-        + 'box-shadow:0 4px 16px rgba(29,78,216,.5);'
-        + 'display:flex;align-items:center;justify-content:center;'
-        + '">'
-        + '<i class="fas fa-hospital" style="transform:rotate(45deg);color:#fff;font-size:16px;"></i>'
-        + '</div>';
-
-    var icon = L.divIcon({
-        html: markerHtml,
-        className: '',
-        iconSize:   [42, 42],
-        iconAnchor: [21, 42],
-        popupAnchor:[0, -48],
-    });
-
-    var mapsUrl = {!! json_encode($settings['site_maps_url'] ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7') !!};
-
-    // Marker + popup
-    var popup = '<div class="map-popup">'
-        + '<h4>' + name + '</h4>'
-        + '<p>' + addr + '</p>'
-        + '<a href="' + mapsUrl + '" target="_blank">'
-        + '<i class="fas fa-directions"></i> Get Directions on Google Maps</a>'
-        + '</div>';
-
-    L.marker([lat, lng], { icon: icon })
-        .addTo(map)
-        .bindPopup(popup, { maxWidth: 280 })
-        .openPopup();
-
-    // Pulse circle around hospital
-    L.circle([lat, lng], {
-        color:       '#035829',
-        fillColor:   '#035829',
-        fillOpacity: 0.08,
-        weight:      1.5,
-        radius:      150,
-    }).addTo(map);
-
-})();
-</script>
-@endpush
