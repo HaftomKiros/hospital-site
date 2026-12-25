@@ -12,7 +12,8 @@
     <div class="w-full max-w-md">
         <div class="text-center mb-8">
             <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl overflow-hidden">
-                <img src="{{ asset('images/semere_logo.png') }}" alt="Semere Primary Hospital" class="w-14 h-14 object-contain">
+                @php $logoUrl = \App\Models\SiteSetting::get('site_logo') ?: asset('images/semere_logo.png'); @endphp
+<img src="{{ $logoUrl }}" alt="Semere Primary Hospital" class="w-14 h-14 object-contain">
             </div>
             <h1 class="text-3xl font-extrabold text-white">Semere Primary Hospital</h1>
             <p class="text-blue-200 mt-2">Admin Panel Login</p>
