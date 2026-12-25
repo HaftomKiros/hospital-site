@@ -96,12 +96,12 @@
             {"@type": "MedicalImagingTechnique", "name": "Digital X-Ray and Doppler Ultrasound"},
             {"@type": "MedicalTherapy", "name": "ECG (Electrocardiogram)"}
         ],
-        "sameAs": [
-            @if(!empty($settings['site_facebook']))"{{ $settings['site_facebook'] }}"@endif
-            @if(!empty($settings['site_instagram'])),  "{{ $settings['site_instagram'] }}"@endif
-            @if(!empty($settings['site_twitter'])),    "{{ $settings['site_twitter'] }}"@endif
-            @if(!empty($settings['site_maps_url'])),   "{{ $settings['site_maps_url'] }}"@endif
-        ],
+        "sameAs": {!! json_encode(array_values(array_filter([
+            $settings['site_facebook']  ?? null,
+            $settings['site_instagram'] ?? null,
+            $settings['site_twitter']   ?? null,
+            $settings['site_maps_url']  ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7',
+        ]))) !!},
         "hasMap": "{{ $settings['site_maps_url'] ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7' }}",
         "currenciesAccepted": "ETB",
         "areaServed": {
