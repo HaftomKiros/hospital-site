@@ -520,6 +520,47 @@
             </div>
         </div>
 
+        {{-- Facility Stats --}}
+        <div class="admin-card p-6">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-chart-bar text-primary-500"></i> Facility Stats
+                <span class="text-xs font-normal text-slate-400">(shown on the Facilities page)</span>
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+                @foreach([
+                    [1, 'fas fa-bed',      '500+', 'Bed Capacity'],
+                    [2, 'fas fa-user-md',  '150+', 'Specialist Doctors'],
+                    [3, 'fas fa-flask',    '20+',  'Labs & Diagnostics'],
+                    [4, 'fas fa-ambulance','24/7',  'Emergency Care'],
+                ] as [$i, $defIcon, $defNum, $defLbl])
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Stat {{ $i }}</p>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Icon (Font Awesome class)</label>
+                        <input type="text" name="fstat{{ $i }}_icon"
+                               value="{{ $settings['fstat'.$i.'_icon'] ?? $defIcon }}"
+                               placeholder="{{ $defIcon }}"
+                               class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Number / Value</label>
+                        <input type="text" name="fstat{{ $i }}_num"
+                               value="{{ $settings['fstat'.$i.'_num'] ?? $defNum }}"
+                               placeholder="{{ $defNum }}"
+                               class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Label</label>
+                        <input type="text" name="fstat{{ $i }}_lbl"
+                               value="{{ $settings['fstat'.$i.'_lbl'] ?? $defLbl }}"
+                               placeholder="{{ $defLbl }}"
+                               class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+
         {{-- Team section --}}
         <div class="admin-card p-6">
             <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
