@@ -22,13 +22,13 @@ Route::get('/lang/{locale}', function ($locale) {
 })->name('lang.switch');
 
 // ── Public Routes ──────────────────────────────────────────
-Route::post('/ai/chat', [AiChatController::class, 'chat'])->name('ai.chat');
+Route::post('/ai/chat', [AiChatController::class, 'chat'])->middleware('throttle:30,1')->name('ai.chat');
 Route::get('/',             [HomeController::class, 'index'])->name('home');
 Route::get('/about',        [HomeController::class, 'about'])->name('about');
 Route::get('/about/mission',    [HomeController::class, 'mission'])->name('about.mission');
 Route::get('/about/leadership', [HomeController::class, 'leadership'])->name('about.leadership');
 Route::get('/about/careers',    [HomeController::class, 'careers'])->name('about.careers');
-Route::post('/about/careers',   [HomeController::class, 'applyStore'])->name('careers.apply');
+Route::post('/about/careers',   [HomeController::class, 'applyStore'])->middleware('throttle:5,10')->name('careers.apply');
 Route::get('/services',     [HomeController::class, 'services'])->name('services');
 Route::get('/doctors',      [HomeController::class, 'doctors'])->name('doctors');
 Route::get('/facilities',   [HomeController::class, 'facilities'])->name('facilities');
@@ -39,9 +39,9 @@ Route::get('/news',                    [HomeController::class, 'news'])->name('n
 Route::get('/news/category/{category}',[HomeController::class, 'newsByCategory'])->name('news.category');
 Route::get('/news/{slug}',             [HomeController::class, 'newsShow'])->name('news.show');
 Route::get('/contact',      [HomeController::class, 'contact'])->name('contact');
-Route::post('/contact',     [HomeController::class, 'contactStore'])->name('contact.store');
+Route::post('/contact',     [HomeController::class, 'contactStore'])->middleware('throttle:5,10')->name('contact.store');
 Route::get('/appointment',  [HomeController::class, 'appointment'])->name('appointment');
-Route::post('/appointment', [HomeController::class, 'appointmentStore'])->name('appointment.store');
+Route::post('/appointment', [HomeController::class, 'appointmentStore'])->middleware('throttle:5,10')->name('appointment.store');
 
 // ── Patient Guide Routes ───────────────────────────────────
 Route::get('/health-tips',       [HomeController::class, 'healthTips'])->name('health.tips');
@@ -66,7 +66,7 @@ Route::post('/admin/login', function (\Illuminate\Http\Request $request) {
         return redirect()->route('admin.dashboard');
     }
     return back()->withErrors(['email' => 'Invalid credentials.'])->onlyInput('email');
-})->name('admin.login.post');
+})->middleware('throttle:5,10')->name('admin.login.post');
 
 Route::post('/admin/logout', function () {
     auth()->logout();

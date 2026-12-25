@@ -91,6 +91,12 @@
 
                     <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
                         @csrf
+                        {{-- Honeypot - hidden from humans, bots fill these --}}
+                        <div style="display:none;" aria-hidden="true">
+                            <input type="text" name="website" value="" tabindex="-1" autocomplete="off">
+                            <input type="text" name="phone_confirm" value="" tabindex="-1" autocomplete="off">
+                        </div>
+                        <input type="hidden" name="_form_time" value="{{ time() }}">
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1.5">

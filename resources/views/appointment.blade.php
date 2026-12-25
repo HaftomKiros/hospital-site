@@ -24,6 +24,12 @@
             @endif
             <form action="{{ route('appointment.store') }}" method="POST" class="space-y-5 sm:space-y-6">
                 @csrf
+                {{-- Honeypot - hidden from humans, bots fill these --}}
+                <div style="display:none;" aria-hidden="true">
+                    <input type="text" name="website" value="" tabindex="-1" autocomplete="off">
+                    <input type="text" name="phone_confirm" value="" tabindex="-1" autocomplete="off">
+                </div>
+                <input type="hidden" name="_form_time" value="{{ time() }}">
                 <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">{{ __('site.patient_name') }} *</label>

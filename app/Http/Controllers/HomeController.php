@@ -166,6 +166,17 @@ class HomeController extends Controller
 
     public function contactStore(Request $request)
     {
+        // Honeypot — bots fill hidden fields, humans don't
+        if (!empty($request->input('website')) || !empty($request->input('phone_confirm'))) {
+            return back()->with('success', 'Your message has been sent. We will get back to you shortly!');
+        }
+
+        // Timing check — real humans take at least 3 seconds to fill a form
+        $formLoadedAt = (int) $request->input('_form_time', 0);
+        if ($formLoadedAt && (time() - $formLoadedAt) < 3) {
+            return back()->with('success', 'Your message has been sent. We will get back to you shortly!');
+        }
+
         $data = $request->validate([
             'name'    => 'required|string|max:255',
             'email'   => 'required|email',
@@ -190,6 +201,17 @@ class HomeController extends Controller
 
     public function appointmentStore(Request $request)
     {
+        // Honeypot
+        if (!empty($request->input('website')) || !empty($request->input('phone_confirm'))) {
+            return back()->with('success', 'Your appointment has been booked! We will confirm it shortly.');
+        }
+
+        // Timing check
+        $formLoadedAt = (int) $request->input('_form_time', 0);
+        if ($formLoadedAt && (time() - $formLoadedAt) < 3) {
+            return back()->with('success', 'Your appointment has been booked! We will confirm it shortly.');
+        }
+
         $data = $request->validate([
             'patient_name'   => 'required|string|max:255',
             'email'          => 'required|email',
