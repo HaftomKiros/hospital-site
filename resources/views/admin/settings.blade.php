@@ -722,6 +722,67 @@
                 @endforeach
             </div>
         </div>
+
+        {{-- Why Join Us (About page) --}}
+        <div class="admin-card p-6">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-users text-green-500"></i> Why Join Us Section
+                <span class="text-xs font-normal text-slate-400">(shown on the About page)</span>
+            </h3>
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Section Heading</label>
+                    <input type="text" name="join_heading"
+                           value="{{ $settings['join_heading'] ?? '' }}"
+                           placeholder="Why Join Semere Primary Hospital?"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Sub-heading</label>
+                    <input type="text" name="join_subheading"
+                           value="{{ $settings['join_subheading'] ?? '' }}"
+                           placeholder="Be part of a team dedicated to serving our community with professionalism and care."
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+                @foreach([
+                    [1,'Serve Your Community',    '🤝'],
+                    [2,'Grow Professionally',     '📚'],
+                    [3,'Collaborative Team',      '👥'],
+                    [4,'Stable Employment',       '🏥'],
+                    [5,'Fair Working Conditions', '⚖️'],
+                    [6,'Your Work is Valued',     '🏅'],
+                ] as [$i,$defTitle,$defIcon])
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                    <p class="text-xs font-bold text-slate-500 uppercase flex items-center gap-2">
+                        <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-[10px] font-black">{{ $i }}</span>
+                        Card {{ $i }}
+                    </p>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Icon (emoji)</label>
+                        <input type="text" name="join{{ $i }}_icon"
+                               value="{{ $settings['join'.$i.'_icon'] ?? $defIcon }}"
+                               placeholder="{{ $defIcon }}"
+                               class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Title</label>
+                        <input type="text" name="join{{ $i }}_title"
+                               value="{{ $settings['join'.$i.'_title'] ?? $defTitle }}"
+                               placeholder="{{ $defTitle }}"
+                               class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+                        <textarea name="join{{ $i }}_desc" rows="2"
+                                  placeholder="Description..."
+                                  class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500 resize-none">{{ $settings['join'.$i.'_desc'] ?? '' }}</textarea>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
     </div>
 
     {{-- ══════════════════════════════════════════

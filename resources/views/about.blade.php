@@ -154,8 +154,8 @@
                 <span class="inline-flex items-center gap-2 bg-green-100 text-primary-700 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-3">
                     <i class="fas fa-users text-xs"></i> Why Work With Us
                 </span>
-                <h2 class="text-2xl font-extrabold text-gray-900">Why Join {{ $settings['site_name'] ?? 'Semere Primary Hospital' }}?</h2>
-                <p class="text-gray-500 text-sm mt-1">Be part of a team that makes a real difference every day.</p>
+                <h2 class="text-2xl font-extrabold text-gray-900">{{ $settings['join_heading'] ?? 'Why Join ' . ($settings['site_name'] ?? 'Semere Primary Hospital') . '?' }}</h2>
+                <p class="text-gray-500 text-sm mt-1">{{ $settings['join_subheading'] ?? 'Be part of a team dedicated to serving our community with professionalism and care.' }}</p>
             </div>
             <a href="{{ route('about.careers') }}"
                class="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white
@@ -163,21 +163,31 @@
                 View Open Positions <i class="fas fa-arrow-right text-xs"></i>
             </a>
         </div>
+        @php
+            $joinDefaults = [
+                1 => ['🤝', 'Serve Your Community',    'Make a direct impact on the health and wellbeing of patients in Alamata and surrounding areas.'],
+                2 => ['📚', 'Grow Professionally',     'Access continuous medical training, mentorship and opportunities to develop your clinical skills.'],
+                3 => ['👥', 'Collaborative Team',      'Work alongside committed colleagues in a respectful, supportive and team-oriented environment.'],
+                4 => ['🏥', 'Stable Employment',       'Join a growing primary hospital with reliable employment and long-term career opportunities.'],
+                5 => ['⚖️', 'Fair Working Conditions', 'Benefit from clear scheduling, fair workplace policies and a management that values staff wellbeing.'],
+                6 => ['🏅', 'Your Work is Valued',     'Your contributions to patient care and hospital operations are recognized and appreciated.'],
+            ];
+        @endphp
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            @foreach([
-                ['fas fa-heart',          'bg-red-50',    'text-red-500',    'Meaningful Work',   'Make a real difference in patient lives every day.'],
-                ['fas fa-graduation-cap', 'bg-green-50',   'text-primary-600',   'Growth & Learning', 'Continuous training and professional development.'],
-                ['fas fa-users',          'bg-green-50',  'text-green-500',  'Supportive Team',   'Compassionate colleagues in a collaborative environment.'],
-                ['fas fa-shield-alt',     'bg-purple-50', 'text-purple-500', 'Job Security',      'A stable, growing institution with long-term careers.'],
-                ['fas fa-clock',          'bg-amber-50',  'text-amber-500',  'Work-Life Balance', 'Fair scheduling and supportive workplace policies.'],
-                ['fas fa-medal',          'bg-cyan-50',   'text-cyan-500',   'Recognition',       'Your contributions are valued and celebrated.'],
-            ] as [$icon,$bg,$col,$title,$desc])
+            @foreach($joinDefaults as $i => [$defIcon, $defTitle, $defDesc])
+            @php
+                $jIcon  = $settings['join'.$i.'_icon']  ?? $defIcon;
+                $jTitle = $settings['join'.$i.'_title'] ?? $defTitle;
+                $jDesc  = $settings['join'.$i.'_desc']  ?? $defDesc;
+                $bgColors = ['bg-green-50','bg-blue-50','bg-purple-50','bg-amber-50','bg-cyan-50','bg-red-50'];
+                $bg = $bgColors[$i-1];
+            @endphp
             <div class="{{ $bg }} rounded-2xl p-5 border border-gray-100 hover:shadow-md transition">
-                <div class="w-11 h-11 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4">
-                    <i class="{{ $icon }} {{ $col }} text-lg"></i>
+                <div class="w-11 h-11 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-2xl">
+                    {{ $jIcon }}
                 </div>
-                <h3 class="font-bold text-gray-900 mb-1 text-sm sm:text-base">{{ $title }}</h3>
-                <p class="text-gray-500 text-sm leading-relaxed">{{ $desc }}</p>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm sm:text-base">{{ $jTitle }}</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">{{ $jDesc }}</p>
             </div>
             @endforeach
         </div>
