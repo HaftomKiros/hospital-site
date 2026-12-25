@@ -37,79 +37,57 @@
     <meta name="ICBM"            content="{{ $settings['site_lat'] ?? '12.7922' }}, {{ $settings['site_lng'] ?? '39.5581' }}">
 
     {{-- ── Schema.org JSON-LD (most important for Google) ── --}}
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Hospital",
-        "name": "{{ $settings['site_name'] ?? 'Semere Primary Hospital' }}",
-        "alternateName": ["Semere Hospital", "Semere Primary Hospital Alamata"],
-        "description": "{{ $settings['site_tagline'] ?? 'Quality Healthcare and Compassionate Service' }} — located in Alamata, Tigray, Ethiopia.",
-        "url": "{{ config('app.url') }}",
-        "logo": "{{ !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png') }}",
-        "image": "{{ !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png') }}",
-        "telephone": "{{ $settings['site_phone'] ?? '' }}",
-        "email": "{{ $settings['site_email'] ?? '' }}",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "{{ $settings['site_address'] ?? 'Alamata' }}",
-            "addressLocality": "Alamata",
-            "addressRegion": "Tigray",
-            "addressCountry": "ET"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude":  "{{ $settings['site_lat'] ?? '12.7922' }}",
-            "longitude": "{{ $settings['site_lng'] ?? '39.5581' }}"
-        },
-        "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-                "opens": "08:00",
-                "closes": "20:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Sunday"],
-                "opens": "00:00",
-                "closes": "23:59",
-                "description": "Emergency services available 24/7"
-            }
-        ],
-        "medicalSpecialty": [
-            "Internal Medicine",
-            "Pediatrics",
-            "Gynecology",
-            "Emergency Medicine",
-            "General Surgery",
-            "Radiology",
-            "Laboratory Medicine",
-            "Community Health"
-        ],
-        "availableService": [
-            {"@type": "MedicalTherapy", "name": "Internal Medicine Consultation"},
-            {"@type": "MedicalTherapy", "name": "Pediatric Care"},
-            {"@type": "MedicalTherapy", "name": "Gynecology and Obstetrics"},
-            {"@type": "MedicalTherapy", "name": "Emergency and Critical Care"},
-            {"@type": "MedicalTherapy", "name": "General Surgical Services"},
-            {"@type": "DiagnosticLab",  "name": "Laboratory Services"},
-            {"@type": "MedicalImagingTechnique", "name": "Digital X-Ray and Doppler Ultrasound"},
-            {"@type": "MedicalTherapy", "name": "ECG (Electrocardiogram)"}
-        ],
-        "sameAs": {!! json_encode(array_values(array_filter([
-            $settings['site_facebook']  ?? null,
-            $settings['site_instagram'] ?? null,
-            $settings['site_twitter']   ?? null,
-            $settings['site_maps_url']  ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7',
-        ]))) !!},
-        "hasMap": "{{ $settings['site_maps_url'] ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7' }}",
-        "currenciesAccepted": "ETB",
-        "areaServed": {
-            "@type": "Place",
-            "name": "Alamata, Tigray, Ethiopia"
-        }
-    }
-    </script>
+    @php
+        $schemaData = [
+            '@context'    => 'https://schema.org',
+            '@type'       => 'Hospital',
+            'name'        => $settings['site_name'] ?? 'Semere Primary Hospital',
+            'alternateName' => ['Semere Hospital', 'Semere Primary Hospital Alamata'],
+            'description' => ($settings['site_tagline'] ?? 'Quality Healthcare and Compassionate Service') . ' — located in Alamata, Tigray, Ethiopia.',
+            'url'         => config('app.url'),
+            'logo'        => !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png'),
+            'image'       => !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png'),
+            'telephone'   => $settings['site_phone'] ?? '',
+            'email'       => $settings['site_email'] ?? '',
+            'address'     => [
+                '@type'           => 'PostalAddress',
+                'streetAddress'   => $settings['site_address'] ?? 'Alamata',
+                'addressLocality' => 'Alamata',
+                'addressRegion'   => 'Tigray',
+                'addressCountry'  => 'ET',
+            ],
+            'geo' => [
+                '@type'     => 'GeoCoordinates',
+                'latitude'  => $settings['site_lat'] ?? '12.7922',
+                'longitude' => $settings['site_lng'] ?? '39.5581',
+            ],
+            'openingHoursSpecification' => [
+                ['@type'=>'OpeningHoursSpecification','dayOfWeek'=>['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],'opens'=>'08:00','closes'=>'20:00'],
+                ['@type'=>'OpeningHoursSpecification','dayOfWeek'=>['Sunday'],'opens'=>'00:00','closes'=>'23:59','description'=>'Emergency services available 24/7'],
+            ],
+            'medicalSpecialty' => ['Internal Medicine','Pediatrics','Gynecology','Emergency Medicine','General Surgery','Radiology','Laboratory Medicine','Community Health'],
+            'availableService' => [
+                ['@type'=>'MedicalTherapy','name'=>'Internal Medicine Consultation'],
+                ['@type'=>'MedicalTherapy','name'=>'Pediatric Care'],
+                ['@type'=>'MedicalTherapy','name'=>'Gynecology and Obstetrics'],
+                ['@type'=>'MedicalTherapy','name'=>'Emergency and Critical Care'],
+                ['@type'=>'MedicalTherapy','name'=>'General Surgical Services'],
+                ['@type'=>'DiagnosticLab', 'name'=>'Laboratory Services'],
+                ['@type'=>'MedicalImagingTechnique','name'=>'Digital X-Ray and Doppler Ultrasound'],
+                ['@type'=>'MedicalTherapy','name'=>'ECG (Electrocardiogram)'],
+            ],
+            'sameAs'     => array_values(array_filter([
+                $settings['site_facebook']  ?? null,
+                $settings['site_instagram'] ?? null,
+                $settings['site_twitter']   ?? null,
+                $settings['site_maps_url']  ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7',
+            ])),
+            'hasMap'             => $settings['site_maps_url'] ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7',
+            'currenciesAccepted' => 'ETB',
+            'areaServed'         => ['@type'=>'Place','name'=>'Alamata, Tigray, Ethiopia'],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($schemaData, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) !!}</script>
 
     {{-- ── Favicon ── --}}
     <link rel="icon" type="image/png" href="{{ !empty($settings['site_favicon']) ? $settings['site_favicon'] : asset('images/semere_logo.png') }}">
