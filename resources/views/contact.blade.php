@@ -214,11 +214,11 @@
                     <span class="w-2 h-2 bg-green-500 rounded-full inline-block"></span>
                     Open Now · Emergency 24/7
                 </div>
-                <a href="https://www.google.com/maps/dir/?api=1&destination={{ $lat }},{{ $lng }}"
+                <a href="{{ $settings['site_maps_url'] ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7' }}"
                    target="_blank"
                    class="flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700
                           text-white text-xs font-bold py-2.5 rounded-xl transition w-full">
-                    <i class="fas fa-directions"></i> Get Directions
+                    <i class="fas fa-directions"></i> Get Directions on Google Maps
                 </a>
             </div>
 
@@ -276,12 +276,14 @@
         popupAnchor:[0, -48],
     });
 
+    var mapsUrl = {!! json_encode($settings['site_maps_url'] ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7') !!};
+
     // Marker + popup
     var popup = '<div class="map-popup">'
         + '<h4>' + name + '</h4>'
         + '<p>' + addr + '</p>'
-        + '<a href="https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng + '" target="_blank">'
-        + '<i class="fas fa-directions"></i> Get Directions</a>'
+        + '<a href="' + mapsUrl + '" target="_blank">'
+        + '<i class="fas fa-directions"></i> Get Directions on Google Maps</a>'
         + '</div>';
 
     L.marker([lat, lng], { icon: icon })

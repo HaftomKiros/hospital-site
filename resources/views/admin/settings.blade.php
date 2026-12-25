@@ -130,20 +130,30 @@
             <div class="grid sm:grid-cols-3 gap-5">
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Latitude</label>
-                    <input type="text" name="site_lat" value="{{ $settings['site_lat'] ?? '12.7920' }}"
-                           placeholder="e.g. 12.7920"
+                    <input type="text" name="site_lat" value="{{ $settings['site_lat'] ?? '12.7922' }}"
+                           placeholder="e.g. 12.7922"
                            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Longitude</label>
-                    <input type="text" name="site_lng" value="{{ $settings['site_lng'] ?? '39.5580' }}"
-                           placeholder="e.g. 39.5580"
+                    <input type="text" name="site_lng" value="{{ $settings['site_lng'] ?? '39.5581' }}"
+                           placeholder="e.g. 39.5581"
                            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Zoom Level (1–19)</label>
                     <input type="number" name="site_map_zoom" min="1" max="19"
-                           value="{{ $settings['site_map_zoom'] ?? '16' }}"
+                           value="{{ $settings['site_map_zoom'] ?? '17' }}"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Google Maps Link
+                        <span class="text-slate-400 font-normal text-xs ml-1">— paste your Google Maps share link for the "Get Directions" button</span>
+                    </label>
+                    <input type="text" name="site_maps_url"
+                           value="{{ $settings['site_maps_url'] ?? 'https://maps.app.goo.gl/TFNVRMqUyubFV62c7' }}"
+                           placeholder="https://maps.app.goo.gl/..."
                            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500">
                 </div>
             </div>
