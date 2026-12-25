@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
 
-@section('title', __('site.nav_book_appointment') . $sep . ($settings['site_name'] ?? 'Semere Primary Hospital'))
+@section('title', 'Book Appointment at Semere Primary Hospital Alamata' . $sep . 'Tigray Ethiopia')
+@section('meta_desc', 'Book a medical appointment at Semere Primary Hospital in Alamata, Tigray, Ethiopia. Choose your department and preferred date. Emergency services available 24/7.')
+@section('meta_keywords', 'book appointment hospital Alamata, hospital appointment Tigray, medical appointment Alamata Ethiopia, Semere hospital appointment')
 
 @section('content')
 <x-page-banner

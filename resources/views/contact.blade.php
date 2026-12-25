@@ -1,14 +1,16 @@
 @extends('layouts.app')
 @php
     $sep  = $settings['site_title_separator'] ?? ' - ';
-    $lat  = $settings['site_lat']      ?? '12.7920';
-    $lng  = $settings['site_lng']      ?? '39.5580';
-    $zoom = $settings['site_map_zoom'] ?? '16';
+    $lat  = $settings['site_lat']      ?? '12.7922';
+    $lng  = $settings['site_lng']      ?? '39.5581';
+    $zoom = $settings['site_map_zoom'] ?? '17';
     $name = $settings['site_name']     ?? 'Semere Primary Hospital';
-    $addr = $settings['site_address']  ?? 'Alamata, Ethiopia';
+    $addr = $settings['site_address']  ?? 'Alamata, Tigray, Ethiopia';
 @endphp
 
-@section('title', __('site.page_contact') . $sep . $name)
+@section('title', 'Contact Semere Primary Hospital Alamata Tigray' . $sep . 'Phone, Location & Map')
+@section('meta_desc', 'Contact Semere Primary Hospital in Alamata, Tigray, Ethiopia. Phone number, address, map and opening hours. Emergency services 24/7.')
+@section('meta_keywords', 'contact hospital Alamata, Semere hospital phone, hospital address Alamata, directions hospital Alamata Tigray Ethiopia')
 
 @push('styles')
 <style>

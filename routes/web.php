@@ -21,6 +21,56 @@ Route::get('/lang/{locale}', function ($locale) {
     return redirect()->back();
 })->name('lang.switch');
 
+// ── Sitemap ────────────────────────────────────────────────
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        ['url' => url('/'),                   'priority' => '1.0',  'changefreq' => 'weekly'],
+        ['url' => url('/about'),              'priority' => '0.9',  'changefreq' => 'monthly'],
+        ['url' => url('/about/mission'),      'priority' => '0.7',  'changefreq' => 'monthly'],
+        ['url' => url('/about/leadership'),   'priority' => '0.7',  'changefreq' => 'monthly'],
+        ['url' => url('/about/careers'),      'priority' => '0.7',  'changefreq' => 'weekly'],
+        ['url' => url('/services'),           'priority' => '0.9',  'changefreq' => 'weekly'],
+        ['url' => url('/departments'),        'priority' => '0.9',  'changefreq' => 'weekly'],
+        ['url' => url('/doctors'),            'priority' => '0.8',  'changefreq' => 'weekly'],
+        ['url' => url('/facilities'),         'priority' => '0.8',  'changefreq' => 'monthly'],
+        ['url' => url('/appointment'),        'priority' => '0.9',  'changefreq' => 'weekly'],
+        ['url' => url('/contact'),            'priority' => '0.8',  'changefreq' => 'monthly'],
+        ['url' => url('/news'),               'priority' => '0.7',  'changefreq' => 'weekly'],
+        ['url' => url('/health-tips'),        'priority' => '0.6',  'changefreq' => 'monthly'],
+        ['url' => url('/patient-info'),       'priority' => '0.6',  'changefreq' => 'monthly'],
+        ['url' => url('/faq'),                'priority' => '0.6',  'changefreq' => 'monthly'],
+        ['url' => url('/visiting-hours'),     'priority' => '0.6',  'changefreq' => 'monthly'],
+        ['url' => url('/patient-rights'),     'priority' => '0.6',  'changefreq' => 'monthly'],
+    ];
+
+    // Add published news articles
+    $articles = \App\Models\News::published()->get(['slug', 'updated_at']);
+    foreach ($articles as $article) {
+        $urls[] = [
+            'url'        => url('/news/' . $article->slug),
+            'priority'   => '0.6',
+            'changefreq' => 'monthly',
+            'lastmod'    => $article->updated_at->toAtomString(),
+        ];
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($urls as $item) {
+        $xml .= "  <url>\n";
+        $xml .= "    <loc>" . e($item['url']) . "</loc>\n";
+        $xml .= "    <changefreq>" . $item['changefreq'] . "</changefreq>\n";
+        $xml .= "    <priority>" . $item['priority'] . "</priority>\n";
+        if (!empty($item['lastmod'])) {
+            $xml .= "    <lastmod>" . $item['lastmod'] . "</lastmod>\n";
+        }
+        $xml .= "  </url>\n";
+    }
+    $xml .= '</urlset>';
+
+    return response($xml, 200)->header('Content-Type', 'application/xml');
+})->name('sitemap');
+
 // ── Public Routes ──────────────────────────────────────────
 Route::post('/ai/chat', [AiChatController::class, 'chat'])->middleware('throttle:30,1')->name('ai.chat');
 Route::get('/',             [HomeController::class, 'index'])->name('home');

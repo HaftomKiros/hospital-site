@@ -1,2 +1,12 @@
 User-agent: *
-Disallow:
+Allow: /
+
+# Block admin panel from indexing
+Disallow: /admin/
+Disallow: /admin/login
+
+# Block internal Laravel routes
+Disallow: /lang/
+
+# Sitemap
+Sitemap: https://semereprimaryhospital.com/sitemap.xml

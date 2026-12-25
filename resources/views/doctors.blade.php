@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
 
-@section('title', __('site.page_doctors') . $sep . ($settings['site_name'] ?? 'Semere Primary Hospital'))
+@section('title', 'Doctors in Alamata Tigray' . $sep . 'Semere Primary Hospital Medical Team')
+@section('meta_desc', 'Meet the medical team at Semere Primary Hospital in Alamata, Tigray, Ethiopia. Qualified doctors and healthcare professionals providing Internal Medicine, Pediatrics, Gynecology, Surgery and Emergency care.')
+@section('meta_keywords', 'doctors Alamata, doctors Tigray, physician Alamata Ethiopia, specialist Tigray, medical team Alamata, doctor near me Tigray')
 
 @section('content')
 <x-page-banner
