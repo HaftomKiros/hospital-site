@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
-@section('title', 'Semere Primary Hospital Alamata Town, Tigray, Ethiopia' . $sep . 'Quality Healthcare Ethiopia')
+@section('title', 'Semere Primary Hospital - ' . ($settings['site_tagline'] ?? 'Your Lifelong Health Partner') . ' | Alamata Town, Tigray, Ethiopia')
 @section('meta_desc', 'Semere Primary Hospital in Alamata Town, Tigray, Ethiopia. Quality healthcare services including Internal Medicine, Pediatrics, Gynecology, Emergency Care, Surgery, Laboratory and Radiology. Book an appointment today.')
 @section('meta_keywords', 'hospital Alamata, hospital Tigray, Semere Primary Hospital, primary hospital Alamata, healthcare Tigray Ethiopia, emergency hospital Alamata, doctor Alamata Town, Tigray, Ethiopia, hospital near me Tigray, medical center Alamata')
 
