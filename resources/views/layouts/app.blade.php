@@ -19,9 +19,10 @@
     <meta property="og:title"       content="@yield('og_title', ($settings['site_name'] ?? 'Semere Primary Hospital') . ' - Quality Healthcare in Alamata Town, Tigray, Ethiopia')">
     <meta property="og:description" content="@yield('og_desc', 'Semere Primary Hospital in Alamata Town, Tigray, Ethiopia — quality healthcare, compassionate service. Internal Medicine, Pediatrics, Emergency Care, Surgery, Laboratory and more.')">
     <meta property="og:url"         content="{{ url()->current() }}">
-    <meta property="og:image"       content="@yield('og_image', !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png'))">
+    <meta property="og:image"       content="@yield('og_image', !empty($settings['hero_slide1_image']) ? $settings['hero_slide1_image'] : (!empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png')))">
     <meta property="og:image:width"  content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"    content="{{ $settings['site_name'] ?? 'Semere Primary Hospital' }} - Alamata Town, Tigray, Ethiopia">>
     <meta property="og:locale"      content="en_ET">
 
     {{-- ── Twitter / X Card ── --}}
@@ -45,8 +46,8 @@
             'alternateName' => ['Semere Hospital', 'Semere Primary Hospital Alamata'],
             'description' => ($settings['site_tagline'] ?? 'Quality Healthcare and Compassionate Service') . ' — located in Alamata Town, Tigray, Ethiopia.',
             'url'         => config('app.url'),
-            'logo'        => !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png'),
-            'image'       => !empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png'),
+            'logo'        => url(!empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png')),
+            'image'       => url(!empty($settings['hero_slide1_image']) ? $settings['hero_slide1_image'] : (!empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png'))),
             'telephone'   => $settings['site_phone'] ?? '',
             'email'       => $settings['site_email'] ?? '',
             'address'     => [
