@@ -1,17 +1,17 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @php $sep = $settings['site_title_separator'] ?? ' - '; @endphp
-@section('title', 'Semere Primary Hospital Alamata Tigray' . $sep . 'Quality Healthcare Ethiopia')
-@section('meta_desc', 'Semere Primary Hospital in Alamata, Tigray, Ethiopia. Quality healthcare services including Internal Medicine, Pediatrics, Gynecology, Emergency Care, Surgery, Laboratory and Radiology. Book an appointment today.')
-@section('meta_keywords', 'hospital Alamata, hospital Tigray, Semere Primary Hospital, primary hospital Alamata, healthcare Tigray Ethiopia, emergency hospital Alamata, doctor Alamata Tigray, hospital near me Tigray, medical center Alamata')
+@section('title', 'Semere Primary Hospital Alamata Town, Tigray, Ethiopia' . $sep . 'Quality Healthcare Ethiopia')
+@section('meta_desc', 'Semere Primary Hospital in Alamata Town, Tigray, Ethiopia. Quality healthcare services including Internal Medicine, Pediatrics, Gynecology, Emergency Care, Surgery, Laboratory and Radiology. Book an appointment today.')
+@section('meta_keywords', 'hospital Alamata, hospital Tigray, Semere Primary Hospital, primary hospital Alamata, healthcare Tigray Ethiopia, emergency hospital Alamata, doctor Alamata Town, Tigray, Ethiopia, hospital near me Tigray, medical center Alamata')
 
 @section('content')
 
 @php $heroStyle = $settings['hero_style'] ?? 'circles'; @endphp
 
-{{-- ═══════════════════════════════════════════════════════
-     HERO "� Style 1: Circular Image Composition
-══════════════════════════════════════════════════════════ --}}
+{{-- -------------------------------------------------------
+     HERO "? Style 1: Circular Image Composition
+---------------------------------------------------------- --}}
 @if($heroStyle === 'circles')
 <section class="hero-gradient min-h-[88vh] flex items-center relative overflow-hidden">
     <div class="absolute top-10 right-0 w-[500px] h-[500px] bg-blue-200 rounded-full opacity-25 blur-3xl pointer-events-none translate-x-1/3"></div>
@@ -107,9 +107,9 @@
     </div>
 </section>
 
-{{-- ═══════════════════════════════════════════════════════
-     HERO "� Style 2: Full-screen Image Slider
-══════════════════════════════════════════════════════════ --}}
+{{-- -------------------------------------------------------
+     HERO "? Style 2: Full-screen Image Slider
+---------------------------------------------------------- --}}
 @elseif($heroStyle === 'slider')
 <section class="relative overflow-hidden" id="heroSlider" style="height:clamp(420px,70vh,900px);">
 
@@ -228,9 +228,9 @@
 </div>
 @endif
 
-{{-- ═══════════════════════════════════════════════════════
-     HERO "� Style 3: Split-Panel Slider (Light bg + Photo)
-══════════════════════════════════════════════════════════ --}}
+{{-- -------------------------------------------------------
+     HERO "? Style 3: Split-Panel Slider (Light bg + Photo)
+---------------------------------------------------------- --}}
 @if($heroStyle === 'split')
 @php
 $splitSlides = [
@@ -273,7 +273,7 @@ $splitSlides = [
         'accent'    => '#035829',
         'badge'     => $settings['hero_slide3_badge'] ?? 'Chosen for Our Care.',
         'title'     => 'Advanced Facilities & Modern Care',
-        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "� all under one roof for your complete care.',
+        'subtitle'  => 'State-of-the-art equipment and a 24/7 emergency unit "? all under one roof for your complete care.',
         'cta1_txt'  => 'View Departments',
         'cta1_url'  => route('facilities'),
         'cta1_icon' => 'fas fa-building',
@@ -396,7 +396,7 @@ $splitSlides = [
     </div>
 </div>
 @endif
-{{-- ═══════════════════════════════ ABOUT ═══════════════════════════════ --}}
+{{-- ------------------------------- ABOUT ------------------------------- --}}
 <section class="py-10 sm:py-8 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -436,7 +436,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- ═══════════════════════════════ SERVICES ═══════════════════════════════ --}}
+{{-- ------------------------------- SERVICES ------------------------------- --}}
 <section class="py-10 sm:py-8 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 sm:mb-10">
@@ -477,7 +477,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- ═══════════════════════════════ DOCTORS ═══════════════════════════════ --}}
+{{-- ------------------------------- DOCTORS ------------------------------- --}}
 <section class="py-10 sm:py-8 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 sm:mb-10">
@@ -550,7 +550,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- ═══════════════════════════════ WHY CHOOSE US ═══════════════════════════════ --}}
+{{-- ------------------------------- WHY CHOOSE US ------------------------------- --}}
 <section class="py-10 sm:py-8 bg-primary-600 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10 sm:mb-12">
@@ -567,7 +567,7 @@ $splitSlides = [
                 $wDefIcons = ['fas fa-award','fas fa-flask','fas fa-hands-helping','fas fa-shield-alt'];
                 $wDefTitles = ['Licensed Hospital','Modern Equipment','Compassionate Care','Safe & Secure'];
                 $wDefDescs  = [
-                    'A licensed primary hospital providing accessible healthcare in Alamata, Tigray.',
+                    'A licensed primary hospital providing accessible healthcare in Alamata Town, Tigray, Ethiopia.',
                     'Diagnostic equipment including digital X-ray, Doppler ultrasound and ECG for accurate diagnosis.',
                     'Patient well-being is at the heart of everything we do.',
                     'Highest standards of safety and hygiene maintained always.',
@@ -588,7 +588,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- ═══════════════════════════════ FACILITIES ═══════════════════════════════ --}}
+{{-- ------------------------------- FACILITIES ------------------------------- --}}
 <section class="py-10 sm:py-8 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-8 sm:mb-10">
@@ -628,7 +628,7 @@ $splitSlides = [
     </div>
 </section>
 
-{{-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ --}}
+{{-- ------------------------------- TESTIMONIALS ------------------------------- --}}
 @if($testimonials->count())
 <section class="py-10 sm:py-8 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -707,7 +707,7 @@ $splitSlides = [
 @endif
 
 
-{{-- ═══════════════════════════════ APPOINTMENT CTA ═══════════════════════════════ --}}
+{{-- ------------------------------- APPOINTMENT CTA ------------------------------- --}}
 <section class="py-10 sm:py-8 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid lg:grid-cols-2 gap-10 sm:gap-12 items-center">

@@ -5,12 +5,12 @@
     $lng  = $settings['site_lng']      ?? '39.5581';
     $zoom = $settings['site_map_zoom'] ?? '17';
     $name = $settings['site_name']     ?? 'Semere Primary Hospital';
-    $addr = $settings['site_address']  ?? 'Alamata, Tigray, Ethiopia';
+    $addr = $settings['site_address']  ?? 'Alamata Town, Tigray, Ethiopia';
 @endphp
 
-@section('title', 'Contact Semere Primary Hospital Alamata Tigray' . $sep . 'Phone, Location & Map')
-@section('meta_desc', 'Contact Semere Primary Hospital in Alamata, Tigray, Ethiopia. Phone number, address, map and opening hours. Emergency services 24/7.')
-@section('meta_keywords', 'contact hospital Alamata, Semere hospital phone, hospital address Alamata, directions hospital Alamata Tigray Ethiopia')
+@section('title', 'Contact Semere Primary Hospital Alamata Town, Tigray, Ethiopia' . $sep . 'Phone, Location & Map')
+@section('meta_desc', 'Contact Semere Primary Hospital in Alamata Town, Tigray, Ethiopia. Phone number, address, map and opening hours. Emergency services 24/7.')
+@section('meta_keywords', 'contact hospital Alamata, Semere hospital phone, hospital address Alamata, directions hospital Alamata Town, Tigray, Ethiopia Ethiopia')
 
 @push('styles')
 <style>
