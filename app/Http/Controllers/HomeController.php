@@ -214,7 +214,7 @@ class HomeController extends Controller
 
         $data = $request->validate([
             'patient_name'   => 'required|string|max:255',
-            'email'          => 'required|email',
+            'email'          => 'nullable|email',
             'phone'          => 'required|string|max:30',
             'department'     => 'nullable|string|max:255',
             'doctor_id'      => 'nullable|exists:doctors,id',
