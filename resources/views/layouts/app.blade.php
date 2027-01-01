@@ -328,19 +328,25 @@
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-y-1 gap-x-3">
         {{-- Left: contact info --}}
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <a href="tel:{{ $settings['site_phone'] ?? '' }}" class="flex items-center gap-1.5 hover:text-white transition">
+            @if(!empty($settings['site_phone']))
+            <a href="tel:{{ $settings['site_phone'] }}" class="flex items-center gap-1.5 hover:text-white transition">
                 <i class="fas fa-phone text-primary-600 text-xs"></i>
-                <span class="hidden sm:inline">{{ $settings['site_phone'] ?? '' }}</span>
+                <span class="hidden sm:inline">{{ $settings['site_phone'] }}</span>
                 <span class="sm:hidden">{{ __('site.call') }}</span>
             </a>
-            <a href="mailto:{{ $settings['site_email'] ?? '' }}" class="hidden sm:flex items-center gap-1.5 hover:text-white transition">
+            @endif
+            @if(!empty($settings['site_email']))
+            <a href="mailto:{{ $settings['site_email'] }}" class="hidden sm:flex items-center gap-1.5 hover:text-white transition">
                 <i class="fas fa-envelope text-primary-600 text-xs"></i>
-                {{ $settings['site_email'] ?? '' }}
+                {{ $settings['site_email'] }}
             </a>
+            @endif
+            @if(!empty($settings['site_hours']))
             <span class="hidden md:flex items-center gap-1.5">
                 <i class="fas fa-clock text-primary-600 text-xs"></i>
-                {{ $settings['site_hours'] ?? '' }}
+                {{ $settings['site_hours'] }}
             </span>
+            @endif
         </div>
 
         {{-- Right: language switcher only (no login link) --}}
