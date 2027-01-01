@@ -22,8 +22,7 @@
     <meta property="og:image"       content="@yield('og_image', !empty($settings['hero_slide1_image']) ? $settings['hero_slide1_image'] : (!empty($settings['site_logo']) ? $settings['site_logo'] : asset('images/semere_logo.png')))">
     <meta property="og:image:width"  content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt"    content="{{ $settings['site_name'] ?? 'Semere Primary Hospital' }} - Alamata Town, Tigray, Ethiopia">>
-    <meta property="og:locale"      content="en_ET">
+    <meta property="og:image:alt"    content="{{ $settings['site_name'] ?? 'Semere Primary Hospital' }} - Alamata Town, Tigray, Ethiopia">    <meta property="og:locale"      content="en_ET">
 
     {{-- ── Twitter / X Card ── --}}
     <meta name="twitter:card"        content="summary_large_image">
